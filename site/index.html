@@ -92,18 +92,21 @@
     .intro { padding-block: 3.5rem 2.75rem; }
 
     h1 {
-      max-width: 13ch;
       margin: 0;
       font: 800 clamp(2.75rem, 6.4vw, 5rem)/1.02 var(--rounded);
       letter-spacing: -0.025em;
+      text-wrap: balance;
     }
 
+    /* Each sentence starts its own line; a sentence too wide for the screen wraps evenly. */
+    h1 span { display: block; }
+
     .lead {
-      max-width: 58ch;
       margin: 1.5rem 0 0;
       color: var(--muted);
       font-size: 1.25rem;
       line-height: 1.5;
+      text-wrap: pretty;
     }
 
     .actions {
@@ -344,7 +347,7 @@
 
   <main>
     <div class="wrap intro">
-      <h1>Xcode keeps everything. You don't have to.</h1>
+      <h1><span>Xcode keeps everything.</span> <span>You don't have to.</span></h1>
       <p class="lead">CleanerXcode finds DerivedData, caches, archives, device support files and old simulators, shows how big and how risky each one is, and cleans them in one go.</p>
       <div class="actions">
         <a class="download" href="https://cleanerxcode.adrianosouzacosta.com.br/latest/CleanerXcode.dmg">
