@@ -33,6 +33,17 @@ Every merge to `main` publishes a new version by itself (C42). This page explain
 
 Run **Actions › Release › Run workflow** on `main`, with **Dry run** unchecked, to publish by hand and pick the bump. Without **Dry run**, a run on any other branch does nothing.
 
+## The DMG window
+
+`scripts/release/make-dmg.sh` builds the DMG. Opening it shows a 640 × 400 window: CleanerXcode on the left, Applications on the right, a dotted arrow between them and "Drag CleanerXcode into Applications to install it" below. The icons are 128 points, and the volume shows the app's icon. Installing is still a drag; Sparkle takes over for updates.
+
+- **Background:** the source is `scripts/release/dmg/background.html`. The DMG uses `background.tiff` next to it, which holds a 1x and a 2x image and is committed. After changing the HTML, run `scripts/release/dmg/render-background.sh` (it needs Google Chrome) and commit the new TIFF. The release only copies the TIFF; it never runs a browser.
+- **Positions:** the arrow and the text assume the icon centers set in `make-dmg.sh` (the app at 176, 180 and Applications at 464, 180, in points). Change them together.
+- **Hidden items:** `.background` and `.VolumeIcon.icns` sit below the visible window, so they stay out of the design for people who show hidden files.
+- **Finder:** Finder writes the window's layout (`.DS_Store`) through AppleScript, so the script needs a logged-in Finder that scripts may control. GitHub's macOS runner allows this: a [dry run](#dry-run) of this script passed on it on 2026-11-30 (run 46471941922). Each attempt gets 180 seconds, so an unanswered permission prompt counts as a failure instead of hanging the job. After three failed attempts, or when the saved layout lacks the icon positions, the window settings or the background, the script fails the release instead of shipping a plain window. A dry run therefore catches a layout step that fails, not a layout that only looks wrong: open the DMG to judge the look.
+- **If the DMG step fails:** nothing is published, because the DMG is built before the first publishing step. Re-run the failed job from the run's page (**Re-run failed jobs**), or let the next merge release.
+- **Try it locally:** `scripts/release/make-dmg.sh /Applications/CleanerXcode.app ~/Desktop/CleanerXcode-test.dmg`, then open the DMG. The first run asks to let your terminal control Finder.
+
 ## Dry run
 
 A dry run builds, signs and notarizes a release from any branch without publishing it. Use it to try a change to the pipeline, the certificate or the secrets before it reaches `main`.
