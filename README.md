@@ -7,7 +7,7 @@
 <p align="center">Free up the disk space Xcode keeps filling. Free and open source.</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.0.0-blue" alt="Version 1.0.0" />
+  <a href="https://github.com/didisouzacosta/CleanerXcode/releases/latest"><img src="https://img.shields.io/github/v/release/didisouzacosta/CleanerXcode?label=version&color=blue" alt="Latest version" /></a>
   <img src="https://img.shields.io/badge/macOS-26%2B-000000?logo=apple&logoColor=white" alt="macOS 26 or later" />
   <a href="https://swift.org"><img src="https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white" alt="Swift 6" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="MIT License" /></a>
@@ -21,6 +21,10 @@
   <a href="https://cleanerxcode.adrianosouzacosta.com.br/latest/CleanerXcode.dmg">
     <img src="resources/download-button.png" width="180" alt="Download CleanerXcode" />
   </a>
+</p>
+
+<p align="center">
+  <a href="https://cleanerxcode.adrianosouzacosta.com.br/">cleanerxcode.adrianosouzacosta.com.br</a>
 </p>
 
 ---
