@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CleanerXcode: free up the space Xcode leaves behind</title>
+  <meta name="description" content="CleanerXcode is a free, open-source Mac app that finds DerivedData, caches, archives, device support files and old simulators, shows how big and how risky each one is, and cleans them in one go.">
+  <link rel="canonical" href="https://cleanerxcode.adrianosouzacosta.com.br/">
+  <link rel="icon" type="image/png" href="assets/icon-64.png">
+  <link rel="apple-touch-icon" href="assets/icon-256.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CleanerXcode: free up the space Xcode leaves behind">
+  <meta property="og:description" content="A free, open-source Mac app that shows what Xcode is keeping, how big and how risky each item is, and cleans it in one go.">
+  <meta property="og:url" content="https://cleanerxcode.adrianosouzacosta.com.br/">
+  <meta property="og:image" content="https://cleanerxcode.adrianosouzacosta.com.br/assets/poster.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root {
+      --glass: #f5f8fc;
+      --ink: #16233b;
+      --muted: #4a5b76;
+      --line: #d8e2ef;
+      --blueprint: #1572e8;
+      --blueprint-deep: #0a47b8;
+      --safe: #1f7a4d;
+      --attention: #a85a00;
+      --dangerous: #c0362c;
+      --rounded: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --text: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      background: var(--glass);
+      color: var(--ink);
+      font: 400 1.0625rem/1.55 var(--text);
+    }
+
+    a { color: var(--blueprint-deep); text-underline-offset: 0.18em; }
+
+    a:focus-visible,
+    .download:focus-visible {
+      outline: 3px solid var(--blueprint);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .wrap {
+      width: min(1160px, 100% - 2.5rem);
+      margin-inline: auto;
+    }
+
+    /* Header */
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-block: 1.5rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--ink);
+      font: 700 1.125rem/1 var(--rounded);
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+    }
+
+    .top nav a {
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .top nav a:hover { text-decoration: underline; }
+
+    /* Intro */
+
+    .intro { padding-block: 3.5rem 2.75rem; }
+
+    h1 {
+      max-width: 13ch;
+      margin: 0;
+      font: 800 clamp(2.75rem, 6.4vw, 5rem)/1.02 var(--rounded);
+      letter-spacing: -0.025em;
+    }
+
+    .lead {
+      max-width: 58ch;
+      margin: 1.5rem 0 0;
+      color: var(--muted);
+      font-size: 1.25rem;
+      line-height: 1.5;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .download {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.95rem 1.5rem;
+      border-radius: 14px;
+      background: var(--blueprint);
+      color: #fff;
+      font: 700 1.0625rem/1 var(--rounded);
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(21, 114, 232, 0.28);
+    }
+
+    .download:hover { background: var(--blueprint-deep); }
+
+    .download svg { width: 18px; height: 18px; }
+
+    .source { font-weight: 600; }
+
+    .facts {
+      margin: 1rem 0 0;
+      color: var(--muted);
+      font-size: 0.9375rem;
+    }
+
+    /* Stage: the blueprint glass from the app icon, with the stripe the squeegee left */
+
+    .stage {
+      position: relative;
+      overflow: hidden;
+      margin: 0;
+      padding: clamp(1.25rem, 4.5vw, 4rem);
+      border-radius: clamp(20px, 3vw, 36px);
+      background:
+        linear-gradient(112deg, transparent 34%, rgba(255, 255, 255, 0.2) 41%, rgba(255, 255, 255, 0.06) 52%, transparent 60%),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.11) 0 1px, transparent 1px 34px),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.11) 0 1px, transparent 1px 34px),
+        linear-gradient(160deg, #3394ff 0%, var(--blueprint) 46%, var(--blueprint-deep) 100%);
+    }
+
+    /* Soap bubbles from the icon's foam: a thin rim and a glint, never a solid dot. */
+    .stage::before {
+      content: "";
+      position: absolute;
+      inset: -8% auto auto -4%;
+      width: 40%;
+      aspect-ratio: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 27% 25%, rgba(255, 255, 255, 0.95) 0 0.9%, transparent 1.2%),
+        radial-gradient(circle at 30% 30%, transparent 0 7.4%, rgba(255, 255, 255, 0.75) 7.6% 8.4%, rgba(255, 255, 255, 0.12) 8.6% 9%, transparent 9.2%),
+        radial-gradient(circle at 51% 17%, rgba(255, 255, 255, 0.9) 0 0.6%, transparent 0.9%),
+        radial-gradient(circle at 53% 19%, transparent 0 3.8%, rgba(255, 255, 255, 0.7) 4% 4.6%, transparent 4.8%),
+        radial-gradient(circle at 16% 55%, rgba(255, 255, 255, 0.85) 0 0.7%, transparent 1%),
+        radial-gradient(circle at 19% 58%, transparent 0 5%, rgba(255, 255, 255, 0.65) 5.2% 5.9%, transparent 6.1%),
+        radial-gradient(circle at 45% 43%, transparent 0 2.4%, rgba(255, 255, 255, 0.55) 2.6% 3.1%, transparent 3.3%),
+        radial-gradient(circle at 66% 31%, transparent 0 1.8%, rgba(255, 255, 255, 0.5) 2% 2.5%, transparent 2.7%),
+        radial-gradient(circle at 34% 34%, rgba(255, 255, 255, 0.28), transparent 46%);
+    }
+
+    .window {
+      position: relative;
+      display: block;
+      width: min(100%, 920px);
+      margin-inline: auto;
+      border-radius: 14px;
+      background: #fff;
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.6) inset,
+        0 30px 60px -20px rgba(4, 30, 84, 0.55),
+        0 12px 24px -12px rgba(4, 30, 84, 0.35);
+      overflow: hidden;
+    }
+
+    .window video,
+    .window img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 920 / 620;
+    }
+
+    .stage figcaption {
+      position: relative;
+      max-width: 60ch;
+      margin: 1.5rem auto 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.9375rem;
+      text-align: center;
+    }
+
+    /* What it cleans */
+
+    section { padding-block: 5rem 0; }
+
+    h2 {
+      margin: 0;
+      font: 700 clamp(1.9rem, 3.4vw, 2.6rem)/1.1 var(--rounded);
+      letter-spacing: -0.015em;
+    }
+
+    .section-lead {
+      max-width: 62ch;
+      margin: 1rem 0 2rem;
+      color: var(--muted);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      padding: 0 1rem 0.75rem 0;
+      color: var(--muted);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-align: left;
+    }
+
+    td {
+      padding: 1.05rem 1rem 1.05rem 0;
+      border-top: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    td:first-child { width: 38%; }
+
+    code {
+      font: 500 0.9rem/1.45 var(--mono);
+      overflow-wrap: anywhere;
+    }
+
+    .also {
+      display: block;
+      margin-top: 0.3rem;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    .risk {
+      display: inline-block;
+      margin-right: 0.4rem;
+      font-weight: 700;
+    }
+
+    .risk.safe { color: var(--safe); }
+    .risk.attention { color: var(--attention); }
+    .risk.dangerous { color: var(--dangerous); }
+
+    .note {
+      max-width: 62ch;
+      margin: 1.75rem 0 0;
+      color: var(--muted);
+    }
+
+    /* How it behaves */
+
+    .traits {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2rem 3rem;
+      margin-top: 2rem;
+    }
+
+    .traits h3 {
+      margin: 0 0 0.5rem;
+      font: 700 1.25rem/1.25 var(--rounded);
+    }
+
+    .traits p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* Footer */
+
+    footer {
+      margin-top: 6rem;
+      padding-block: 2.5rem 3rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.9375rem;
+    }
+
+    footer .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem 2rem;
+    }
+
+    footer ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    footer p { margin: 0; }
+
+    @media (max-width: 760px) {
+      .intro { padding-block: 2rem 2rem; }
+      .lead { font-size: 1.125rem; }
+      .traits { grid-template-columns: 1fr; }
+
+      thead { display: none; }
+      table, tbody, tr, td { display: block; width: 100%; }
+      tr { padding-block: 1rem; border-top: 1px solid var(--line); }
+      td { padding: 0.2rem 0; border: 0; }
+      td:first-child { width: 100%; }
+      code { font-size: 0.82rem; word-break: break-all; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap top">
+    <a class="brand" href="/">
+      <img src="assets/icon-64.png" alt="" width="40" height="40">
+      CleanerXcode
+    </a>
+    <nav aria-label="Project">
+      <a href="https://github.com/didisouzacosta/CleanerXcode">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap intro">
+      <h1>Xcode keeps everything. You don't have to.</h1>
+      <p class="lead">CleanerXcode finds DerivedData, caches, archives, device support files and old simulators, shows how big and how risky each one is, and cleans them in one go.</p>
+      <div class="actions">
+        <a class="download" href="https://cleanerxcode.adrianosouzacosta.com.br/latest/CleanerXcode.dmg">
+          <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12"/></svg>
+          Download for Mac
+        </a>
+        <a class="source" href="https://github.com/didisouzacosta/CleanerXcode">See the source on GitHub</a>
+      </div>
+      <p class="facts">Free and open source. Requires macOS 26 or later.<span id="version"></span></p>
+    </div>
+
+    <div class="wrap">
+      <figure class="stage">
+        <div class="window">
+          <video id="demo" autoplay muted loop playsinline preload="metadata" poster="assets/poster.png" width="920" height="620" aria-label="CleanerXcode measuring the space, listing the Xcode, simulator and user data items, and freeing 40.4 GB">
+            <source src="assets/demo.mp4" type="video/mp4">
+            <img src="assets/poster.png" alt="CleanerXcode overview showing 40.4 GB that can be freed" width="920" height="620">
+          </video>
+        </div>
+        <figcaption>The overview measures every category, then one click frees what you selected.</figcaption>
+      </figure>
+    </div>
+
+    <section class="wrap" aria-labelledby="cleans">
+      <h2 id="cleans">What it cleans</h2>
+      <p class="section-lead">Each item shows its size and the same risk label the app uses. Only safe items start selected. Risky ones ask first and go to the Trash, so you can still get them back.</p>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Folder</th>
+            <th scope="col">What it is</th>
+            <th scope="col">When you clean it</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>~/Library/Developer/Xcode/DerivedData</code></td>
+            <td>Build products and indexes from every project you opened.</td>
+            <td><span class="risk safe">Safe.</span>Xcode builds it again on the next run.</td>
+          </tr>
+          <tr>
+            <td><code>~/Library/Caches/com.apple.dt.Xcode</code><span class="also">and the xcodebuild, CocoaPods and Carthage caches</span></td>
+            <td>Caches kept by Xcode and the package managers Flutter and React Native projects use.</td>
+            <td><span class="risk safe">Safe.</span>Rebuilt or downloaded again when needed.</td>
+          </tr>
+          <tr>
+            <td><code>~/Library/Developer/CoreSimulator/Devices</code></td>
+            <td>Simulators and their data, including duplicates and ones Xcode no longer supports.</td>
+            <td><span class="risk attention">Attention.</span>You choose which simulators go.</td>
+          </tr>
+          <tr>
+            <td><code>~/Library/Developer/Xcode/iOS DeviceSupport</code><span class="also">and the watchOS, tvOS, visionOS and macOS folders</span></td>
+            <td>Debug symbols copied from each device and OS version you connected.</td>
+            <td><span class="risk attention">Attention.</span>Copied again the next time you connect that device.</td>
+          </tr>
+          <tr>
+            <td><code>~/Library/Caches/org.swift.swiftpm</code></td>
+            <td>Swift packages downloaded for your projects.</td>
+            <td><span class="risk attention">Attention.</span>Downloaded again on the next package resolve.</td>
+          </tr>
+          <tr>
+            <td><code>~/Library/Developer/Xcode/Archives</code></td>
+            <td>Archived builds and the dSYMs you need to symbolicate crashes.</td>
+            <td><span class="risk dangerous">Dangerous.</span>Asks first and goes to the Trash.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note">Simulator runtimes, which take several gigabytes each, have their own page: remove the ones you no longer test on, or download an earlier version when you need it.</p>
+    </section>
+
+    <section class="wrap" aria-labelledby="behaves">
+      <h2 id="behaves">How it behaves</h2>
+      <div class="traits">
+        <div>
+          <h3>You see it before it goes</h3>
+          <p>Nothing is removed until you press Clean. Afterwards, a report lists what was removed, what was skipped and anything that failed.</p>
+        </div>
+        <div>
+          <h3>It waits in the menu bar</h3>
+          <p>The menu bar shows how much space you can free, updated as you build and archive, and cleans without opening the window.</p>
+        </div>
+        <div>
+          <h3>It keeps itself up to date</h3>
+          <p>CleanerXcode checks for a new version once a day and installs it after you confirm. Every release is signed and notarized by Apple.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Open source under the MIT license. No account and no ads; anonymous statistics can be turned off in Settings.</p>
+      <ul>
+        <li><a href="https://github.com/didisouzacosta/CleanerXcode">GitHub</a></li>
+        <li><a href="https://github.com/didisouzacosta/CleanerXcode/releases">Releases</a></li>
+        <li><a href="https://github.com/didisouzacosta/CleanerXcode/blob/main/docs/PRIVACY.md">Privacy</a></li>
+        <li><a href="https://github.com/didisouzacosta/CleanerXcode/issues">Report a problem</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    // A reduced-motion preference keeps the still frame instead of the looping demo.
+    const demo = document.getElementById("demo");
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      demo.removeAttribute("autoplay");
+      demo.pause();
+    }
+
+    // The version comes from the same Sparkle feed the app reads, so it never goes stale.
+    fetch("/appcast.xml", { cache: "no-cache" })
+      .then((response) => response.ok ? response.text() : Promise.reject())
+      .then((text) => {
+        const feed = new DOMParser().parseFromString(text, "application/xml");
+        const version = feed.getElementsByTagNameNS("*", "shortVersionString")[0]?.textContent?.trim();
+        if (version) document.getElementById("version").textContent = ` Latest version: ${version}.`;
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>
