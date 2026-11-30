@@ -10,13 +10,15 @@ Every merge to `main` publishes a new version by itself (C42). This page explain
    2. **Plan:**
       - The bump comes from the merged pull request's labels: `release:minor`, `release:major` or `skip-release`. No label means a patch.
       - The version is the latest `v*` tag plus that bump. If the project's `MARKETING_VERSION` is already newer, it is used as is, which is how `1.0.0` follows `v0.7.0`.
-      - The build is the number of commits on `main`, never at or below the project's build. Sparkle compares builds, so they only grow.
+      - The build is the number of commits on `main`, never at or below the project's build or the highest build in the public `appcast.xml`. Sparkle compares builds, so they only grow. A missing feed (404) means nothing is published yet; any other answer stops the plan instead of guessing.
    3. **Release**, on the `xcode-27` runner with Xcode 27.2:
+      - checks the settings, including the shape of the R2 keys;
       - archives with the Developer ID certificate;
       - re-signs Sparkle's helpers (the XPC services are removed because the app is not sandboxed);
       - notarizes and staples the app, then builds, signs, notarizes and staples the DMG;
       - checks both with `spctl`;
-      - zips the app and signs the zip with Sparkle's EdDSA key.
+      - zips the app and signs the zip with Sparkle's EdDSA key;
+      - verifies that signature with the `SUPublicEDKey` built into the app and checks that this key is `SPARKLE_PUBLIC_ED_KEY`. A mismatch stops the release before anything is published.
    4. **Publish**, in this order:
       - **R2:** the zip, the versioned DMG and `latest/CleanerXcode.dmg` (the README's download link);
       - **GitHub Release:** tag `vX.Y.Z` with the pull request's notes and the zip. The DMG is never attached to GitHub; it stays only on R2;
@@ -29,7 +31,33 @@ Every merge to `main` publishes a new version by itself (C42). This page explain
 
    Any other build (Debug, or a fork without the settings) keeps reading `version.json`.
 
-Run **Actions › Release › Run workflow** to publish by hand and pick the bump.
+Run **Actions › Release › Run workflow** on `main`, with **Dry run** unchecked, to publish by hand and pick the bump. Without **Dry run**, a run on any other branch does nothing.
+
+## Dry run
+
+A dry run builds, signs and notarizes a release from any branch without publishing it. Use it to try a change to the pipeline, the certificate or the secrets before it reaches `main`.
+
+Start it in **Actions › Release › Run workflow**: pick the branch, check **Dry run** and, if you like, the bump. Or:
+
+```bash
+gh workflow run release.yml --ref <branch> -f dry_run=true    # add -f bump=minor to preview a minor
+```
+
+It runs:
+- the checks (`ci.yml`) and the plan, with the same rules as a release (tags, the public appcast, the bump), so the log shows the version and build a release would use now;
+- the archive with the Developer ID certificate, the re-signed Sparkle helpers, the notarized and stapled app and DMG, and the Sparkle-signed zip;
+- the check of the update's signature with the key built into the app;
+- read-only checks of the Sentry token (it lists the releases; without a token it only warns) and of the R2 keys (it reads `appcast.xml`).
+
+It skips everything that publishes: the release notes, the R2 upload, the GitHub Release and its tag, `appcast.xml`, `version.json` and the dSYMs. The run's summary says so. The R2 check proves that the keys authenticate, not that they can write, and nothing tries the push of `version.json`.
+
+Good to know:
+- Dry runs queue per branch in their own group, so they never replace a waiting release or rollback. A dry run on `main` shares the checks' queue with a release on `main`, so it can delay that release's checks by a few minutes.
+- Leave *Dry run* unticked only on `main`. On another branch such a run skips every job, but it still takes the release queue's single waiting slot and can replace a release or rollback that is waiting.
+- The version and build are a preview: the merge computes them again.
+- It uses the real signing secrets and notarizes with Apple, so each run adds two submissions to the notary history. It keeps no artifacts: the signed build stays on the runner, which is discarded.
+- It takes about as long as a release on the macOS runner.
+- Only people with write access to the repository can start it.
 
 ## Settings to create
 
@@ -42,6 +70,8 @@ The quickest way is to run `scripts/release/setup-github-secrets.sh` in a termin
 - saves everything with `gh`.
 
 Secrets that already exist are kept unless you choose to replace them. The tables below say what each one is.
+
+The script keeps its private files in `~/.cleanerxcode-release` (mode 700). Keep that folder and back it up on an encrypted disk or in a password manager: it holds the Developer ID private key and CSR you need to renew the certificate, and the `.p12` password.
 
 Current values:
 - `R2_BUCKET` = `cleanerxcode-downloads`;
@@ -59,6 +89,14 @@ Current values:
 
 Create the certificate at developer.apple.com › Certificates › "Developer ID Application" if you don't have one yet. It must belong to the project's team, `MM4N959BB5`, which the workflow and `scripts/release/ExportOptions.plist` use.
 
+**Validity and renewal.** Developer ID Application certificates now last about 13 months. The current one (id `S3GT4KZ88Y`) expires on **2027-12-27**; check the date at developer.apple.com › Certificates. After it expires, the apps already published keep opening; only signing new versions fails. **Never revoke** the old certificate: revoking it stops new installs of every version it signed. About a month before it expires:
+1. Run `scripts/release/setup-github-secrets.sh`. Answer N for the other secrets and y for `DEVELOPER_ID_CERTIFICATE_P12_BASE64`, then choose **2**.
+2. The script reuses `~/.cleanerxcode-release/developer-id.key` and `developer-id.csr` (it creates a key only when there is none). Upload the CSR at developer.apple.com as a Developer ID Application certificate (G2 Sub-CA) and give the script the downloaded `.cer`.
+3. The script builds a new `.p12` with a new password and saves both secrets.
+4. Start a [dry run](#dry-run) to confirm signing and notarization.
+
+The team stays `MM4N959BB5`.
+
 ### Sparkle (in-app updates)
 
 | Name | Type | Value |
@@ -75,20 +113,22 @@ To create the key pair, download `Sparkle-2.10.1.tar.xz` from Sparkle's GitHub r
 
 Keep a copy of the private key in a password manager and delete the exported file. **If the private key is lost, installed apps stop accepting updates.**
 
+Don't replace the key pair either: installed apps only accept updates signed with the key they carry. Each release checks that the update verifies with the key built into the app and that this key is `SPARKLE_PUBLIC_ED_KEY`, but it cannot notice the variable and the secret being replaced together.
+
 ### Cloudflare R2 (downloads)
 
 | Name | Type | Value |
 | --- | --- | --- |
 | `R2_ACCOUNT_ID` | Secret | Your Cloudflare account ID. |
-| `R2_ACCESS_KEY_ID` | Secret | Access key of an R2 API token with Object Read & Write on the bucket only. |
-| `R2_SECRET_ACCESS_KEY` | Secret | Its secret access key. |
+| `R2_ACCESS_KEY_ID` | Secret | The S3 **Access Key ID** of an R2 API token with Object Read & Write on the bucket only: 32 hex characters. |
+| `R2_SECRET_ACCESS_KEY` | Secret | Its S3 **Secret Access Key**: 64 hex characters. |
 | `R2_BUCKET` | Variable | The bucket name, for example `cleanerxcode-downloads`. |
 | `DOWNLOADS_BASE_URL` | Variable | The bucket's public address over https, without a trailing slash, for example `https://downloads.example.com`. The feed becomes `<DOWNLOADS_BASE_URL>/appcast.xml`. |
 
 In Cloudflare:
 1. **R2 › Create bucket.**
 2. **Settings › Custom Domains:** connect your domain. The `r2.dev` address works for tests, but it is rate-limited.
-3. **R2 › Manage API tokens:** create a token with Object Read & Write limited to this bucket.
+3. **R2 › Manage API tokens:** create a token with Object Read & Write limited to this bucket. Cloudflare then shows the token value, the Access Key ID and the Secret Access Key, only once: save the last two. Neither is the token value; the workflow checks their shape before the build and stops at once if one does not fit.
 
 ### Analytics and crash reports
 
@@ -96,7 +136,7 @@ In Cloudflare:
 | --- | --- | --- |
 | `HIMETRICA_API_KEY` | Secret | The Himetrica key. Optional: empty turns analytics off. |
 | `SENTRY_DSN` | Secret | The Sentry DSN. Optional: empty turns crash reports off. |
-| `SENTRY_AUTH_TOKEN` | Secret | A token with `project:releases`, for the dSYMs. Optional: without it the upload is skipped with a warning. |
+| `SENTRY_AUTH_TOKEN` | Secret | An **organization token** of `godolabs` (scope `org:ci`), for the dSYMs. A token of another organization fails with "organization not found"; a [dry run](#dry-run) checks it with a read-only call. Optional: without it the upload is skipped with a warning. |
 
 ### Repository settings
 
@@ -110,6 +150,8 @@ In Cloudflare:
 | --- | --- | --- |
 | `RELEASE_PUSH_TOKEN` | Secret (optional) | The token that pushes `version.json` when a rule blocks `GITHUB_TOKEN`. It is used only in that step and in the rollback. Fine-grained tokens expire: note the date and renew it before then, or the push fails after the next release. |
 
+`RELEASE_PUSH_TOKEN` is not configured today: `main` has no ruleset, so the default `GITHUB_TOKEN` pushes. Create it only if you add a ruleset.
+
 If that push fails anyway, the release is already out on R2 and GitHub; update `resources/version.json` by hand with the values from the run.
 
 ## Stop or undo a release
@@ -122,12 +164,16 @@ If that push fails anyway, the release is already out on R2 and GitHub; update `
   - `version.json`.
 
   Sparkle never offers an older build, so people who already installed the bad version keep it until the next release. Ship a fixed patch for them.
-- **Several merges in a row:** releases run one at a time. GitHub keeps only one waiting run per group, so if three merges land while a release runs, the middle one is skipped and its changes ship with the next. Its `release:minor` or `release:major` label is lost, so start a run by hand with that bump if it matters. A rollback started while a release waits replaces that waiting release.
+
+  The restored feed no longer lists the reverted build. New runs on `main` still get a higher build from the commit count, but re-running an old run (the same commit) could reuse that number: start a new run instead.
+- **Several merges in a row:** releases run one at a time. GitHub keeps only one waiting run per group, so if three merges land while a release runs, the middle one is skipped and its changes ship with the next. Its `release:minor` or `release:major` label is lost, so start a run by hand with that bump if it matters. A rollback started while a release waits replaces that waiting release. Dry runs use another queue, so they never replace a release; on `main` they can delay a release's checks by a few minutes.
 
 ## Test locally
 
 ```bash
-python3 -m unittest discover -s scripts/release -p 'test_*.py'
+python3 -B -m unittest discover -s scripts/release -p 'test_*.py'
 ```
+
+`-B` keeps `__pycache__` out of the repository.
 
 To try Sparkle on your Mac, set `SPARKLE_FEED_URL` and `SPARKLE_PUBLIC_ED_KEY` in `CleanerXcode/Secrets.xcconfig` and build Release. Debug builds never use Sparkle, because they share the bundle id and would be replaced by the published version.
