@@ -224,6 +224,18 @@ class Ed25519Tests(unittest.TestCase):
         self.assertFalse(tools.ed25519_verify(identity_as_p_plus_1, message, base + one))
         self.assertFalse(tools.ed25519_verify(identity, message, identity_as_p_plus_1 + zero))
 
+        # y = 1 with the sign bit set names x = 0 with the wrong sign, and y = 2 has no x on the
+        # curve: neither decodes. As the key, the first would otherwise read as the identity and
+        # let S = 1 with R = B verify.
+        identity_with_sign = (1 | 1 << 255).to_bytes(32, "little")
+        no_x = (2).to_bytes(32, "little")
+
+        self.assertIsNone(tools._decode_point(identity_with_sign))
+        self.assertIsNone(tools._decode_point(no_x))
+        self.assertFalse(tools.ed25519_verify(identity_with_sign, message, base + one))
+        self.assertFalse(tools.ed25519_verify(no_x, message, signature))
+        self.assertFalse(tools.ed25519_verify(public_key, message, no_x + signature[32:]))
+
         self.assertFalse(tools.ed25519_verify(public_key[:31], message, signature))
         self.assertFalse(tools.ed25519_verify(public_key + b"\0", message, signature))
         self.assertFalse(tools.ed25519_verify(public_key, message, signature[:63]))

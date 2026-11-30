@@ -52,7 +52,8 @@ It runs:
 It skips everything that publishes: the release notes, the R2 upload, the GitHub Release and its tag, `appcast.xml`, `version.json` and the dSYMs. The run's summary says so. The R2 check proves that the keys authenticate, not that they can write, and nothing tries the push of `version.json`.
 
 Good to know:
-- Dry runs queue per branch in their own group, so they never wait behind, or replace, a waiting release or rollback.
+- Dry runs queue per branch in their own group, so they never replace a waiting release or rollback. A dry run on `main` shares the checks' queue with a release on `main`, so it can delay that release's checks by a few minutes.
+- Leave *Dry run* unticked only on `main`. On another branch such a run skips every job, but it still takes the release queue's single waiting slot and can replace a release or rollback that is waiting.
 - The version and build are a preview: the merge computes them again.
 - It uses the real signing secrets and notarizes with Apple, so each run adds two submissions to the notary history. It keeps no artifacts: the signed build stays on the runner, which is discarded.
 - It takes about as long as a release on the macOS runner.
@@ -165,7 +166,7 @@ If that push fails anyway, the release is already out on R2 and GitHub; update `
   Sparkle never offers an older build, so people who already installed the bad version keep it until the next release. Ship a fixed patch for them.
 
   The restored feed no longer lists the reverted build. New runs on `main` still get a higher build from the commit count, but re-running an old run (the same commit) could reuse that number: start a new run instead.
-- **Several merges in a row:** releases run one at a time. GitHub keeps only one waiting run per group, so if three merges land while a release runs, the middle one is skipped and its changes ship with the next. Its `release:minor` or `release:major` label is lost, so start a run by hand with that bump if it matters. A rollback started while a release waits replaces that waiting release. Dry runs use another queue, so they never hold up or replace a release.
+- **Several merges in a row:** releases run one at a time. GitHub keeps only one waiting run per group, so if three merges land while a release runs, the middle one is skipped and its changes ship with the next. Its `release:minor` or `release:major` label is lost, so start a run by hand with that bump if it matters. A rollback started while a release waits replaces that waiting release. Dry runs use another queue, so they never replace a release; on `main` they can delay a release's checks by a few minutes.
 
 ## Test locally
 
