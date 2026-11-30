@@ -2,13 +2,105 @@
 """Tests for release_tools.py. Run: python3 -m unittest discover -s scripts/release"""
 
 import argparse
+import base64
+import contextlib
+import io
 import json
+import os
+import plistlib
+import tempfile
 import unittest
 import xml.etree.ElementTree as ET
+from unittest import mock
 
 import release_tools as tools
 
 NS = {"sparkle": tools.SPARKLE_NS}
+
+# RFC 8032, section 7.1: public key, message and signature of TEST 1, 2, 3 and SHA(abc).
+RFC8032_VECTORS = [
+    (
+        "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+        "",
+        "e5564300c360ac729086e2cc806e828a84877f1eb8e5d974d873e065224901555fb8821590a33bacc61e39701cf9b46bd25bf5f0595bbe24655141438e7a100b",
+    ),
+    (
+        "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+        "72",
+        "92a009a9f0d4cab8720e820b5f642540a2b27b5416503f8fb3762223ebdb69da085ac1e43e15996e458f3613d0f11d8c387b2eaeb4302aeeb00d291612bb0c00",
+    ),
+    (
+        "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+        "af82",
+        "6291d657deec24024827e69c3abe01a30ce548a284743a445e3680d7db5ac3ac18ff9b538d16f290ae67f760984dc6594a7c15e9716ed28dc027beceea1ec40a",
+    ),
+    (
+        "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+        "ddaf35a193617abacc417349ae20413112e6fa4e89a97ea20a9eeee64b55d39a2192992a274fc1a836ba3c23a3feebbd454d4423643ce80e2a9ac94fa54ca49f",
+        "dc2a4459e7369633a52b1bf277839a00201009a3efbf3ecb69bea2186c26b58909351fc9ac90b3ecfdfbc7c66431e0303dca179c138ac17ad9bef1177331a704",
+    ),
+]
+
+# TEST 2 in base64, as sign_update and generate_keys print them.
+TEST2_PUBLIC_KEY = "PUAXw+hDiVqStwqnTRt+vJyYLM8uxJaMwM1V8Sr0Zgw="
+TEST2_SIGNATURE = "kqAJqfDUyrhyDoILX2QlQKKye1QWUD+Ps3YiI+vbadoIWsHkPhWZbkWPNhPQ8R2MOHsurrQwKu6wDSkWErsMAA=="
+TEST2_ARCHIVE = b"\x72"
+TEST1_PUBLIC_KEY = base64.b64encode(bytes.fromhex(RFC8032_VECTORS[0][0])).decode()
+
+# The shape of today's public feed: two items, the newest first, with signed enclosures.
+PUBLISHED_FEED = """<?xml version="1.0" encoding="utf-8"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+  <channel>
+    <title>CleanerXcode</title>
+    <item>
+      <title>Version 1.0.1</title>
+      <pubDate>Fri, 27 Nov 2026 18:00:00 GMT</pubDate>
+      <sparkle:version>230</sparkle:version>
+      <sparkle:shortVersionString>1.0.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description>&lt;ul&gt;&lt;li&gt;Fixes&lt;/li&gt;&lt;/ul&gt;</description>
+      <enclosure url="https://downloads.example.com/CleanerXcode-1.0.1-230.zip" length="5012345" type="application/octet-stream" sparkle:edSignature="c2lnbmF0dXJl" />
+    </item>
+    <item>
+      <title>Version 1.0.0</title>
+      <pubDate>Fri, 27 Nov 2026 12:00:00 GMT</pubDate>
+      <sparkle:version>228</sparkle:version>
+      <sparkle:shortVersionString>1.0.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description>&lt;p&gt;First release.&lt;/p&gt;</description>
+      <enclosure url="https://downloads.example.com/CleanerXcode-1.0.0-228.zip" length="5000000" type="application/octet-stream" sparkle:edSignature="c2lnbmF0dXJl" />
+    </item>
+  </channel>
+</rss>
+"""
+
+
+def feed(*items):
+    return (
+        '<rss xmlns:sparkle="%s" version="2.0"><channel><title>CleanerXcode</title>%s</channel></rss>'
+        % (tools.SPARKLE_NS, "".join(items))
+    )
+
+
+def item(build):
+    return "<item><sparkle:version>%s</sparkle:version></item>" % build
+
+
+@contextlib.contextmanager
+def environment(**values):
+    """Only the given R2 keys and GITHUB_ACTIONS, whatever the shell running the tests has."""
+    with mock.patch.dict(os.environ, values):
+        for name in ("R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "GITHUB_ACTIONS"):
+            if name not in values:
+                os.environ.pop(name, None)
+        yield
+
+
+def run(argv):
+    output = io.StringIO()
+    with contextlib.redirect_stdout(output), contextlib.redirect_stderr(io.StringIO()):
+        status = tools.main(argv)
+    return status, output.getvalue()
 
 
 def appcast_args(version="1.0.1", build=221, keep=10):
@@ -51,6 +143,246 @@ class BuildNumberTests(unittest.TestCase):
     def test_the_build_follows_the_commits_and_never_goes_back(self):
         self.assertEqual(tools.build_number(220, 116), 220)
         self.assertEqual(tools.build_number(50, 116), 117)
+
+    def test_the_build_stays_above_the_published_one(self):
+        self.assertEqual(tools.build_number(229, 116, 228), 229)
+        self.assertEqual(tools.build_number(228, 116, 228), 229)
+        self.assertEqual(tools.build_number(200, 116, 230), 231)
+        self.assertEqual(tools.build_number(50, 116, 0), 117)
+
+
+class PublishedBuildTests(unittest.TestCase):
+
+    def test_the_highest_build_wins_not_the_first(self):
+        self.assertEqual(tools.highest_published_build(feed(item(228), item(230), item(229))), 230)
+
+    def test_todays_feed(self):
+        self.assertEqual(tools.highest_published_build(PUBLISHED_FEED), 230)
+
+    def test_no_feed_or_no_items_is_zero(self):
+        self.assertEqual(tools.highest_published_build(None), 0)
+        self.assertEqual(tools.highest_published_build("  "), 0)
+        self.assertEqual(tools.highest_published_build(feed()), 0)
+
+    def test_the_older_enclosure_attribute_counts(self):
+        old = '<item><enclosure url="https://x/y.zip" sparkle:version="231" /></item>'
+
+        self.assertEqual(tools.highest_published_build(feed(old, item(230))), 231)
+
+    def test_anything_but_a_feed_fails(self):
+        for text in ("<rss><channel>", "<html><body>Not found</body></html>", feed(item("1.0.0")), feed(item(""))):
+            with self.subTest(text=text), self.assertRaises(ValueError):
+                tools.highest_published_build(text)
+
+
+class Ed25519Tests(unittest.TestCase):
+
+    @staticmethod
+    def vector(index):
+        public_key, message, signature = RFC8032_VECTORS[index]
+        return bytes.fromhex(public_key), bytes.fromhex(message), bytes.fromhex(signature)
+
+    @staticmethod
+    def flipped(data, index):
+        changed = bytearray(data)
+        changed[index] ^= 1
+        return bytes(changed)
+
+    def test_the_rfc_8032_vectors_verify(self):
+        for index in range(len(RFC8032_VECTORS)):
+            with self.subTest(vector=index):
+                self.assertTrue(tools.ed25519_verify(*self.vector(index)))
+
+    def test_a_changed_message_or_another_key_fails(self):
+        public_key, _, signature = self.vector(1)
+        other_key, _, _ = self.vector(0)
+
+        self.assertFalse(tools.ed25519_verify(public_key, b"\x73", signature))
+        self.assertFalse(tools.ed25519_verify(other_key, b"\x72", signature))
+
+    def test_a_changed_signature_fails(self):
+        public_key, message, signature = self.vector(1)
+        s_plus_l = (int.from_bytes(signature[32:], "little") + tools.ED_L).to_bytes(32, "little")
+
+        self.assertFalse(tools.ed25519_verify(public_key, message, self.flipped(signature, 0)))
+        self.assertFalse(tools.ed25519_verify(public_key, message, self.flipped(signature, 40)))
+        self.assertFalse(tools.ed25519_verify(public_key, message, signature[:32] + s_plus_l))
+
+    def test_a_non_canonical_key_or_wrong_sizes_fail(self):
+        public_key, message, signature = self.vector(1)
+        non_canonical = (2**255 - 19).to_bytes(32, "little")
+
+        self.assertFalse(tools.ed25519_verify(non_canonical, message, signature))
+
+        # The identity point written as y = p + 1 instead of y = 1: the equation would hold, so
+        # only the canonical-encoding check rejects it, as the key and as R.
+        identity = (1).to_bytes(32, "little")
+        identity_as_p_plus_1 = (2**255 - 18).to_bytes(32, "little")
+        base = tools.ED_BASE[1].to_bytes(32, "little")
+        zero, one = (0).to_bytes(32, "little"), (1).to_bytes(32, "little")
+
+        self.assertFalse(tools.ed25519_verify(identity_as_p_plus_1, message, base + one))
+        self.assertFalse(tools.ed25519_verify(identity, message, identity_as_p_plus_1 + zero))
+
+        self.assertFalse(tools.ed25519_verify(public_key[:31], message, signature))
+        self.assertFalse(tools.ed25519_verify(public_key + b"\0", message, signature))
+        self.assertFalse(tools.ed25519_verify(public_key, message, signature[:63]))
+        self.assertFalse(tools.ed25519_verify(public_key, message, signature + b"\0"))
+
+
+class SparkleSignatureTests(unittest.TestCase):
+
+    @staticmethod
+    def problems(embedded=TEST2_PUBLIC_KEY, expected=TEST2_PUBLIC_KEY, signature=TEST2_SIGNATURE, archive=TEST2_ARCHIVE):
+        info_plist = {} if embedded is None else {"SUPublicEDKey": embedded}
+        return tools.sparkle_signature_problems(info_plist, expected, signature, archive)
+
+    def test_a_signature_made_with_the_apps_key_passes(self):
+        self.assertEqual(self.problems(), [])
+
+    def test_spaces_around_the_values_are_ignored(self):
+        self.assertEqual(self.problems(expected=" %s\n" % TEST2_PUBLIC_KEY, signature="%s\n" % TEST2_SIGNATURE), [])
+
+    def test_each_problem_is_reported(self):
+        short_key = base64.b64encode(b"\1" * 31).decode()
+        short_signature = base64.b64encode(base64.b64decode(TEST2_SIGNATURE)[:63]).decode()
+        cases = {
+            "no key": (self.problems(embedded=None), "no SUPublicEDKey"),
+            "unexpanded": (self.problems(embedded="$(SPARKLE_PUBLIC_ED_KEY)"), "SUPublicEDKey in the app is not"),
+            "not base64": (self.problems(expected="not base64!!"), "SPARKLE_PUBLIC_ED_KEY is not"),
+            "short key": (self.problems(expected=short_key), "SPARKLE_PUBLIC_ED_KEY is not"),
+            "other key": (self.problems(embedded=TEST1_PUBLIC_KEY), "differs from the SPARKLE_PUBLIC_ED_KEY"),
+            "short signature": (self.problems(signature=short_signature), "not a base64 Ed25519 signature"),
+            "changed archive": (self.problems(archive=b"\x73"), "does not verify"),
+        }
+
+        for name, (problems, expected) in cases.items():
+            with self.subTest(case=name):
+                self.assertTrue(problems)
+                self.assertTrue(any(expected in problem for problem in problems), problems)
+
+    def test_the_signature_is_checked_with_the_key_in_the_app(self):
+        problems = self.problems(expected=TEST1_PUBLIC_KEY)
+
+        self.assertEqual(len(problems), 1)
+        self.assertIn("differs from the SPARKLE_PUBLIC_ED_KEY", problems[0])
+
+        problems = self.problems(embedded=TEST1_PUBLIC_KEY)
+
+        self.assertEqual(len(problems), 2)
+        self.assertTrue(any("does not verify" in problem for problem in problems), problems)
+
+
+class R2KeyTests(unittest.TestCase):
+
+    ACCESS = "0123456789abcdef0123456789ABCDEF"
+    SECRET = "0123456789abcdef" * 4
+
+    def assertNoValue(self, problems, *values):
+        for problem in problems:
+            for value in values:
+                self.assertNotIn(value.strip(), problem)
+
+    def test_s3_keys_pass(self):
+        self.assertEqual(tools.r2_key_problems(self.ACCESS, self.SECRET), [])
+        self.assertEqual(tools.r2_key_problems(self.ACCESS.lower(), self.SECRET.upper()), [])
+
+    def test_a_token_value_names_the_key_and_its_length(self):
+        token = "t" * 85
+        problems = tools.r2_key_problems(token, None)
+
+        self.assertEqual(len(problems), 1)
+        self.assertIn("R2_ACCESS_KEY_ID", problems[0])
+        self.assertIn("85", problems[0])
+        self.assertNoValue(problems, token)
+
+    def test_the_right_length_with_other_characters_fails(self):
+        value = "g" + self.ACCESS[1:]
+        problems = tools.r2_key_problems(value, None)
+
+        self.assertEqual(len(problems), 1)
+        self.assertIn("not hex", problems[0])
+        self.assertNoValue(problems, value)
+
+    def test_a_trailing_newline_fails(self):
+        problems = tools.r2_key_problems(self.ACCESS + "\n", None)
+
+        self.assertEqual(len(problems), 1)
+        self.assertNoValue(problems, self.ACCESS)
+
+    def test_swapped_keys_fail_twice(self):
+        problems = tools.r2_key_problems(self.SECRET, self.ACCESS)
+
+        self.assertEqual(len(problems), 2)
+        self.assertIn("R2_ACCESS_KEY_ID", problems[0])
+        self.assertIn("R2_SECRET_ACCESS_KEY", problems[1])
+        self.assertNoValue(problems, self.SECRET, self.ACCESS)
+
+    def test_a_missing_key_is_not_checked(self):
+        self.assertEqual(tools.r2_key_problems(None, None), [])
+        self.assertEqual(tools.r2_key_problems(None, self.SECRET), [])
+        self.assertEqual(len(tools.r2_key_problems("", None)), 1)
+
+
+class CommandLineTests(unittest.TestCase):
+
+    def test_highest_build_reads_the_feed(self):
+        with mock.patch("sys.stdin", io.StringIO(feed(item(228)))):
+            self.assertEqual(run(["highest-build"]), (0, "228\n"))
+
+    def test_build_number_takes_the_published_build(self):
+        self.assertEqual(
+            run(["build-number", "--commit-count", "200", "--project-build", "116", "--published-build", "228"]),
+            (0, "229\n"),
+        )
+        self.assertEqual(run(["build-number", "--commit-count", "200", "--project-build", "116"]), (0, "200\n"))
+
+    def test_check_sparkle_signature(self):
+        with tempfile.TemporaryDirectory() as directory:
+            info_plist = os.path.join(directory, "Info.plist")
+            archive = os.path.join(directory, "update.zip")
+            with open(info_plist, "wb") as handle:
+                plistlib.dump({"SUPublicEDKey": TEST2_PUBLIC_KEY}, handle, fmt=plistlib.FMT_BINARY)
+            with open(archive, "wb") as handle:
+                handle.write(TEST2_ARCHIVE)
+            argv = [
+                "check-sparkle-signature",
+                "--info-plist", info_plist,
+                "--expected-public-key", TEST2_PUBLIC_KEY,
+                "--signature", TEST2_SIGNATURE,
+                "--file", archive,
+            ]
+
+            with environment():
+                self.assertEqual(run(argv)[0], 0)
+
+            with open(archive, "wb") as handle:
+                handle.write(b"\x73")
+
+            with environment():
+                status, output = run(argv)
+            self.assertEqual(status, 1)
+            self.assertTrue(output.startswith("Error: "), output)
+
+            with environment(GITHUB_ACTIONS="true"):
+                status, output = run(argv)
+            self.assertEqual(status, 1)
+            self.assertTrue(output.startswith("::error::"), output)
+
+    def test_check_r2_keys(self):
+        token = "t" * 85
+
+        with environment(R2_ACCESS_KEY_ID=R2KeyTests.ACCESS, R2_SECRET_ACCESS_KEY=R2KeyTests.SECRET):
+            self.assertEqual(run(["check-r2-keys"])[0], 0)
+
+        with environment(R2_ACCESS_KEY_ID=token, GITHUB_ACTIONS="true"):
+            status, output = run(["check-r2-keys"])
+        self.assertEqual(status, 1)
+        self.assertTrue(output.startswith("::error::"), output)
+        self.assertNotIn(token, output)
+
+        with environment():
+            self.assertEqual(run(["check-r2-keys"])[0], 2)
 
 
 class LabelTests(unittest.TestCase):

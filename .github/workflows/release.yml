@@ -1,12 +1,16 @@
 # Publishes a new version after every merge to main (C42).
 #
 #   test     the same checks as a pull request (ci.yml)
-#   plan     skip-release? which bump? the version and the build number
+#   plan     skip-release? which bump? the version and the build number (above the public appcast's)
 #   release  Developer ID archive, Sparkle helpers re-signed, notarized and stapled app and DMG,
-#            Sparkle-signed zip, then: R2 files -> GitHub Release -> appcast.xml -> version.json
+#            Sparkle-signed zip checked with the app's key, then: R2 files -> GitHub Release ->
+#            appcast.xml -> version.json
 #
 # Labels on the merged pull request: release:minor, release:major or skip-release (no label is a
 # patch). A run started by hand picks the bump. docs/RELEASE.md lists the secrets and variables.
+#
+# A run started by hand with *dry run* on any branch does everything up to the update's signature
+# check and read-only Sentry and R2 checks, then stops: nothing is uploaded, tagged or pushed.
 #
 # Secrets reach only the steps that use them. The checkout keeps no token, and the signing
 # keychain is removed before any later step downloads or uploads anything.
@@ -22,10 +26,15 @@ on:
         type: choice
         options: [patch, minor, major]
         default: patch
+      dry_run:
+        description: Dry run on any branch (build, sign, notarize and check; publish nothing)
+        type: boolean
+        default: false
 
-# One release at a time, never cancelled halfway.
+# One release at a time, never cancelled halfway. Dry runs queue per branch in their own group,
+# so they never wait behind, or replace, a waiting release or rollback (group "release").
 concurrency:
-  group: release
+  group: ${{ inputs.dry_run == true && format('release-dry-run-{0}', github.ref) || 'release' }}
   cancel-in-progress: false
 
 permissions:
@@ -39,12 +48,12 @@ env:
 jobs:
   test:
     name: Checks
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || inputs.dry_run == true
     uses: ./.github/workflows/ci.yml
 
   plan:
     name: Plan the release
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || inputs.dry_run == true
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -67,8 +76,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           MANUAL_BUMP: ${{ inputs.bump }}
+          DRY_RUN: ${{ inputs.dry_run }}
         run: |
           if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            if [ "$DRY_RUN" = "true" ]; then
+              echo "::notice::Dry run on $GITHUB_REF_NAME: nothing will be published."
+            fi
             echo "skip=false" >> "$GITHUB_OUTPUT"
             echo "kind=${MANUAL_BUMP:-patch}" >> "$GITHUB_OUTPUT"
             echo "pr=" >> "$GITHUB_OUTPUT"
@@ -99,6 +112,8 @@ jobs:
         if: steps.bump.outputs.skip == 'false'
         env:
           KIND: ${{ steps.bump.outputs.kind }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          CONFIGURED_DOWNLOADS_URL: ${{ vars.DOWNLOADS_BASE_URL }}
         run: |
           tools=scripts/release/release_tools.py
           pbxproj=CleanerXcode.xcodeproj/project.pbxproj
@@ -106,22 +121,47 @@ jobs:
           project_build="$(python3 "$tools" project-setting --name CURRENT_PROJECT_VERSION --bundle-id "$APP_BUNDLE_ID" < "$pbxproj")"
           tags="$(git tag --list 'v*' | tr '\n' ' ')"
 
+          case "$CONFIGURED_DOWNLOADS_URL" in
+            https://*) ;;
+            *) echo "::error::DOWNLOADS_BASE_URL must start with https://"; exit 1 ;;
+          esac
+          feed="${CONFIGURED_DOWNLOADS_URL%/}/appcast.xml"
+
+          # A build must stay above every published one, even one the commit count does not reach.
+          # Only a missing feed means "nothing published yet"; any other answer stops the plan.
+          status="$(curl -sS -L --retry 3 --retry-delay 5 --max-time 60 \
+            -o "$RUNNER_TEMP/appcast.xml" -w '%{http_code}' "$feed" || true)"
+          case "$status" in
+            200)
+              published="$(python3 "$tools" highest-build < "$RUNNER_TEMP/appcast.xml")" \
+                || { echo "::error::$feed is not a Sparkle feed: not guessing the build."; exit 1; }
+              ;;
+            404) published=0; echo "No appcast at $feed yet." ;;
+            *) echo "::error::Could not read $feed (HTTP ${status:-none}): not guessing the build."; exit 1 ;;
+          esac
+
+          commits="$(git rev-list --count HEAD)"
           version="$(python3 "$tools" next-version --tags "$tags" --project-version "$project_version" --bump "$KIND")"
-          build="$(python3 "$tools" build-number --commit-count "$(git rev-list --count HEAD)" --project-build "$project_build")"
+          build="$(python3 "$tools" build-number --commit-count "$commits" --project-build "$project_build" --published-build "$published")"
 
           if git rev-parse -q --verify "refs/tags/v$version" >/dev/null; then
             echo "::error::The tag v$version already exists."
             exit 1
           fi
 
-          echo "Version $version, build $build"
+          detail="commits $commits, project $project_build, published $published"
+          if [ "$DRY_RUN" = "true" ]; then
+            echo "Dry run: a release now would use version $version, build $build ($detail)"
+          else
+            echo "Version $version, build $build ($detail)"
+          fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "build=$build" >> "$GITHUB_OUTPUT"
 
   release:
-    name: Build, notarize and publish
+    name: ${{ inputs.dry_run == true && 'Build, notarize and check (dry run)' || 'Build, notarize and publish' }}
     needs: [test, plan]
-    if: github.ref == 'refs/heads/main' && needs.plan.outputs.skip == 'false'
+    if: (github.ref == 'refs/heads/main' || inputs.dry_run == true) && needs.plan.outputs.skip == 'false'
     runs-on: xcode-27
     timeout-minutes: 90
     permissions:
@@ -134,6 +174,8 @@ jobs:
       SIGNING_IDENTITY: Developer ID Application
       R2_BUCKET: ${{ vars.R2_BUCKET }}
       WORK: ${{ github.workspace }}/.build/release
+      # Only a real run on main publishes; every publishing step checks this (defence in depth).
+      PUBLISH: ${{ github.ref == 'refs/heads/main' && inputs.dry_run != true }}
     steps:
       - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -156,6 +198,8 @@ jobs:
           HAS_R2_BUCKET: ${{ vars.R2_BUCKET != '' }}
           HAS_DOWNLOADS_URL: ${{ vars.DOWNLOADS_BASE_URL != '' }}
           CONFIGURED_DOWNLOADS_URL: ${{ vars.DOWNLOADS_BASE_URL }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
         run: |
           missing=()
           for pair in \
@@ -179,6 +223,9 @@ jobs:
             printf '::error::Missing release setting: %s\n' "${missing[@]}"
             exit 1
           fi
+
+          # The S3 keys, not the API token: a wrong value used to fail only at the upload, 20 minutes in.
+          python3 scripts/release/release_tools.py check-r2-keys
 
           case "$CONFIGURED_DOWNLOADS_URL" in
             https://*) ;;
@@ -302,7 +349,71 @@ jobs:
           echo "ED_SIGNATURE=$signature" >> "$GITHUB_ENV"
           echo "ZIP_LENGTH=$length" >> "$GITHUB_ENV"
 
+      # The update must verify with the key the app carries, and that key must be the configured one;
+      # a mismatch stops here, before anything reaches R2.
+      - name: Check the update's signature
+        env:
+          SPARKLE_PUBLIC_ED_KEY: ${{ vars.SPARKLE_PUBLIC_ED_KEY }}
+        run: |
+          python3 scripts/release/release_tools.py check-sparkle-signature \
+            --info-plist "$APP/Contents/Info.plist" \
+            --expected-public-key "$SPARKLE_PUBLIC_ED_KEY" \
+            --signature "$ED_SIGNATURE" \
+            --file "$ZIP"
+
+      # A dry run stops before publishing. These read-only checks stand in for the steps it skips.
+      # The Sentry call proves the token reaches godolabs/cleanerxcode-macos (.sentryclirc), where
+      # the dSYM upload once failed with "organization not found".
+      - name: Check the Sentry token
+        if: env.PUBLISH != 'true'
+        env:
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+        run: |
+          if [ -z "$SENTRY_AUTH_TOKEN" ]; then
+            echo "::warning::SENTRY_AUTH_TOKEN is not set: a release would skip the dSYMs."
+            exit 0
+          fi
+          command -v sentry-cli >/dev/null || brew install getsentry/tools/sentry-cli
+          sentry-cli releases list > /dev/null
+          echo "The Sentry token can read godolabs/cleanerxcode-macos."
+
+      # Reading the feed proves the R2 keys authenticate without writing anything. A missing feed
+      # (404) proves it too and only warns; 401, 403 or any other error fails.
+      - name: Check the R2 keys
+        if: env.PUBLISH != 'true'
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_EC2_METADATA_DISABLED: "true"
+        run: |
+          endpoint="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
+          if aws s3api head-object --bucket "$R2_BUCKET" --key appcast.xml --endpoint-url "$endpoint" \
+            > /dev/null 2> "$WORK/head-object.err"; then
+            echo "The R2 keys can read $R2_BUCKET."
+          elif grep -qE '404|Not Found|NoSuchKey' "$WORK/head-object.err"; then
+            echo "::warning::$R2_BUCKET has no appcast.xml, but the R2 keys authenticated."
+          else
+            cat "$WORK/head-object.err" >&2
+            echo "::error::The R2 keys could not read $R2_BUCKET."
+            exit 1
+          fi
+
+      - name: Summarize the dry run
+        if: env.PUBLISH != 'true'
+        run: |
+          {
+            printf 'Dry run of CleanerXcode %s (%s) on `%s`:\n\n' "$VERSION" "$BUILD" "$GITHUB_REF_NAME"
+            echo "- archived, signed, notarized and stapled the app and the DMG;"
+            echo "- the update's signature verifies with the key built into the app;"
+            echo "- the Sentry token (when set) and the R2 keys work."
+            echo
+            echo "Nothing was published: no R2 upload, GitHub Release, tag, appcast, version.json or dSYMs."
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Write the release notes
+        if: env.PUBLISH == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ needs.plan.outputs.pr }}
@@ -317,6 +428,7 @@ jobs:
           echo "NOTES=$notes" >> "$GITHUB_ENV"
 
       - name: Upload the update and the installer to R2
+        if: env.PUBLISH == 'true'
         env:
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
@@ -335,6 +447,7 @@ jobs:
           put "$DMG" "latest/CleanerXcode.dmg" application/x-apple-diskimage "public, max-age=300"
 
       - name: Create the GitHub Release
+        if: env.PUBLISH == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -347,6 +460,7 @@ jobs:
             --latest
 
       - name: Publish the appcast
+        if: env.PUBLISH == 'true'
         env:
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
@@ -388,6 +502,7 @@ jobs:
 
       # RELEASE_PUSH_TOKEN is only needed when a rule on main blocks pushes from GITHUB_TOKEN.
       - name: Point version.json at the new installer
+        if: env.PUBLISH == 'true'
         env:
           PUSH_TOKEN: ${{ secrets.RELEASE_PUSH_TOKEN || github.token }}
         run: |
@@ -429,6 +544,7 @@ jobs:
 
       # Runs after the publication, without the keychain or the R2 keys; a failure only warns.
       - name: Upload the dSYMs to Sentry
+        if: env.PUBLISH == 'true'
         continue-on-error: true
         env:
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}

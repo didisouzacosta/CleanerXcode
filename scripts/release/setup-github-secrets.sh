@@ -7,7 +7,9 @@
 # Usage: scripts/release/setup-github-secrets.sh
 # Needs: gh (logged in with access to the repository), asc for the Developer ID path that starts
 # from a CSR, and Xcode to fetch Sparkle's tools. Private files it creates go to
-# ~/.cleanerxcode-release (mode 700); delete that folder once the secrets are saved.
+# ~/.cleanerxcode-release (mode 700). Keep that folder and back it up (an encrypted disk or a
+# password manager): it holds the Developer ID private key and CSR you need to renew the
+# certificate.
 set -euo pipefail
 
 readonly ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -35,13 +37,22 @@ should_write() {
   [[ "$answer" =~ ^[Yy]$ ]]
 }
 
-# Reads a value without echoing it and saves it as a secret.
+# Reads a value without echoing it and saves it as a secret. With a third argument (the variable
+# release_tools.py check-r2-keys reads), its shape is checked first and asked again until it fits or
+# is left empty; the value is never printed.
 secret_from_prompt() {
-  local name="$1" prompt="$2" value
+  local name="$1" prompt="$2" shape="${3:-}" value
   should_write "$name" || { echo "Kept $name."; return; }
-  read -r -s -p "$prompt: " value
-  echo
-  [ -n "$value" ] || { echo "Empty: skipped $name."; return; }
+  while :; do
+    read -r -s -p "$prompt: " value
+    echo
+    [ -n "$value" ] || { echo "Empty: skipped $name."; return; }
+    [ -z "$shape" ] && break
+    # The value goes through the environment of a subshell, never through argv.
+    ( unset R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY
+      export "$shape=$value"
+      python3 "$ROOT/scripts/release/release_tools.py" check-r2-keys ) && break
+  done
   printf '%s' "$value" | gh secret set "$name"
   unset value
   echo "Saved $name."
@@ -140,13 +151,14 @@ else
 fi
 
 title "Cloudflare R2"
-echo "Create a token at R2 > Manage API tokens: Object Read & Write, only the bucket cleanerxcode-downloads."
+echo "Create a token at R2 > Manage API tokens: Object Read & Write, only the bucket cleanerxcode-downloads,"
+echo "then copy the Access Key ID and the Secret Access Key it shows once, not the token value."
 if should_write R2_ACCOUNT_ID; then
   printf '%s' "$R2_ACCOUNT_ID_DEFAULT" | gh secret set R2_ACCOUNT_ID
   echo "Saved R2_ACCOUNT_ID."
 fi
-secret_from_prompt R2_ACCESS_KEY_ID "Access Key ID"
-secret_from_prompt R2_SECRET_ACCESS_KEY "Secret Access Key"
+secret_from_prompt R2_ACCESS_KEY_ID "Access Key ID (32 hex characters)" R2_ACCESS_KEY_ID
+secret_from_prompt R2_SECRET_ACCESS_KEY "Secret Access Key (64 hex characters)" R2_SECRET_ACCESS_KEY
 
 title "Analytics and crash reports (optional, Enter skips)"
 secrets_file="$ROOT/CleanerXcode/Secrets.xcconfig"
@@ -160,13 +172,14 @@ for name in HIMETRICA_API_KEY SENTRY_DSN; do
   fi
   unset value
 done
-secret_from_prompt SENTRY_AUTH_TOKEN "Sentry auth token (project:releases)"
+secret_from_prompt SENTRY_AUTH_TOKEN "Sentry organization token of godolabs"
 
 title "Push token (optional)"
-echo "Only if a rule on main blocks pushes from GITHUB_TOKEN (see docs/RELEASE.md)."
+echo "Not needed without a ruleset on main (see docs/RELEASE.md); Enter skips."
 secret_from_prompt RELEASE_PUSH_TOKEN "Fine-grained token with Contents: Read and write"
 
 title "Done"
 gh secret list
 gh variable list
-echo "Delete $PRIVATE_DIR once you have backed up what you need."
+echo "Keep $PRIVATE_DIR and back it up (an encrypted disk or a password manager):"
+echo "it holds the Developer ID private key and CSR for the renewal, and the .p12 password."
