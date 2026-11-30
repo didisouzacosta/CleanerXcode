@@ -15,6 +15,8 @@
 # Secrets reach only the steps that use them. The checkout keeps no token, and the signing
 # keychain is removed before any later step downloads or uploads anything.
 name: Release
+# A dry run is titled as such in the run list; an empty title keeps GitHub's usual one.
+run-name: ${{ inputs.dry_run == true && format('Dry run on {0}', github.ref_name) || '' }}
 
 on:
   push:
@@ -158,8 +160,10 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "build=$build" >> "$GITHUB_OUTPUT"
 
+  # A fixed name: GitHub shows a skipped job's name expression unevaluated. The run's title, the
+  # plan's notice and the summary say when it is a dry run.
   release:
-    name: ${{ inputs.dry_run == true && 'Build, notarize and check (dry run)' || 'Build, notarize and publish' }}
+    name: Build, notarize and publish
     needs: [test, plan]
     if: (github.ref == 'refs/heads/main' || inputs.dry_run == true) && needs.plan.outputs.skip == 'false'
     runs-on: xcode-27
