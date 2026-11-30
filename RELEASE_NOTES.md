@@ -1,3 +1,9 @@
+# v1.0.2 - Build 244
+
+• Merge pull request #17 from didisouzacosta/release/dmg-layout
+
+Give the installer disk image a designed window
+
 # v1.0.1 - Build 230
 
 • Keep the DMG only on R2 (C42)
