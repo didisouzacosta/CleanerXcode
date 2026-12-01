@@ -28,10 +28,27 @@ símbolo geométrico em faixas tonais e muito respiro.
 | `cleanerxcode-simbolo-branco.svg` | Sobre fundos escuros, o Azul ou fotos |
 | `cleanerxcode-simbolo-reduzido.svg` | De 16 a 31 pt: favicon, listas e ícone do app pequeno |
 | `cleanerxcode-simbolo-template.svg` | Ícone da barra de menus (imagem template, preta) |
-| `cleanerxcode-icone.svg` | Ícone do app, grade de 1024 com placa de 824 |
-| `cleanerxcode-icone-reduzido.svg` | Ícone do app em 16 pt, 16 pt @2x e 32 pt |
+| `cleanerxcode-icone.svg` | Referência visual do ícone com a placa, grade de 1024 com placa de 824 (o app usa o `.icon`) |
+| `cleanerxcode-icone-reduzido.svg` | Referência visual do ícone pequeno, de 16 a 32 pt (o app usa o `.icon`) |
 
 Os símbolos usam a caixa `56 56 400 400`, com raio externo de 196.
+
+## Ícone do app (Icon Composer)
+
+O ícone do app é `CleanerXcode/Resources/AppIcon.icon`, um documento do Icon
+Composer. O macOS desenha a placa e o Liquid Glass; as camadas trazem só o
+fundo claro, o anel e o brilho. O README e o site usam imagens exportadas dele.
+
+O formato `.icon` não aceita arte por tamanho. Por isso o ícone usa o símbolo
+Completo em todos os tamanhos. Em 16 pt (1× e 2×) e em 32 pt @1× os segmentos
+se fundem num arco; a partir de 64 px os vãos aparecem.
+
+Isso diverge da seção 09 do manual, que pede o Reduzido em 32 pt ou menos. O
+favicon do site também usa o Completo. A escolha está em aberto com o dono:
+
+1. aceitar a exceção e registrá-la no manual;
+2. alargar os vãos só no `.icon`;
+3. usar o Reduzido no `.icon` inteiro.
 
 ## Regras rápidas
 
