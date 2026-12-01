@@ -1,3 +1,15 @@
+# v1.0.3 - Build 250
+
+• Merge branch 'brand/manual-de-marca': new brand and app icon (C44, C45)
+
+C44 adds the "Espaço liberado" brand manual and vector files in docs/brand.
+C45 switches the app icon to an Icon Composer document, the menu bar label
+to the brand's template symbol, and the README and site icons to the new
+logo.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
 # v1.0.2 - Build 244
 
 • Merge pull request #17 from didisouzacosta/release/dmg-layout
