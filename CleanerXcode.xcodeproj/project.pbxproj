@@ -7,8 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A94471EA2D9305470079ED9B /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = A94471E82D9305470079ED9B /* README.md */; };
-		A94471EB2D9305470079ED9B /* RELEASE_NOTES.md in Resources */ = {isa = PBXBuildFile; fileRef = A94471E92D9305470079ED9B /* RELEASE_NOTES.md */; };
 		C07A0001C07A0001C07A0001 /* Himetrica in Frameworks */ = {isa = PBXBuildFile; productRef = C07A0002C07A0002C07A0002 /* Himetrica */; };
 		C08A0001C08A0001C08A0001 /* Sentry in Frameworks */ = {isa = PBXBuildFile; productRef = C08A0002C08A0002C08A0002 /* Sentry */; };
 		C42A0001C42A0001C42A0001 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = C42A0002C42A0002C42A0002 /* Sparkle */; };
@@ -125,7 +123,6 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				A9D635862DA4423700C59CF5 /* resources */,
 				A9D98E0F2D8FCBEF000448A2 /* CleanerXcode */,
 			);
 			name = CleanerXcode;
@@ -210,8 +207,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A94471EA2D9305470079ED9B /* README.md in Resources */,
-				A94471EB2D9305470079ED9B /* RELEASE_NOTES.md in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
