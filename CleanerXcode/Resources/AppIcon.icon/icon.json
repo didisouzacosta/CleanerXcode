@@ -1,0 +1,91 @@
+{
+  "fill" : {
+    "linear-gradient" : [
+      "srgb:1.00000,1.00000,1.00000,1.00000",
+      "srgb:0.93333,0.96078,0.99216,1.00000"
+    ],
+    "orientation" : {
+      "start" : {
+        "x" : 0.5,
+        "y" : 0
+      },
+      "stop" : {
+        "x" : 0.5,
+        "y" : 1
+      }
+    }
+  },
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "glass" : true,
+          "image-name" : "Brilho.svg",
+          "name" : "Brilho"
+        }
+      ],
+      "name" : "Brilho",
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "specular" : true,
+      "translucency" : {
+        "enabled" : false,
+        "value" : 0.5
+      }
+    },
+    {
+      "layers" : [
+        {
+          "glass" : true,
+          "image-name" : "Segmento 1.svg",
+          "name" : "Segmento 1"
+        },
+        {
+          "glass" : true,
+          "image-name" : "Segmento 2.svg",
+          "name" : "Segmento 2"
+        },
+        {
+          "glass" : true,
+          "image-name" : "Segmento 3.svg",
+          "name" : "Segmento 3"
+        },
+        {
+          "glass" : true,
+          "image-name" : "Segmento 4.svg",
+          "name" : "Segmento 4"
+        },
+        {
+          "glass" : true,
+          "image-name" : "Segmento 5.svg",
+          "name" : "Segmento 5"
+        },
+        {
+          "glass" : true,
+          "image-name" : "Segmento 6.svg",
+          "name" : "Segmento 6"
+        },
+        {
+          "glass" : false,
+          "image-name" : "Quarto vazio.svg",
+          "name" : "Quarto vazio"
+        }
+      ],
+      "name" : "Anel",
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "specular" : true,
+      "translucency" : {
+        "enabled" : false,
+        "value" : 0.5
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "squares" : "shared"
+  }
+}

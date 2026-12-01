@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EEF5FD"/></linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.5" stop-color="#D3E4F8"/><stop offset="1" stop-color="#C3DAF5"/></linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0B2F7A" flood-opacity="0.18"/></filter>
+  </defs>
+  <rect x="100.0" y="100.0" width="824" height="824" rx="185" fill="url(#tile)" filter="url(#sh)"/>
+  <rect x="103.0" y="103.0" width="818" height="818" rx="182" fill="none" stroke="url(#rim)" stroke-width="6"/>
+  <g transform="translate(185.04,185.04) scale(1.2772)">
+    <path d="M 229.08 450.14 A 196 196 0 0 1 61.86 282.92 Q 60.43 269.00 74.43 269.00 L 130.76 269.00 Q 144.76 269.00 147.25 282.77 A 112 112 0 0 0 229.23 364.75 Q 243.00 367.24 243.00 381.24 L 243.00 437.57 Q 243.00 451.57 229.08 450.14 Z" fill="#0B2F7A"/>
+    <path d="M 61.86 229.08 A 196 196 0 0 1 229.08 61.86 Q 243.00 60.43 243.00 74.43 L 243.00 130.76 Q 243.00 144.76 229.23 147.25 A 112 112 0 0 0 147.25 229.23 Q 144.76 243.00 130.76 243.00 L 74.43 243.00 Q 60.43 243.00 61.86 229.08 Z" fill="#1C74F2"/>
+    <path d="M 282.92 61.86 A 196 196 0 0 1 450.14 229.08 Q 451.57 243.00 437.57 243.00 L 381.24 243.00 Q 367.24 243.00 364.75 229.23 A 112 112 0 0 0 282.77 147.25 Q 269.00 144.76 269.00 130.76 L 269.00 74.43 Q 269.00 60.43 282.92 61.86 Z" fill="#74C0FF"/>
+    <path d="M 256.00 194.00 Q 267.00 245.00 318.00 256.00 Q 267.00 267.00 256.00 318.00 Q 245.00 267.00 194.00 256.00 Q 245.00 245.00 256.00 194.00 Z" fill="#1C74F2"/>
+  </g>
+</svg>
