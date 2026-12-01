@@ -1,3 +1,33 @@
+# v1.0.4 - Build 253
+
+• Keep unused repository files out of the app bundle (C46)
+
+## Summary
+`resources/` was a synchronized folder of the `CleanerXcode` target, so `app-icon.png`, `preview.gif` (~5 MB), `download-button.png` and `version.json` were copied into `CleanerXcode.app/Contents/Resources`. The target's Resources phase also copied the root `README.md` and `RELEASE_NOTES.md`.
+
+Nothing reads any of them from the bundle:
+• `version.json`: the app fetches it from GitHub (`VERSION_FILE_URL`); `release.yml` and `rollback.yml` edit the repository copy.
+• `RELEASE_NOTES.md`: `release.yml` edits the repository copy; the Sparkle notes come from the PR.
+• Images: the README and the site point at them by repository path.
+• `make-dmg.sh` uses `Contents/Resources/AppIcon.icns`, which comes from `AppIcon.icon` and is still there.
+
+## Change
+• `resources` leaves the target's `fileSystemSynchronizedGroups`; `README.md` and `RELEASE_NOTES.md` leave the Resources phase. No file moved; all still show in the navigator.
+• New `Tests/App/AppBundleResourcesTests.swift`: the app bundle has none of the six files (positive control: the bundle is the `.app` and has `AppIcon.icns`).
+
+## Validation
+• Release build with exclusive DerivedData. `Contents/Resources` before: 10 entries. After: `AppIcon.icns`, `Assets.car`, `en.lproj`, `pt-BR.lproj`. App: 30 MB → 25 MB.
+• New test failed before the change (6 of 6) and passes after it. The full suite passes: 884 tests, 1113 cases, 0 failures.
+• `scripts/lint-swift.sh`: 0 violations.
+• Manager review (AGENTS.md, Level 1): approved, no blocking findings.
+
+Not exercised: a real Release workflow run (signing, notarization, Sparkle). The check that the workflow does not use these files was done by reading it.
+
+**Release:** no label means this merge publishes a patch release (1.0.4) through Sparkle. Add `skip-release` if you'd rather ship it with the next change.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+
 # v1.0.3 - Build 250
 
 • Merge branch 'brand/manual-de-marca': new brand and app icon (C44, C45)
