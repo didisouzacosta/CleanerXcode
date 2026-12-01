@@ -75,6 +75,39 @@ PUBLISHED_FEED = """<?xml version="1.0" encoding="utf-8"?>
 """
 
 
+# The cask published in didisouzacosta/homebrew-tap for 1.0.4, as it is.
+PUBLISHED_CASK = """cask "cleanerxcode" do
+  version "1.0.4"
+  sha256 "a5317da19e06a8e32820b44e47002fcc2191529ab3b1200a7330c6161ed0b7f1"
+
+  url "https://cleanerxcode.adrianosouzacosta.com.br/CleanerXcode-#{version}.dmg"
+  name "CleanerXcode"
+  desc "Frees disk space used by Xcode caches, simulators and archives"
+  homepage "https://cleanerxcode.adrianosouzacosta.com.br/"
+
+  livecheck do
+    url "https://cleanerxcode.adrianosouzacosta.com.br/appcast.xml"
+    strategy :sparkle, &:short_version
+  end
+
+  auto_updates true
+  depends_on macos: :tahoe
+
+  app "CleanerXcode.app"
+
+  zap trash: [
+    "~/Library/Caches/com.didisouzacosta.CleanerXcode",
+    "~/Library/HTTPStorages/com.didisouzacosta.CleanerXcode",
+    "~/Library/HTTPStorages/didisouzacosta.CleanerXcode",
+    "~/Library/Preferences/com.didisouzacosta.CleanerXcode.plist",
+    "~/Library/Preferences/didisouzacosta.CleanerXcode.plist",
+  ]
+end
+"""
+PUBLISHED_SHA = "a5317da19e06a8e32820b44e47002fcc2191529ab3b1200a7330c6161ed0b7f1"
+NEW_SHA = "0123456789abcdef" * 4
+
+
 def feed(*items):
     return (
         '<rss xmlns:sparkle="%s" version="2.0"><channel><title>CleanerXcode</title>%s</channel></rss>'
@@ -395,6 +428,108 @@ class CommandLineTests(unittest.TestCase):
 
         with environment():
             self.assertEqual(run(["check-r2-keys"])[0], 2)
+
+
+    def test_homebrew_cask_writes_the_file_and_prints_the_status(self):
+        with tempfile.TemporaryDirectory() as directory:
+            cask = os.path.join(directory, "cleanerxcode.rb")
+            output = os.path.join(directory, "updated.rb")
+            with open(cask, "w", encoding="utf-8") as handle:
+                handle.write(PUBLISHED_CASK)
+            argv = ["homebrew-cask", "--cask", cask, "--version", "1.0.5", "--sha256", NEW_SHA, "--output", output]
+
+            with environment():
+                self.assertEqual(run(argv), (0, "status=updated\n"))
+            with open(output, encoding="utf-8") as handle:
+                self.assertIn('  version "1.0.5"\n', handle.read())
+
+            unchanged = ["homebrew-cask", "--cask", cask, "--version", "1.0.4", "--sha256", PUBLISHED_SHA, "--output", output]
+            with environment():
+                self.assertEqual(run(unchanged), (0, "status=unchanged\n"))
+            with open(output, encoding="utf-8") as handle:
+                self.assertEqual(handle.read(), PUBLISHED_CASK)
+
+            with environment(GITHUB_ACTIONS="true"):
+                status, printed = run(["homebrew-cask", "--cask", cask, "--version", "1.0.3", "--sha256", NEW_SHA, "--output", output])
+            self.assertEqual(status, 1)
+            self.assertTrue(printed.startswith("::error::"), printed)
+            self.assertIn("newer", printed)
+
+
+class HomebrewCaskTests(unittest.TestCase):
+
+    @staticmethod
+    def changed_lines(before, after):
+        return [(old, new) for old, new in zip(before.splitlines(), after.splitlines()) if old != new]
+
+    def test_only_the_version_and_the_sha_change(self):
+        cask, status = tools.update_homebrew_cask(PUBLISHED_CASK, "1.0.5", NEW_SHA)
+
+        self.assertEqual(status, "updated")
+        self.assertEqual(len(cask.splitlines()), len(PUBLISHED_CASK.splitlines()))
+        self.assertEqual(
+            self.changed_lines(PUBLISHED_CASK, cask),
+            [
+                ('  version "1.0.4"', '  version "1.0.5"'),
+                ('  sha256 "%s"' % PUBLISHED_SHA, '  sha256 "%s"' % NEW_SHA),
+            ],
+        )
+        self.assertTrue(cask.endswith("end\n"))
+
+    def test_the_same_version_and_sha_leave_the_cask_as_it_is(self):
+        self.assertEqual(tools.update_homebrew_cask(PUBLISHED_CASK, "1.0.4", PUBLISHED_SHA), (PUBLISHED_CASK, "unchanged"))
+
+    def test_a_new_sha_for_the_same_version_replaces_only_the_sha(self):
+        cask, status = tools.update_homebrew_cask(PUBLISHED_CASK, "1.0.4", NEW_SHA)
+
+        self.assertEqual(status, "updated")
+        self.assertEqual(self.changed_lines(PUBLISHED_CASK, cask), [('  sha256 "%s"' % PUBLISHED_SHA, '  sha256 "%s"' % NEW_SHA)])
+
+    def test_an_uppercase_sha_is_written_in_lowercase(self):
+        cask, _ = tools.update_homebrew_cask(PUBLISHED_CASK, "1.0.5", " %s\n" % NEW_SHA.upper())
+
+        self.assertIn('  sha256 "%s"\n' % NEW_SHA, cask)
+
+    def test_an_invalid_version_fails(self):
+        for version in ("1.0", "v1.0.5", "1.0.5-beta", "", "1.0.5 "):
+            with self.subTest(version=version), self.assertRaises(ValueError):
+                tools.update_homebrew_cask(PUBLISHED_CASK, version, NEW_SHA)
+
+    def test_an_invalid_sha_fails(self):
+        for sha in (NEW_SHA[:63], NEW_SHA + "0", "g" + NEW_SHA[1:], ""):
+            with self.subTest(sha=sha), self.assertRaises(ValueError):
+                tools.update_homebrew_cask(PUBLISHED_CASK, "1.0.5", sha)
+
+    def test_a_missing_or_repeated_stanza_fails(self):
+        version_line = '  version "1.0.4"\n'
+        sha_line = '  sha256 "%s"\n' % PUBLISHED_SHA
+        cases = {
+            "no sha256": PUBLISHED_CASK.replace(sha_line, ""),
+            "sha256 no_check": PUBLISHED_CASK.replace(sha_line, "  sha256 :no_check\n"),
+            "two versions": PUBLISHED_CASK.replace(version_line, version_line * 2),
+            "two shas": PUBLISHED_CASK.replace(sha_line, sha_line * 2),
+            "no version": PUBLISHED_CASK.replace(version_line, ""),
+            "not a cask": "<html><body>Not found</body></html>",
+        }
+
+        for name, cask in cases.items():
+            with self.subTest(case=name), self.assertRaises(ValueError):
+                tools.update_homebrew_cask(cask, "1.0.5", NEW_SHA)
+
+    def test_a_url_without_the_version_fails(self):
+        cask = PUBLISHED_CASK.replace("CleanerXcode-#{version}.dmg", "latest/CleanerXcode.dmg")
+
+        with self.assertRaises(ValueError):
+            tools.update_homebrew_cask(cask, "1.0.5", NEW_SHA)
+
+    def test_an_older_version_never_replaces_a_newer_one(self):
+        with self.assertRaises(ValueError) as raised:
+            tools.update_homebrew_cask(PUBLISHED_CASK, "1.0.3", NEW_SHA)
+
+        self.assertIn("newer", str(raised.exception))
+
+        with self.assertRaises(ValueError):
+            tools.update_homebrew_cask(PUBLISHED_CASK.replace('"1.0.4"', '"1.0.10"'), "1.0.9", NEW_SHA)
 
 
 class LabelTests(unittest.TestCase):

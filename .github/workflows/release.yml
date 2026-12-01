@@ -4,7 +4,10 @@
 #   plan     skip-release? which bump? the version and the build number (above the public appcast's)
 #   release  Developer ID archive, Sparkle helpers re-signed, notarized and stapled app and DMG,
 #            Sparkle-signed zip checked with the app's key, then: R2 files -> GitHub Release ->
-#            appcast.xml -> version.json
+#            appcast.xml -> version.json -> Homebrew cask
+#
+# The Homebrew cask (didisouzacosta/homebrew-tap) is the last publication: a failure there, or a
+# missing HOMEBREW_TAP_DEPLOY_KEY, only warns and leaves the cask at the previous version.
 #
 # Labels on the merged pull request: release:minor, release:major or skip-release (no label is a
 # patch). A run started by hand picks the bump. docs/RELEASE.md lists the secrets and variables.
@@ -404,6 +407,16 @@ jobs:
             exit 1
           fi
 
+      # Shows the cask a release would push; never writes to the tap. With the key set, it also
+      # proves the key authenticates (git ls-remote), not that it can push.
+      - name: Preview the Homebrew cask
+        if: env.PUBLISH != 'true'
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          HOMEBREW_TAP_DEPLOY_KEY: ${{ secrets.HOMEBREW_TAP_DEPLOY_KEY }}
+        run: scripts/release/update-homebrew-cask.sh --version "$VERSION" --dmg "$DMG" --url "$DOWNLOADS_BASE_URL/CleanerXcode-$VERSION.dmg"
+
       - name: Summarize the dry run
         if: env.PUBLISH != 'true'
         run: |
@@ -411,9 +424,10 @@ jobs:
             printf 'Dry run of CleanerXcode %s (%s) on `%s`:\n\n' "$VERSION" "$BUILD" "$GITHUB_REF_NAME"
             echo "- archived, signed, notarized and stapled the app and the DMG;"
             echo "- the update's signature verifies with the key built into the app;"
-            echo "- the Sentry token (when set) and the R2 keys work."
+            echo "- the Sentry token (when set) and the R2 keys work;"
+            echo "- previewed the Homebrew cask (see the diff in this summary)."
             echo
-            echo "Nothing was published: no R2 upload, GitHub Release, tag, appcast, version.json or dSYMs."
+            echo "Nothing was published: no R2 upload, GitHub Release, tag, appcast, version.json, Homebrew cask or dSYMs."
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Write the release notes
@@ -545,6 +559,16 @@ jobs:
 
           echo "::error::Could not push version.json. See docs/RELEASE.md (Repository settings), or update it by hand."
           exit 1
+
+      # The last publication: a failure only warns and the cask keeps the previous version
+      # (docs/RELEASE.md, Homebrew tap). Without the secret it skips.
+      - name: Update the Homebrew cask
+        if: env.PUBLISH == 'true'
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          HOMEBREW_TAP_DEPLOY_KEY: ${{ secrets.HOMEBREW_TAP_DEPLOY_KEY }}
+        run: scripts/release/update-homebrew-cask.sh --version "$VERSION" --dmg "$DMG" --url "$DOWNLOADS_BASE_URL/CleanerXcode-$VERSION.dmg" --push
 
       # Runs after the publication, without the keychain or the R2 keys; a failure only warns.
       - name: Upload the dSYMs to Sentry
