@@ -65,6 +65,12 @@ The [user guide](docs/USER_GUIDE.md) explains each item, its risk and what happe
 1. [Download CleanerXcode](https://cleanerxcode.adrianosouzacosta.com.br/latest/CleanerXcode.dmg).
 2. Open the DMG and drag CleanerXcode to Applications.
 
+Or install it with [Homebrew](https://brew.sh), from the [didisouzacosta/tap](https://github.com/didisouzacosta/homebrew-tap) tap:
+
+```bash
+brew install --cask didisouzacosta/tap/cleanerxcode
+```
+
 CleanerXcode updates itself: it checks for new versions once a day and installs them after you confirm. You can also use CleanerXcode › Check for Updates…, and turn the automatic checks off in Settings › General.
 
 ---

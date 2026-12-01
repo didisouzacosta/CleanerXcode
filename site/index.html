@@ -142,6 +142,23 @@
       font-size: 0.9375rem;
     }
 
+    .brew {
+      margin: 0.75rem 0 0;
+      color: var(--muted);
+      font-size: 0.9375rem;
+    }
+
+    .brew code {
+      display: inline-block;
+      margin-left: 0.25rem;
+      padding: 0.3rem 0.6rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--glass);
+      color: var(--ink);
+      user-select: all;
+    }
+
     /* Stage: the blueprint glass from the app icon, with the stripe the squeegee left */
 
     .stage {
@@ -357,6 +374,7 @@
         <a class="source" href="https://github.com/didisouzacosta/CleanerXcode">See the source on GitHub</a>
       </div>
       <p class="facts">Free and open source. Requires macOS 26 or later.<span id="version"></span></p>
+      <p class="brew">Or with Homebrew: <code>brew install --cask didisouzacosta/tap/cleanerxcode</code></p>
     </div>
 
     <div class="wrap">
