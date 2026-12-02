@@ -165,7 +165,7 @@ In Cloudflare:
 
 `RELEASE_PUSH_TOKEN` is not configured today: `main` has no ruleset, so the default `GITHUB_TOKEN` pushes. Create it only if you add a ruleset.
 
-If that push fails anyway, the release is already out on R2 and GitHub; update `resources/version.json` by hand with the values from the run.
+If that push fails anyway, the release is already out on R2 and GitHub; update `resources/version.json` by hand with the values from the run. The Homebrew cask step does not run after that failure either, so also update the cask by hand ([Homebrew tap](#homebrew-tap)).
 
 ### Homebrew tap
 

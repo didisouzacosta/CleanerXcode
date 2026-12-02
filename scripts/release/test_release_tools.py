@@ -429,7 +429,6 @@ class CommandLineTests(unittest.TestCase):
         with environment():
             self.assertEqual(run(["check-r2-keys"])[0], 2)
 
-
     def test_homebrew_cask_writes_the_file_and_prints_the_status(self):
         with tempfile.TemporaryDirectory() as directory:
             cask = os.path.join(directory, "cleanerxcode.rb")
@@ -530,6 +529,16 @@ class HomebrewCaskTests(unittest.TestCase):
 
         with self.assertRaises(ValueError):
             tools.update_homebrew_cask(PUBLISHED_CASK.replace('"1.0.4"', '"1.0.10"'), "1.0.9", NEW_SHA)
+
+    def test_a_cask_version_outside_x_y_z_fails(self):
+        cask = PUBLISHED_CASK.replace('version "1.0.4"', 'version "1.0.4,123"')
+
+        with self.assertRaises(ValueError):
+            tools.update_homebrew_cask(cask, "1.0.5", NEW_SHA)
+
+    def test_windows_line_endings_fail_instead_of_being_rewritten(self):
+        with self.assertRaises(ValueError):
+            tools.update_homebrew_cask(PUBLISHED_CASK.replace("\n", "\r\n"), "1.0.5", NEW_SHA)
 
 
 class LabelTests(unittest.TestCase):

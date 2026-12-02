@@ -79,11 +79,12 @@ skip() {
 }
 
 # Edits the cask in $1 into $2 and prints updated or unchanged. A cask in another format, or a
-# newer one, prints why and fails.
+# newer one, prints why and fails. GITHUB_ACTIONS is cleared for the tool so its message is plain
+# text: the caller turns the failure into a warning, and an ::error:: annotation would contradict it.
 edit_cask() {
   local result
 
-  if ! result="$(python3 "$TOOLS" homebrew-cask --cask "$1" --version "$version" --sha256 "$sha" --output "$2")"; then
+  if ! result="$(GITHUB_ACTIONS= python3 "$TOOLS" homebrew-cask --cask "$1" --version "$version" --sha256 "$sha" --output "$2")"; then
     printf '%s\n' "$result"
     return 1
   fi
