@@ -15,6 +15,8 @@ Usage:
       --url https://downloads.example.com/CleanerXcode-1.0.1-221.zip --length 123 \
       --signature <base64> --notes-file notes.md --minimum-system 26.0 --output appcast.xml
   release_tools.py version-json --version 1.0.1 --build 221 --url <dmg url> --output version.json
+  release_tools.py homebrew-cask --cask cleanerxcode.rb --version 1.0.5 --sha256 <hex> \
+      --output cleanerxcode.rb
   release_tools.py check-sparkle-signature --info-plist CleanerXcode.app/Contents/Info.plist \
       --expected-public-key <base64> --signature <base64> --file CleanerXcode-1.0.1-221.zip
   R2_ACCESS_KEY_ID=... R2_SECRET_ACCESS_KEY=... release_tools.py check-r2-keys
@@ -271,6 +273,61 @@ def version_json(version: str, build: int, url: str) -> str:
     return json.dumps({"version": version, "build": str(build), "downloadURL": url}, indent=4) + "\n"
 
 
+CASK_VERSION = re.compile(r'^  version "([^"]*)"$', re.M)
+CASK_SHA256 = re.compile(r'^  sha256 "([0-9a-f]{64})"$', re.M)
+CASK_VERSIONED_URL = re.compile(r'^\s*url "[^"]*#\{version\}[^"]*"', re.M)
+
+
+def _single_stanza(pattern: "re.Pattern[str]", cask: str, name: str) -> "re.Match[str]":
+    matches = list(pattern.finditer(cask))
+
+    if len(matches) != 1:
+        raise ValueError("the cask must have exactly one `%s` line in the expected format, found %d" % (name, len(matches)))
+
+    return matches[0]
+
+
+def update_homebrew_cask(cask: str, version: str, sha256: str) -> Tuple[str, str]:
+    """The cask with the new `version` and `sha256` and nothing else changed, and `updated` or
+    `unchanged`. Anything unexpected fails instead of guessing: another version or sha format, a
+    missing or repeated stanza, a url that does not follow the version, or a newer cask."""
+    if not re.fullmatch(r"\d+\.\d+\.\d+", version):
+        raise ValueError("unexpected version for the cask: %r (expected X.Y.Z)" % version)
+
+    sha256 = sha256.strip().lower()
+
+    if not re.fullmatch(r"[0-9a-f]{64}", sha256):
+        raise ValueError("unexpected sha256 for the cask: expected 64 hex characters")
+
+    current_version = _single_stanza(CASK_VERSION, cask, "version")
+    current_sha = _single_stanza(CASK_SHA256, cask, "sha256")
+
+    if not CASK_VERSIONED_URL.search(cask):
+        raise ValueError("the cask's url does not use #{version}")
+
+    if not re.fullmatch(r"\d+\.\d+\.\d+", current_version.group(1)):
+        raise ValueError("unexpected version in the cask: %r" % current_version.group(1))
+
+    if parse_version(current_version.group(1)) > parse_version(version):
+        raise ValueError("the cask is at %s, newer than %s: not going back" % (current_version.group(1), version))
+
+    if current_version.group(1) == version and current_sha.group(1) == sha256:
+        return cask, "unchanged"
+
+    # Replace from the end, so the first span stays valid.
+    edits = sorted(
+        [(current_version.span(1), version), (current_sha.span(1), sha256)],
+        key=lambda edit: edit[0][0],
+        reverse=True,
+    )
+    updated = cask
+
+    for (start, end), value in edits:
+        updated = updated[:start] + value + updated[end:]
+
+    return updated, "updated"
+
+
 Point = Tuple[int, int, int, int]
 
 
@@ -473,6 +530,12 @@ def main(argv: List[str]) -> int:
     json_parser.add_argument("--url", required=True)
     json_parser.add_argument("--output", required=True)
 
+    cask_parser = commands.add_parser("homebrew-cask")
+    cask_parser.add_argument("--cask", required=True)
+    cask_parser.add_argument("--version", required=True)
+    cask_parser.add_argument("--sha256", required=True)
+    cask_parser.add_argument("--output", required=True)
+
     signature_parser = commands.add_parser("check-sparkle-signature")
     signature_parser.add_argument("--info-plist", required=True)
     signature_parser.add_argument("--expected-public-key", required=True)
@@ -515,6 +578,18 @@ def main(argv: List[str]) -> int:
     elif args.command == "version-json":
         with open(args.output, "w", encoding="utf-8") as handle:
             handle.write(version_json(args.version, args.build, args.url))
+    elif args.command == "homebrew-cask":
+        with open(args.cask, encoding="utf-8") as handle:
+            cask = handle.read()
+
+        try:
+            updated, status = update_homebrew_cask(cask, args.version, args.sha256)
+        except ValueError as error:
+            return report_problems([str(error)])
+
+        with open(args.output, "w", encoding="utf-8") as handle:
+            handle.write(updated)
+        print("status=%s" % status)
     elif args.command == "check-sparkle-signature":
         with open(args.info_plist, "rb") as handle:
             info_plist = plistlib.load(handle)

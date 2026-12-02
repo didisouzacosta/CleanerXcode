@@ -24,6 +24,7 @@ Every merge to `main` publishes a new version by itself (C42). This page explain
       - **GitHub Release:** tag `vX.Y.Z` with the pull request's notes and the zip. The DMG is never attached to GitHub; it stays only on R2;
       - **`appcast.xml` on R2:** the feed Sparkle reads, plus a snapshot in `appcasts/`;
       - **`resources/version.json` and `RELEASE_NOTES.md` on `main`:** a `[skip ci]` commit that also removes the old `releases/CleanerXcode.dmg`. Apps 0.7 and 1.0 builds without Sparkle still read this file;
+      - **Homebrew tap:** a `cleanerxcode X.Y.Z` commit on `main` of [`didisouzacosta/homebrew-tap`](https://github.com/didisouzacosta/homebrew-tap) that sets `version` and `sha256` in `Casks/cleanerxcode.rb`. The sha256 comes from the DMG this run built and must match the file served at the public URL; `brew audit --cask --online` must pass before the push. A failure, or a missing key, only warns: the release stays published and the cask keeps the previous version (see [Homebrew tap](#homebrew-tap));
       - **Sentry:** the dSYMs.
 3. **In the app:**
    - a Release build with the feed and the key uses Sparkle: a daily check, the release notes and the install after the user confirms;
@@ -58,9 +59,10 @@ It runs:
 - the checks (`ci.yml`) and the plan, with the same rules as a release (tags, the public appcast, the bump), so the log shows the version and build a release would use now;
 - the archive with the Developer ID certificate, the re-signed Sparkle helpers, the notarized and stapled app and DMG, and the Sparkle-signed zip;
 - the check of the update's signature with the key built into the app;
-- read-only checks of the Sentry token (it lists the releases; without a token it only warns) and of the R2 keys (it reads `appcast.xml`).
+- read-only checks of the Sentry token (it lists the releases; without a token it only warns) and of the R2 keys (it reads `appcast.xml`);
+- a preview of the Homebrew cask: the diff a release would push to the tap, in the log and the run's summary. With `HOMEBREW_TAP_DEPLOY_KEY` set, it also checks that the key authenticates (`git ls-remote`, read-only); without it, a notice says a release would skip the cask.
 
-It skips everything that publishes: the release notes, the R2 upload, the GitHub Release and its tag, `appcast.xml`, `version.json` and the dSYMs. The run's summary says so. The R2 check proves that the keys authenticate, not that they can write, and nothing tries the push of `version.json`.
+It skips everything that publishes: the release notes, the R2 upload, the GitHub Release and its tag, `appcast.xml`, `version.json`, the push to the Homebrew tap and the dSYMs. The run's summary says so. The R2 check proves that the keys authenticate, not that they can write, and nothing tries the push of `version.json` or of the cask. The preview runs no `brew audit`: that check needs the new version in the public appcast, so it only runs in a release.
 
 Good to know:
 - Dry runs queue per branch in their own group, so they never replace a waiting release or rollback. A dry run on `main` shares the checks' queue with a release on `main`, so it can delay that release's checks by a few minutes.
@@ -165,6 +167,44 @@ In Cloudflare:
 
 If that push fails anyway, the release is already out on R2 and GitHub; update `resources/version.json` by hand with the values from the run.
 
+### Homebrew tap
+
+`brew install --cask didisouzacosta/tap/cleanerxcode` reads `Casks/cleanerxcode.rb` in [`didisouzacosta/homebrew-tap`](https://github.com/didisouzacosta/homebrew-tap). Each release updates it with `scripts/release/update-homebrew-cask.sh`, as the last publication.
+
+| Name | Type | Value |
+| --- | --- | --- |
+| `HOMEBREW_TAP_DEPLOY_KEY` | Secret (optional) | The private half of an SSH deploy key with write access to `didisouzacosta/homebrew-tap` only. Only the cask preview (dry run) and the cask update (release) receive it. Without it the release skips the cask with a warning. |
+
+The step:
+- downloads `<DOWNLOADS_BASE_URL>/CleanerXcode-X.Y.Z.dmg` and stops if its sha256 differs from the DMG the run built;
+- clones the tap over SSH with the key, which lives only in a temporary file (mode 600, removed at the end), against GitHub's pinned host key;
+- edits only `version` and `sha256`, and refuses a cask in another format or a newer version than the release's;
+- runs `brew audit --cask --online didisouzacosta/tap/cleanerxcode` (after `brew trust`, which Homebrew 7 requires for third-party taps). The audit downloads the DMG and compares the version with the appcast's, which is why it runs after the appcast is published;
+- commits `cleanerxcode X.Y.Z` as `github-actions[bot]` and pushes to `main`. If the push is rejected because someone pushed meanwhile, it redoes the edit on the new `main`, up to three times. A cask already at that version and sha256 is left alone.
+
+Any failure turns the step red with a warning and a line in the run's summary, while the job stays green: the release is already out, and the cask keeps the previous version until you fix it by hand (below) or the next release succeeds.
+
+**Create the key** (once):
+1. Generate the pair in a temporary folder, with no passphrase (the workflow cannot type one):
+   ```bash
+   ssh-keygen -t ed25519 -N "" -C "CleanerXcode release -> homebrew-tap" -f homebrew-tap-key
+   ```
+2. Save the private half as the secret, then delete the file:
+   ```bash
+   gh secret set HOMEBREW_TAP_DEPLOY_KEY -R didisouzacosta/CleanerXcode < homebrew-tap-key
+   ```
+3. In `didisouzacosta/homebrew-tap` › Settings › Deploy keys › Add deploy key, paste `homebrew-tap-key.pub`, tick **Allow write access** and save. `gh repo deploy-key add homebrew-tap-key.pub -R didisouzacosta/homebrew-tap -w -t "CleanerXcode release"` does the same, but GitHub then ties the key to the `gh` token's authorization: if that authorization is revoked, the key disappears too.
+4. Delete both files and start a [dry run](#dry-run): the preview should say the key authenticates.
+
+**Rotate** it the same way: add the new public key, replace the secret, start a dry run, then delete the old deploy key. **Revoke** it by deleting the deploy key in the tap's settings (and the secret here); releases then skip the cask with a warning.
+
+A deploy key can push anything to the tap, so it could point the cask at another file. Keep it only in this secret. Optionally, protect the tap's `main` with a ruleset that blocks force pushes and deletion (deploy keys still push normal commits).
+
+**Update the cask by hand** (a failed step, or no key):
+1. Download the release's DMG from `<DOWNLOADS_BASE_URL>/CleanerXcode-X.Y.Z.dmg` and run `shasum -a 256` on it.
+2. In the tap, set `version "X.Y.Z"` and that `sha256` in `Casks/cleanerxcode.rb`.
+3. Check it with `brew audit --cask --online didisouzacosta/tap/cleanerxcode` (run `brew trust --cask didisouzacosta/tap/cleanerxcode` first), then commit `cleanerxcode X.Y.Z` and push.
+
 ## Stop or undo a release
 
 - **Don't release a merge:** add the `skip-release` label before merging.
@@ -176,6 +216,8 @@ If that push fails anyway, the release is already out on R2 and GitHub; update `
 
   Sparkle never offers an older build, so people who already installed the bad version keep it until the next release. Ship a fixed patch for them.
 
+  The rollback does not touch the Homebrew cask. To take the bad version out of Homebrew, revert its `cleanerxcode X.Y.Z` commit in `didisouzacosta/homebrew-tap` (`git revert <commit>`, then push). The next release moves the cask forward again.
+
   The restored feed no longer lists the reverted build. New runs on `main` still get a higher build from the commit count, but re-running an old run (the same commit) could reuse that number: start a new run instead.
 - **Several merges in a row:** releases run one at a time. GitHub keeps only one waiting run per group, so if three merges land while a release runs, the middle one is skipped and its changes ship with the next. Its `release:minor` or `release:major` label is lost, so start a run by hand with that bump if it matters. A rollback started while a release waits replaces that waiting release. Dry runs use another queue, so they never replace a release; on `main` they can delay a release's checks by a few minutes.
 
@@ -186,5 +228,12 @@ python3 -B -m unittest discover -s scripts/release -p 'test_*.py'
 ```
 
 `-B` keeps `__pycache__` out of the repository.
+
+To preview the cask a release would push, without any credential and without writing to the tap, pass any file in place of the DMG:
+
+```bash
+printf test > /tmp/fake.dmg
+scripts/release/update-homebrew-cask.sh --version 1.0.5 --dmg /tmp/fake.dmg --url https://example.invalid/x.dmg
+```
 
 To try Sparkle on your Mac, set `SPARKLE_FEED_URL` and `SPARKLE_PUBLIC_ED_KEY` in `CleanerXcode/Secrets.xcconfig` and build Release. Debug builds never use Sparkle, because they share the bundle id and would be replaced by the published version.
