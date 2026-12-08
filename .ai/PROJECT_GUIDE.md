@@ -854,8 +854,8 @@ validação em dispositivo físico e de serviços externos.
     Com `--no-upload`, o `sentry-cli` encontra e processa os dSYMs sem enviar
     nada (o dry run usa isso).
 
-  - **Pré-requisitos:** `sentry-cli` 3
-    (`brew install getsentry/tools/sentry-cli@3`) e um token com escopo
+  - **Pré-requisitos:** `sentry-cli` 3 (`getsentry/tools/sentry-cli@3`,
+    instalado por `scripts/release/install-sentry-cli.sh`) e um token com escopo
     `org:ci` ou `project:releases`, vindo de `sentry-cli login` (gravado em
     `~/.sentryclirc`) ou de `SENTRY_AUTH_TOKEN`. O token nunca entra no
     repositório. Desde 2026-12-06, `getsentry/tools/sentry-cli` é um rename
@@ -864,7 +864,13 @@ validação em dispositivo físico e de serviços externos.
     esse link. Quem tem o 3.x da fórmula antiga não deve rodar `brew upgrade`
     antes de trocar para `sentry-cli@3`. O workflow instala com
     `scripts/release/install-sentry-cli.sh`, que mantém um `sentry-cli`
-    funcional e, sem ele, confia só na fórmula `sentry-cli@3` e a instala.
+    funcional e, sem ele, confia em duas fórmulas (não no tap) e instala a
+    `sentry-cli@3`: a própria `getsentry/tools/sentry-cli@3` e a
+    `getsentry/tools/sentry`, que nunca é instalada, mas o Homebrew 7 a
+    carrega no install por causa do `link_overwrite "bin/sentry-cli"` da
+    `@3` (o dry run 48072840011 falhou sem ela). Num Mac, rode o mesmo
+    script; um `brew install getsentry/tools/sentry-cli@3` sozinho falha do
+    mesmo jeito.
   - **1.1.0 sem dSYMs:** a release 1.1.0 (267) saiu sem dSYMs no Sentry
     (run 48066119381: o Homebrew recusou a fórmula renomeada do tap não
     confiável). Os stack traces dessa versão ficam sem simbolização.

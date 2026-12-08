@@ -7,9 +7,10 @@
 # With --no-upload, sentry-cli finds and processes the dSYMs and asks the server for its upload
 # options (a read), then stops before sending anything: the release dry run uses it.
 #
-# Needs sentry-cli 3 (`brew install getsentry/tools/sentry-cli@3`; `getsentry/tools/sentry-cli`
-# now installs the v4 `sentry`, a different CLI whose `sentry-cli` link only says
-# "sentry-cli is now sentry") and an auth token with the project:releases scope: run
+# Needs sentry-cli 3 (scripts/release/install-sentry-cli.sh installs getsentry/tools/sentry-cli@3
+# and trusts what Homebrew 7 needs for it; `getsentry/tools/sentry-cli` now installs the v4
+# `sentry`, a different CLI whose `sentry-cli` link only says "sentry-cli is now sentry") and an
+# auth token with the project:releases scope: run
 # `sentry-cli login` once, or export SENTRY_AUTH_TOKEN. The token never goes into the repository.
 set -euo pipefail
 
@@ -31,7 +32,7 @@ fi
 # The v4 link answers "sentry-cli is now sentry" and exits 1, so it fails this check too.
 if ! sentry-cli --version 2>/dev/null | head -n 1 | grep -Eq '^sentry-cli [0-9]+\.'; then
   answer="$(sentry-cli --version 2>&1 | head -n 1 || true)"
-  echo "sentry-cli 3 not found or not working (sentry-cli --version: '$answer'): brew install getsentry/tools/sentry-cli@3" >&2
+  echo "sentry-cli 3 not found or not working (sentry-cli --version: '$answer'): run scripts/release/install-sentry-cli.sh (getsentry/tools/sentry-cli@3)" >&2
   exit 1
 fi
 
