@@ -817,6 +817,9 @@ validação em dispositivo físico e de serviços externos.
     `Tests/Support/Fixtures`, sem 24 dos 53 trechos do meio);
   - limpeza real e comparação do espaço liberado com o estimado;
   - envio de eventos ao Himetrica e de erros ao Sentry (C28);
+  - envio real dos dSYMs pelo workflow com `sentry-cli@3`
+    (`scripts/release/install-sentry-cli.sh`), na primeira release depois da
+    correção da 1.1.0;
   - abrir no login com o app instalado em `/Applications`.
 
 ## Entrega
@@ -845,13 +848,32 @@ validação em dispositivo físico e de serviços externos.
     `.sentryclirc` (versionado, sem token) define a organização e o projeto.
 
     ```bash
-    scripts/upload-dsyms.sh <caminho do .xcarchive ou da pasta de dSYMs>
+    scripts/upload-dsyms.sh [--no-upload] <caminho do .xcarchive ou da pasta de dSYMs>
     ```
 
-  - **Pré-requisitos:** `sentry-cli` (`brew install getsentry/tools/sentry-cli`)
-    e um token com escopo `org:ci` ou `project:releases`, vindo de
-    `sentry-cli login` (gravado em `~/.sentryclirc`) ou de `SENTRY_AUTH_TOKEN`.
-    O token nunca entra no repositório.
+    Com `--no-upload`, o `sentry-cli` encontra e processa os dSYMs sem enviar
+    nada (o dry run usa isso).
+
+  - **Pré-requisitos:** `sentry-cli` 3 (`getsentry/tools/sentry-cli@3`,
+    instalado por `scripts/release/install-sentry-cli.sh`) e um token com escopo
+    `org:ci` ou `project:releases`, vindo de `sentry-cli login` (gravado em
+    `~/.sentryclirc`) ou de `SENTRY_AUTH_TOKEN`. O token nunca entra no
+    repositório. Desde 2026-12-06, `getsentry/tools/sentry-cli` é um rename
+    para `sentry` (v4, outra CLI), cujo link `sentry-cli` só avisa
+    "sentry-cli is now sentry" e sai com 1; `scripts/upload-dsyms.sh` recusa
+    esse link. Quem tem o 3.x da fórmula antiga não deve rodar `brew upgrade`
+    antes de trocar para `sentry-cli@3`. O workflow instala com
+    `scripts/release/install-sentry-cli.sh`, que mantém um `sentry-cli`
+    funcional e, sem ele, confia em duas fórmulas (não no tap) e instala a
+    `sentry-cli@3`: a própria `getsentry/tools/sentry-cli@3` e a
+    `getsentry/tools/sentry`, que nunca é instalada, mas o Homebrew 7 a
+    carrega no install por causa do `link_overwrite "bin/sentry-cli"` da
+    `@3` (o dry run 48072840011 falhou sem ela). Num Mac, rode o mesmo
+    script; um `brew install getsentry/tools/sentry-cli@3` sozinho falha do
+    mesmo jeito.
+  - **1.1.0 sem dSYMs:** a release 1.1.0 (267) saiu sem dSYMs no Sentry
+    (run 48066119381: o Homebrew recusou a fórmula renomeada do tap não
+    confiável). Os stack traces dessa versão ficam sem simbolização.
 - Artefatos temporários a limpar: DerivedData e `.xcresult` criados em
   caminhos temporários da tarefa, além de logs e capturas próprias. Preserve
   o DerivedData compartilhado e os caches do SwiftPM. `build/` e o DMG em

@@ -25,7 +25,7 @@ Every merge to `main` publishes a new version by itself (C42). This page explain
       - **`appcast.xml` on R2:** the feed Sparkle reads, plus a snapshot in `appcasts/`;
       - **`resources/version.json` and `RELEASE_NOTES.md` on `main`:** a `[skip ci]` commit that also removes the old `releases/CleanerXcode.dmg`. Apps 0.7 and 1.0 builds without Sparkle still read this file;
       - **Homebrew tap:** a `cleanerxcode X.Y.Z` commit on `main` of [`didisouzacosta/homebrew-tap`](https://github.com/didisouzacosta/homebrew-tap) that sets `version` and `sha256` in `Casks/cleanerxcode.rb`. The sha256 comes from the DMG this run built and must match the file served at the public URL; `brew audit --cask --online` must pass before the push. A failure, or a missing key, only warns: the release stays published and the cask keeps the previous version (see [Homebrew tap](#homebrew-tap));
-      - **Sentry:** the dSYMs.
+      - **Sentry:** the dSYMs, with sentry-cli 3 (`getsentry/tools/sentry-cli@3`, installed by `scripts/release/install-sentry-cli.sh`; `getsentry/tools/sentry-cli` now installs the v4 `sentry`, a different CLI). The script trusts two formulae, not the tap: `sentry-cli@3` and `getsentry/tools/sentry`, which is never installed but which Homebrew 7 loads while installing `@3` (its `link_overwrite "bin/sentry-cli"`). A failure only warns.
 3. **In the app:**
    - a Release build with the feed and the key uses Sparkle: a daily check, the release notes and the install after the user confirms;
    - CleanerXcode › Check for Updates… and Settings › General › Updates.
@@ -59,7 +59,7 @@ It runs:
 - the checks (`ci.yml`) and the plan, with the same rules as a release (tags, the public appcast, the bump), so the log shows the version and build a release would use now;
 - the archive with the Developer ID certificate, the re-signed Sparkle helpers, the notarized and stapled app and DMG, and the Sparkle-signed zip;
 - the check of the update's signature with the key built into the app;
-- read-only checks of the Sentry token (it lists the releases; without a token it only warns) and of the R2 keys (it reads `appcast.xml`);
+- read-only checks of the Sentry token and of the R2 keys (it reads `appcast.xml`). The Sentry check installs sentry-cli 3 with the release's script, lists the releases and runs `scripts/upload-dsyms.sh --no-upload` on the archive, which proves the dSYMs are found and processed without sending anything. Without a token it only warns;
 - a preview of the Homebrew cask: the diff a release would push to the tap, in the log and the run's summary. With `HOMEBREW_TAP_DEPLOY_KEY` set, it also checks that the key authenticates (`git ls-remote`, read-only); without it, a notice says a release would skip the cask.
 
 It skips everything that publishes: the release notes, the R2 upload, the GitHub Release and its tag, `appcast.xml`, `version.json`, the push to the Homebrew tap and the dSYMs. The run's summary says so. The R2 check proves that the keys authenticate, not that they can write, and nothing tries the push of `version.json` or of the cask. The preview runs no `brew audit`: that check needs the new version in the public appcast, so it only runs in a release.

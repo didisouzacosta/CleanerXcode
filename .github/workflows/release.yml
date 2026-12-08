@@ -369,8 +369,11 @@ jobs:
             --file "$ZIP"
 
       # A dry run stops before publishing. These read-only checks stand in for the steps it skips.
-      # The Sentry call proves the token reaches godolabs/cleanerxcode-macos (.sentryclirc), where
-      # the dSYM upload once failed with "organization not found".
+      # The Sentry check installs sentry-cli 3 with the release's own script (the 1.1.0 release
+      # lost its dSYMs to a broken install), proves the token reaches godolabs/cleanerxcode-macos
+      # (.sentryclirc), where the upload once failed with "organization not found", and runs the
+      # upload with --no-upload: sentry-cli finds and processes the dSYMs and only reads the
+      # server's upload options. Homebrew never sees the token.
       - name: Check the Sentry token
         if: env.PUBLISH != 'true'
         env:
@@ -380,9 +383,11 @@ jobs:
             echo "::warning::SENTRY_AUTH_TOKEN is not set: a release would skip the dSYMs."
             exit 0
           fi
-          command -v sentry-cli >/dev/null || brew install getsentry/tools/sentry-cli
+          env -u SENTRY_AUTH_TOKEN scripts/release/install-sentry-cli.sh
           sentry-cli releases list > /dev/null
           echo "The Sentry token can read godolabs/cleanerxcode-macos."
+          scripts/upload-dsyms.sh --no-upload "$WORK/CleanerXcode.xcarchive"
+          echo "sentry-cli finds the dSYMs a release would upload (nothing was uploaded)."
 
       # Reading the feed proves the R2 keys authenticate without writing anything. A missing feed
       # (404) proves it too and only warns; 401, 403 or any other error fails.
@@ -424,7 +429,7 @@ jobs:
             printf 'Dry run of CleanerXcode %s (%s) on `%s`:\n\n' "$VERSION" "$BUILD" "$GITHUB_REF_NAME"
             echo "- archived, signed, notarized and stapled the app and the DMG;"
             echo "- the update's signature verifies with the key built into the app;"
-            echo "- the Sentry token (when set) and the R2 keys work;"
+            echo "- when the Sentry token is set: sentry-cli 3 installs, the token works and the dSYMs are found; the R2 keys work;"
             echo "- previewed the Homebrew cask (see the diff in this summary)."
             echo
             echo "Nothing was published: no R2 upload, GitHub Release, tag, appcast, version.json, Homebrew cask or dSYMs."
@@ -571,6 +576,7 @@ jobs:
         run: scripts/release/update-homebrew-cask.sh --version "$VERSION" --dmg "$DMG" --url "$DOWNLOADS_BASE_URL/CleanerXcode-$VERSION.dmg" --push
 
       # Runs after the publication, without the keychain or the R2 keys; a failure only warns.
+      # install-sentry-cli.sh installs sentry-cli 3 (getsentry/tools/sentry-cli@3) without the token.
       - name: Upload the dSYMs to Sentry
         if: env.PUBLISH == 'true'
         continue-on-error: true
@@ -581,7 +587,7 @@ jobs:
             echo "::warning::SENTRY_AUTH_TOKEN is not set: the dSYMs were not uploaded."
             exit 0
           fi
-          command -v sentry-cli >/dev/null || brew install getsentry/tools/sentry-cli
+          env -u SENTRY_AUTH_TOKEN scripts/release/install-sentry-cli.sh
           scripts/upload-dsyms.sh "$WORK/CleanerXcode.xcarchive"
 
       - name: Clean up after a failure
