@@ -120,6 +120,21 @@ Eventos atuais (continuam iguais): `cleaner`, `cleaner_partial_failure`, `simula
   pela API e pelo MCP já está pronto (fases 1–3, PR #6). **A simbolização (fase 4) está pendente**: precisa de
   Containers, Docker no deploy e token R2 S3. Até lá, o crash nativo aparece com binário + endereço.
 
+### Projeto do CleanerXcode no Sentinel (criado em 2026-12-08)
+
+Criado pelo MCP do Sentinel, a pedido do dono, antes da fase 3:
+
+- **Slug** `cleanerxcode-macos` (igual ao nome; o `create_project` tira o slug do nome e não aceita outro),
+  plataforma gravada como `cocoa` (guia de configuração `ios`), id 7.
+- **DSN** `https://492561050f3233ebc711f05d7068fd71@sentinel.adrianosouzacosta.com.br/7`. O DSN é público
+  (só envia eventos) e pode ir no app; é o `SENTINEL_DSN` da fase 3.
+- **Retenção** `retentionDays: 0`, que no Sentinel Lab quer dizer guardar para sempre (`types.ts`).
+- **Painel**: https://sentinel.adrianosouzacosta.com.br/projects/cleanerxcode-macos/issues
+- **Segredo do CI**: `SENTINEL_AUTH_TOKEN` (token `wst_` com escopo `write`, criado pelo dono no painel) já
+  está nos segredos do repositório desde 2026-12-08. Ainda não foi usado por nenhum workflow.
+- Dois projetos intermediários (`clean-xcode` e `cleanerxcode`, vazios) foram apagados; os DSNs deles não
+  valem mais.
+
 ## Decisões do dono (com recomendação)
 
 | ID | Decisão | Recomendação |
@@ -321,7 +336,7 @@ Validação manual num Mac de verdade:
   `SENTINEL_DSN` e `SENTINEL_AUTH_TOKEN` (token `wst_`) no lugar de `HIMETRICA_API_KEY`, `SENTRY_DSN` e
   `SENTRY_AUTH_TOKEN`.
 - `scripts/upload-dsyms.sh` e o passo do `release.yml`: `sentry-cli --url https://sentinel.adrianosouzacosta.com.br
-  debug-files upload`, com org/projeto do Sentinel no `.sentryclirc`; depois, `POST /api/projects/:slug/debug-files/check`
+  debug-files upload`, com org `sentinel` e projeto `cleanerxcode-macos` no `.sentryclirc`; depois, `POST /api/projects/:slug/debug-files/check`
   para confirmar que os UUIDs do build chegaram. Sem token: aviso, como hoje.
 - `docs/PRIVACY.md`: seções "Usage statistics (Umami, self-hosted)" e "Crash and error reports (Sentinel,
   self-hosted)", com o que vai, o que não vai, onde roda (Cloudflare) e como desligar.
