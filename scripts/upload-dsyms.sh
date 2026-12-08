@@ -57,6 +57,11 @@ setting() {
 # sends the Sentinel token to sentry.io (401): the URL must come from the environment too.
 export SENTRY_URL="${SENTRY_URL:-$(setting url)}"
 
+if [ -z "$SENTRY_URL" ]; then
+  echo "No Sentinel url: set SENTRY_URL or the url line of .sentryclirc (empty would mean sentry.io)." >&2
+  exit 1
+fi
+
 sentry-cli debug-files check "$source_path" >/dev/null 2>&1 || true
 
 if [ -n "$no_upload" ]; then
