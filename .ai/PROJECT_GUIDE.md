@@ -688,7 +688,10 @@ existente por conta própria.
 - Ao mudar a versão, atualize juntos `MARKETING_VERSION`,
   `CURRENT_PROJECT_VERSION`, `resources/version.json` e `RELEASE_NOTES.md`.
 - Textos de interface vão para `Localizable.xcstrings` (fonte `en`, com
-  tradução `pt-BR`).
+  traduções `pt-BR` e `zh-Hans`). O chinês segue
+  `docs/localization/zh-Hans-glossary.md`: forma `zero` onde o inglês tem,
+  especificadores numerados quando a ordem muda e pontuação de largura total.
+  `LocalizationCoverageTests` falha se faltar uma tradução.
 - Não adicione dependências sem aprovação explícita.
 - Mantenha segredos fora do repositório: chaves só no `Secrets.xcconfig`, que é
   ignorado pelo git, nunca no `Config.xcconfig` nem em código. O
@@ -823,7 +826,7 @@ validação em dispositivo físico e de serviços externos.
   - build macOS sem avisos novos;
   - `scripts/lint-swift.sh --fix` e `scripts/lint-swift.sh` executados nos
     arquivos alterados;
-  - strings novas localizadas em `pt-BR`;
+  - strings novas localizadas em `pt-BR` e `zh-Hans`;
   - nenhuma execução dos scripts destrutivos fora de stubs;
   - preferências existentes preservadas.
 - Arquivos de documentação a atualizar:

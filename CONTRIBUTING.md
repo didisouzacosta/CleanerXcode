@@ -36,7 +36,7 @@ open -n -F -a <DerivedData>/Build/Products/Debug/CleanerXcode.app --env CLEANERX
   - `// MARK:` sections in every type;
   - `let` and `var` groups kept apart;
   - a blank line between blocks of logic.
-- **Text:** every user-facing string goes in `CleanerXcode/Resources/Localizable.xcstrings`, in English and Brazilian Portuguese.
+- **Text:** every user-facing string goes in `CleanerXcode/Resources/Localizable.xcstrings`, in English, Brazilian Portuguese and Simplified Chinese. For Chinese, follow [the zh-Hans glossary](docs/localization/zh-Hans-glossary.md).
 - **Screens:** for UI changes, attach before-and-after screenshots in light and dark mode.
 - **Dependencies:** open an issue before adding a third-party dependency.
 

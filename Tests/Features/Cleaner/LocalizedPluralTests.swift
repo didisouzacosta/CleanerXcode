@@ -81,6 +81,41 @@ struct LocalizedPluralTests {
         #expect(localized(key, counts: [2, 3], locale: "en") == "2 of 3 runtimes were not downloaded")
     }
 
+    /// Chinese has only the `other` form, so 0 needs its own `zero` wording too (C49).
+    @Test(arguments: [
+        ("%lld simulators depend on it", "没有模拟器依赖它"),
+        ("%lld categories finished before cancelling", "取消前没有完成任何类别"),
+        ("%lld categories cleaned", "没有清理任何类别"),
+        ("%lld runtimes", "没有运行时"),
+        ("%lld simulators", "没有模拟器"),
+        ("%lld duplicates", "没有重复项"),
+        ("%lld categories with selected items", "没有类别包含所选项目"),
+    ])
+    func chineseZeroHasItsOwnWording(key: String, chinese: String) {
+        #expect(localized(key, count: 0, locale: "zh-Hans") == chinese)
+    }
+
+    /// One and many read the same in Chinese: the number and a measure word.
+    @Test(arguments: [
+        ("%lld simulators depend on it", "1 个模拟器依赖它", "2 个模拟器依赖它"),
+        ("%lld selected", "已选择 1 个", "已选择 2 个"),
+        ("Download %lld runtimes", "下载 1 个运行时", "下载 2 个运行时"),
+        ("%lld runtimes installed", "已安装 1 个运行时", "已安装 2 个运行时"),
+    ])
+    func chineseOneAndManyShareTheOtherForm(key: String, chineseOne: String, chineseMany: String) {
+        #expect(localized(key, count: 1, locale: "zh-Hans") == chineseOne)
+        #expect(localized(key, count: 2, locale: "zh-Hans") == chineseMany)
+    }
+
+    /// Chinese names the total first, so the translation swaps the two numbers.
+    @Test
+    func theFailedRuntimesReadInChineseOrder() {
+        let key = "%lld of %lld runtimes were not downloaded"
+
+        #expect(localized(key, counts: [1, 3], locale: "zh-Hans") == "3 个运行时中有 1 个未下载")
+        #expect(localized(key, counts: [2, 3], locale: "zh-Hans") == "3 个运行时中有 2 个未下载")
+    }
+
     // MARK: - Private Methods
 
     private func localized(_ key: String, counts: [Int], locale: String) -> String {

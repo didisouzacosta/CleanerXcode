@@ -47,7 +47,7 @@ The [user guide](docs/USER_GUIDE.md) explains each item, its risk and what happe
 - **A native cleanup engine:** no shell scripts. Each item says its risk, and only safe items are on by default.
 - **Download runtimes:** pick iOS, watchOS, tvOS or visionOS, choose an earlier version to test on older systems, and follow the progress and the time left.
 - **Live size in the menu bar:** it updates a few seconds after a build or an archive changes the folders.
-- **English and Brazilian Portuguese.**
+- **English, Brazilian Portuguese and Simplified Chinese.**
 - **Privacy first:** anonymous statistics that you can turn off, and crash reports without paths, names or exact sizes.
 
 ---
