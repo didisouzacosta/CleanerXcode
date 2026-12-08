@@ -46,7 +46,8 @@ enum AppContainer {
         makeHimetrica: @MainActor (_ apiKey: String, _ isEnabled: @escaping () -> Bool)
             -> any Analytics = HimetricaAnalytics.live,
         makeErrorReporter: @MainActor (ErrorReportingConfiguration)
-            -> any ErrorReporting = SentryErrorReporter.init(configuration:)
+            -> any ErrorReporting = { SentinelErrorReporter(configuration: $0) },
+        launchArguments: [String] = ProcessInfo.processInfo.arguments
     ) -> AppServices {
         // Tests, previews and the demo never touch the system nor start a third-party SDK.
         if environment.isInert {
@@ -64,6 +65,15 @@ enum AppContainer {
             factory: makeErrorReporter
         )
         errorReporter.start()
+
+        #if DEBUG
+            if
+                configuration.sentinelDSN != nil,
+                let crashTest = SentinelCrashTest(arguments: launchArguments)
+            {
+                crashTest.schedule()
+            }
+        #endif
 
         // Read on every event, so the Settings switch applies at once.
         let store = UserDefaultsPreferencesStore(defaults: userDefaults)
@@ -271,7 +281,7 @@ enum AppContainer {
     }
 
     /// Before the view model, Settings, analytics or the app delegate read the domain: first the
-    /// 0.7 domain is copied (C33), then v1 → v2. The outcome goes to Sentry without the keys.
+    /// 0.7 domain is copied (C33), then v1 → v2. The outcome goes to Sentinel without the keys.
     private static func migratePreferences(
         services: AppServices,
         categories: [CleanupCategory],
@@ -298,13 +308,13 @@ enum AppContainer {
         }
     }
 
-    /// Sentry runs in Debug and Release, in separate environments, whenever a DSN is configured.
+    /// Sentinel runs in Debug and Release, in separate environments, whenever a DSN is configured.
     private static func errorReporter(
         environment: AppEnvironment,
         configuration: AppConfiguration,
         factory: @MainActor (ErrorReportingConfiguration) -> any ErrorReporting
     ) -> any ErrorReporting {
-        guard let dsn = configuration.sentryDSN else { return NullErrorReporter() }
+        guard let dsn = configuration.sentinelDSN else { return NullErrorReporter() }
 
         return factory(
             ErrorReportingConfiguration(

@@ -5,7 +5,7 @@
 //  Created by Adriano Costa on 31/10/26.
 //
 
-/// Used by tests, previews and builds without a Sentry DSN.
+/// Used by tests, previews and builds without a Sentinel DSN.
 struct NullErrorReporter: ErrorReporting {
 
     // MARK: - Public Methods

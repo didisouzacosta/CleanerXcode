@@ -13,22 +13,24 @@ CleanerXcode never asks for your name, email or an account, and never requires s
 - Usage statistics never include file paths, file names, simulator names, hardware identifiers or exact sizes.
 - **Turn it off** in Settings › General › Privacy, "Send anonymous usage statistics" (on by default).
 
-## Crash and error reports (Sentry)
+## Crash and error reports (Sentinel, self-hosted)
 
-- Builds configured with a Sentry DSN send crash reports through [Sentry](https://sentry.io).
-- When a cleanup fails, they also send one summary report with:
-  - the failed categories and error types, and counts;
-  - the technical context the Sentry SDK attaches: Mac model and architecture, macOS, kernel and app versions, memory figures, screen size and locale.
+- Builds configured with a Sentinel DSN send crash reports to the project's own [Sentinel](https://github.com/didisouzacosta/sentinel-lab) server, which runs on Cloudflare (`sentinel.adrianosouzacosta.com.br`). No third-party crash service receives them.
+- A crash is sent the next time you open the app: an uncaught exception is written down when it happens, and a native crash comes from the crash report macOS hands to the app (MetricKit).
+- When a cleanup fails, they also send one summary report with the failed categories and error types, and counts.
+- Every report, crashes included, carries:
+  - the app's recent steps, as breadcrumbs: preferences restored, cleanup started and finished, and a failed update check or login item migration;
+  - the technical context the SentinelKit SDK attaches: the app's bundle ID, name, version and build, the Mac model identifier (for example `Mac14,2`), architecture and memory size, and the macOS version and build;
+  - for a crash, the stack and the load addresses of the binaries in it (the app's and the system's), so stack traces can be read.
 - Before a report leaves your Mac:
   - paths inside your home folder become `~/…`;
-  - temporary paths are replaced;
-  - the user and computer names are removed;
-  - the device hash the SDK derives from your network hardware is removed.
-- Sessions are not tracked. Like any web request, Sentry sees the connection's IP address.
+  - temporary paths are replaced.
+- The SDK collects no user name, computer name, hardware identifier, installation ID or session tracking. Like any web request, the server sees the connection's IP address.
+- Crash reports are not covered by the "Send anonymous usage statistics" switch: a build with a DSN always sends them.
 
 ## Builds from source
 
-The Himetrica key and the Sentry DSN live in the git-ignored `CleanerXcode/Secrets.xcconfig`. A build without that file works fully and sends nothing.
+The Himetrica key and the Sentinel DSN live in the git-ignored `CleanerXcode/Secrets.xcconfig`. A build without that file works fully and sends nothing.
 
 ## Other network requests
 

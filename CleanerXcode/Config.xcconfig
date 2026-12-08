@@ -10,7 +10,7 @@ VERSION_FILE_URL = https:/$()/github.com/didisouzacosta/CleanerXcode/raw/refs/he
 // Analytics and crash reporting keys are never committed. Empty values mean "not configured";
 // copy Secrets.example.xcconfig to Secrets.xcconfig (git-ignored) to fill them in.
 HIMETRICA_API_KEY =
-SENTRY_DSN =
+SENTINEL_DSN =
 
 // In-app updates with Sparkle (C42). The release workflow fills both from the repository's
 // settings; a build without them falls back to the version.json above.

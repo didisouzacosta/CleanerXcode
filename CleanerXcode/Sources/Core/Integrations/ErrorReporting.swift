@@ -48,7 +48,7 @@ enum ReportableFailure: Equatable {
         }
     }
 
-    /// Sentry tags are limited to 200 characters, which 15 category IDs exceed.
+    /// Sentinel tags are limited to 200 characters, which 15 category IDs exceed.
     var extras: [String: String] {
         switch self {
         case let .cleanupFailed(failedCategories, _, _):

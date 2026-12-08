@@ -10,7 +10,7 @@ import Testing
 @testable import CleanerXcode
 
 /// The demo (C36) gets mocked services only: no disk, `simctl`, `xcodebuild`, network, login item,
-/// Sentry nor Himetrica.
+/// Sentinel nor Himetrica.
 struct AppContainerDemoTests {
 
     // MARK: - Private Properties
@@ -23,14 +23,14 @@ struct AppContainerDemoTests {
     func demoNeverStartsTheSDKs() {
         let configuration = AppConfiguration(
             himetricaAPIKey: "hm_pk_test",
-            sentryDSN: "https://key@o1.ingest.sentry.io/2"
+            sentinelDSN: "https://key@sentinel.example.com/7"
         )
 
         let services = AppContainer.makeServices(
             environment: environment,
             configuration: configuration,
             makeHimetrica: { _, _ in preconditionFailure("The demo must not start Himetrica.") },
-            makeErrorReporter: { _ in preconditionFailure("The demo must not start Sentry.") }
+            makeErrorReporter: { _ in preconditionFailure("The demo must not start Sentinel.") }
         )
 
         #expect(services.analytics is NullAnalytics)

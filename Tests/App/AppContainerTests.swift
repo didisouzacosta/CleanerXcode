@@ -14,7 +14,7 @@ struct AppContainerTests {
     // MARK: - Private Properties
 
     private let configuration = AppConfiguration(versionFileURL: nil)
-    private let dsn = "https://key@o1.ingest.sentry.io/2"
+    private let dsn = "https://key@sentinel.example.com/7"
 
     // MARK: - Public Methods
 
@@ -138,13 +138,13 @@ struct AppContainerTests {
     }
 
     @Test
-    func testsNeverStartSentryEvenWithADSN() {
+    func testsNeverStartSentinelEvenWithADSN() {
         let environment = AppEnvironment(isRunningTests: true, isDebug: true)
         let factory = ErrorReporterFactorySpy()
 
         let services = AppContainer.makeServices(
             environment: environment,
-            configuration: AppConfiguration(sentryDSN: dsn),
+            configuration: AppConfiguration(sentinelDSN: dsn),
             makeErrorReporter: factory.make
         )
 
@@ -153,13 +153,13 @@ struct AppContainerTests {
     }
 
     @Test
-    func previewsGetInertServicesWithoutSentry() {
+    func previewsGetInertServicesWithoutSentinel() {
         let environment = AppEnvironment(isRunningTests: false, isRunningPreviews: true, isDebug: true)
         let factory = ErrorReporterFactorySpy()
 
         let services = AppContainer.makeServices(
             environment: environment,
-            configuration: AppConfiguration(sentryDSN: dsn),
+            configuration: AppConfiguration(sentinelDSN: dsn),
             makeErrorReporter: factory.make
         )
 
@@ -169,7 +169,7 @@ struct AppContainerTests {
     }
 
     @Test
-    func withoutADSNSentryStaysOff() {
+    func withoutADSNSentinelStaysOff() {
         let environment = AppEnvironment(isRunningTests: false, isDebug: false)
         let factory = ErrorReporterFactorySpy()
 
@@ -184,14 +184,14 @@ struct AppContainerTests {
     }
 
     @Test
-    func debugBuildWithADSNStartsSentryInTheDebugEnvironment() {
+    func debugBuildWithADSNStartsSentinelInTheDebugEnvironment() {
         let environment = AppEnvironment(isRunningTests: false, isDebug: true)
         let factory = ErrorReporterFactorySpy()
 
         let services = AppContainer.makeServices(
             environment: environment,
             configuration: AppConfiguration(
-                sentryDSN: dsn,
+                sentinelDSN: dsn,
                 bundleIdentifier: "didisouzacosta.CleanerXcode",
                 version: "1.0.0",
                 build: "120"
@@ -206,13 +206,13 @@ struct AppContainerTests {
     }
 
     @Test
-    func releaseBuildWithADSNStartsSentryInTheProductionEnvironment() {
+    func releaseBuildWithADSNStartsSentinelInTheProductionEnvironment() {
         let environment = AppEnvironment(isRunningTests: false, isDebug: false)
         let factory = ErrorReporterFactorySpy()
 
         let services = AppContainer.makeServices(
             environment: environment,
-            configuration: AppConfiguration(sentryDSN: dsn),
+            configuration: AppConfiguration(sentinelDSN: dsn),
             makeErrorReporter: factory.make
         )
 
@@ -305,7 +305,7 @@ struct AppContainerTests {
         #expect(viewModel.loginItem is InertLoginItem)
     }
 
-    /// A restored value and a failed login item reach Sentry as breadcrumbs, without the key (§9).
+    /// A restored value and a failed login item reach Sentinel as breadcrumbs, without the key (§9).
     @Test
     func theMigrationOutcomeIsReportedWithoutTheKeys() {
         let defaults = TestPreferencesDomain.defaults(named: "container.outcome")

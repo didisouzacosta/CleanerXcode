@@ -68,31 +68,53 @@ struct AppConfigurationTests {
         let configuration = AppConfiguration(
             infoDictionary: [
                 "HIMETRICA_API_KEY": "hm_pk_123",
-                "SENTRY_DSN": "https://key@o1.ingest.sentry.io/2",
+                "SENTINEL_DSN": "https://key@sentinel.example.com/7",
             ]
         )
 
         #expect(configuration.himetricaAPIKey == "hm_pk_123")
-        #expect(configuration.sentryDSN == "https://key@o1.ingest.sentry.io/2")
+        #expect(configuration.sentinelDSN == "https://key@sentinel.example.com/7")
     }
 
     @Test
     func treatsEmptyObservabilityKeysAsNotConfigured() {
         let configuration = AppConfiguration(
-            infoDictionary: ["HIMETRICA_API_KEY": "", "SENTRY_DSN": "  "]
+            infoDictionary: ["HIMETRICA_API_KEY": "", "SENTINEL_DSN": "  "]
         )
 
         #expect(configuration.himetricaAPIKey == nil)
-        #expect(configuration.sentryDSN == nil)
+        #expect(configuration.sentinelDSN == nil)
     }
 
     @Test
-    func treatsMalformedSentryDSNAsNotConfigured() {
-        for dsn in ["https:", "https://", "not a dsn", "ftp://key@o1.ingest.sentry.io/2"] {
-            let configuration = AppConfiguration(infoDictionary: ["SENTRY_DSN": dsn])
+    func treatsMalformedSentinelDSNAsNotConfigured() {
+        let malformed = [
+            "https:",
+            "https://",
+            "not a dsn",
+            "ftp://key@sentinel.example.com/7",
+            // SentinelKit stays off without the public key or the project id, so the app must not start it.
+            "https://sentinel.example.com/7",
+            "https://key@sentinel.example.com",
+            "https://key@sentinel.example.com/",
+        ]
 
-            #expect(configuration.sentryDSN == nil, "\(dsn) should not be accepted")
+        for dsn in malformed {
+            let configuration = AppConfiguration(infoDictionary: ["SENTINEL_DSN": dsn])
+
+            #expect(configuration.sentinelDSN == nil, "\(dsn) should not be accepted")
         }
+    }
+
+    @Test(arguments: [
+        "https://key@sentinel.example.com/7",
+        "https://key@sentinel.example.com/prefix/7",
+        "http://key@localhost:8787/1",
+    ])
+    func acceptsSentinelDSNWithAKeyAndAProjectID(dsn: String) {
+        let configuration = AppConfiguration(infoDictionary: ["SENTINEL_DSN": dsn])
+
+        #expect(configuration.sentinelDSN == dsn)
     }
 
     @Test
@@ -115,13 +137,13 @@ struct AppConfigurationTests {
         let configuration = AppConfiguration(
             infoDictionary: [
                 "HIMETRICA_API_KEY": "$(HIMETRICA_API_KEY)",
-                "SENTRY_DSN": "$(SENTRY_DSN)",
+                "SENTINEL_DSN": "$(SENTINEL_DSN)",
                 "VERSION_FILE_URL": "$(VERSION_FILE_URL)",
             ]
         )
 
         #expect(configuration.himetricaAPIKey == nil)
-        #expect(configuration.sentryDSN == nil)
+        #expect(configuration.sentinelDSN == nil)
         #expect(configuration.versionFileURL == nil)
     }
 
@@ -135,7 +157,7 @@ struct AppConfigurationTests {
 
         #expect(customKeys == [
             "HIMETRICA_API_KEY",
-            "SENTRY_DSN",
+            "SENTINEL_DSN",
             "VERSION_FILE_URL",
             "SUAllowsAutomaticUpdates",
             "SUEnableAutomaticChecks",

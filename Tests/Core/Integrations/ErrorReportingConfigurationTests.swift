@@ -12,7 +12,7 @@ struct ErrorReportingConfigurationTests {
 
     // MARK: - Private Properties
 
-    private let dsn = "https://key@o1.ingest.sentry.io/2"
+    private let dsn = "https://key@sentinel.example.com/7"
 
     // MARK: - Public Methods
 
@@ -30,8 +30,6 @@ struct ErrorReportingConfigurationTests {
         #expect(configuration.environment == "debug")
         #expect(configuration.releaseName == "didisouzacosta.CleanerXcode@1.0.0+120")
         #expect(configuration.dist == "120")
-        #expect(configuration.sampleRate == 1.0)
-        #expect(configuration.tracesSampleRate == 0.0)
     }
 
     @Test
@@ -46,8 +44,6 @@ struct ErrorReportingConfigurationTests {
 
         #expect(configuration.environment == "production")
         #expect(configuration.releaseName == "didisouzacosta.CleanerXcode@1.0.1+121")
-        #expect(configuration.sampleRate == 1.0)
-        #expect(configuration.tracesSampleRate == 0.0)
     }
 
     @Test

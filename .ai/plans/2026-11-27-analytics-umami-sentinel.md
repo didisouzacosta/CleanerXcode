@@ -135,6 +135,24 @@ Criado pelo MCP do Sentinel, a pedido do dono, antes da fase 3:
 - Dois projetos intermediários (`clean-xcode` e `cleanerxcode`, vazios) foram apagados; os DSNs deles não
   valem mais.
 
+### Andamento (2026-12-08)
+
+- **Fase 2 concluída:** `sentinel-ios#2` mergeado pelo dono e tag `0.2.0` (commit `9b5268b`).
+- **Fases 3 e 4 (parte Sentinel)** na branch `feature/sentinel-crashes`: SentinelKit 0.2.0 no lugar do
+  `sentry-cocoa`, `DiagnosticsSanitizer`, `SENTINEL_DSN`, dSYMs para o Sentinel com `debug-files/check`, segredos
+  e documentação. A parte do Umami (fases 1A e 1B e os segredos `UMAMI_*` da fase 4) continua pendente; o
+  Himetrica segue no app.
+- **Validação manual da fase 3** num Mac de verdade (macOS 27, build Debug com o DSN, `-SentinelCrashTest`):
+  - `exception`: a issue "NSGenericException: SentinelCrashTest: exception" chegou na abertura seguinte, com
+    nomes de função nos 9 frames e sem `/Users/` nem o nome do usuário;
+  - `fatal`: o MetricKit entregou o crash nativo (`EXC_BREAKPOINT`/`SIGTRAP`) uns 13 s depois da abertura
+    seguinte, com endereços e imagens, sem nomes de função (o Sentinel ainda não simboliza);
+  - é build Debug assinada com o certificado de desenvolvimento, não Developer ID notarizada: a entrega do
+    MetricKit na build distribuída fica para conferir no primeiro crash real depois do release.
+- **Achados para o `sentinel-ios`** (não bloqueiam o app): os frames do MetricKit chegam com `in_app: false`,
+  inclusive os do app; a issue do MetricKit agrupa só por tipo e mensagem; houve um evento `SIGTRAP` a mais,
+  provavelmente o mesmo crash relatado duas vezes.
+
 ## Decisões do dono (com recomendação)
 
 | ID | Decisão | Recomendação |
@@ -325,7 +343,7 @@ TDD:
 
 Validação manual num Mac de verdade:
 
-1. Build Release local com `SENTINEL_DSN`; abrir com `-SentinelCrashTest exception`; abrir de novo; a issue
+1. Build Debug local com `SENTINEL_DSN` (o `-SentinelCrashTest` só existe em Debug); abrir com `-SentinelCrashTest exception`; abrir de novo; a issue
    aparece no Sentinel com o motivo da exceção e os caminhos trocados por `~`.
 2. O mesmo com `fatal` (crash nativo pelo MetricKit). Registrar em quanto tempo chegou. Se o macOS não entregar
    o diagnóstico na abertura seguinte, registrar o achado e voltar ao dono antes de remover o Sentry (ver Riscos).
