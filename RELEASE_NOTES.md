@@ -1,3 +1,9 @@
+# v1.1.0 - Build 267
+
+• Merge pull request #23 from didisouzacosta/feature/zh-hans
+
+Add Simplified Chinese (zh-Hans) to the app (C49)
+
 # v1.0.4 - Build 253
 
 • Keep unused repository files out of the app bundle (C46)
