@@ -18,6 +18,30 @@ Não trate um tipo, string, pacote ou serviço sem callsite de produção como u
 feature disponível. Não faça migrações de
 nomes, pastas ou arquitetura sem escopo explícito.
 
+## Tarefas (Kaneo)
+
+As tarefas do projeto ficam no **Kaneo**, o organizador de tarefas padrão do
+dono, acessado pelo MCP `kaneo` (ferramentas `mcp__kaneo__*`).
+
+- **Projeto:** "CleanerXcode 1.0", slug `CXC`, id `norrnzk06dpfypo5upkv938t`,
+  no workspace "Personal".
+- **O Trello não é mais usado** (desde 2026-11-27). Não crie nem leia cards no
+  Trello. Os links `trello.com` nos planos de `.ai/plans/` e as linhas
+  "Importado do Trello" nas descrições das tarefas são histórico da migração:
+  preserve-os e não os trate como tarefas abertas. Onde um plano antigo diz
+  "card" ou "board", leia "tarefa" e "projeto" do Kaneo.
+- **Título:** `[P0–P3] Cnn · Descrição curta`, com a numeração `Cnn` contínua
+  (a última vinda do Trello é C42). O número interno do Kaneo não substitui o
+  `Cnn`.
+- **Descrição (Markdown):** linha com área, prioridade, dependências e o plano
+  (`.ai/plans/…`), depois o escopo, `### Checklist` e `### Critérios de aceite`
+  com `- [ ]`.
+- **Colunas:** Backlog → To Do → In Progress → In Review (revisão do Manager) →
+  Testing → Done; Blocked para o que espera o dono ou algo de fora.
+- **Ao concluir uma tarefa:** marcar o checklist e os critérios na descrição,
+  mover para Done e fazer o commit com o `Cnn` na mensagem.
+- Criar, mover ou editar tarefas segue o pedido do dono; nunca apague tarefas.
+
 ## Baseline efetiva
 
 - Plataforma e versão mínima: macOS 26.0 no projeto e nos dois targets
