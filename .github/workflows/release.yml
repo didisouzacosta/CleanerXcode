@@ -387,7 +387,8 @@ jobs:
             exit 0
           fi
           env -u SENTRY_AUTH_TOKEN scripts/release/install-sentry-cli.sh
-          sentry-cli info > /dev/null
+          # sentry-cli 3.8 ignores the .sentryclirc url when the token comes from the environment.
+          SENTRY_URL="$(sed -n 's/^url *= *//p' .sentryclirc | head -n 1)" sentry-cli info > /dev/null
           echo "Sentinel accepts the token (sentry-cli info)."
           scripts/upload-dsyms.sh --no-upload "$WORK/CleanerXcode.xcarchive"
           echo "sentry-cli finds the dSYMs a release would upload (nothing was uploaded)."

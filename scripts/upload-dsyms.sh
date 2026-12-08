@@ -53,6 +53,10 @@ setting() {
   sed -n "s/^$1 *= *//p" .sentryclirc | head -n 1
 }
 
+# sentry-cli 3.8 ignores the .sentryclirc url when the token comes from the environment, and then
+# sends the Sentinel token to sentry.io (401): the URL must come from the environment too.
+export SENTRY_URL="${SENTRY_URL:-$(setting url)}"
+
 sentry-cli debug-files check "$source_path" >/dev/null 2>&1 || true
 
 if [ -n "$no_upload" ]; then
@@ -71,12 +75,11 @@ if [ -z "$ids" ]; then
 fi
 
 token="${SENTRY_AUTH_TOKEN:?SENTRY_AUTH_TOKEN is not set (the check reads the token from it, not from sentry-cli login)}"
-server="${SENTRY_URL:-$(setting url)}"
 body="$(printf '%s\n' "$ids" | python3 -I -c 'import json, sys; print(json.dumps({"debugIds": sys.stdin.read().split()}))')"
 
 # The token goes to curl on stdin (-K -), never on the command line, where `ps` would show it.
 answer="$(printf 'header = "Authorization: Bearer %s"\n' "$token" | curl -sS --fail-with-body --retry 3 --max-time 60 -K - \
-  -X POST "$server/api/0/projects/$(setting org)/$(setting project)/debug-files/check" \
+  -X POST "$SENTRY_URL/api/0/projects/$(setting org)/$(setting project)/debug-files/check" \
   -H "Content-Type: application/json" -d "$body")"
 
 # `processing` counts as stored: the server is still indexing what it received.

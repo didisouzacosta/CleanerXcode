@@ -870,7 +870,9 @@ validação em dispositivo físico e de serviços externos.
     nada (o dry run usa isso). O envio espera o servidor processar por no
     máximo 10 minutos (`--wait-for 600`). O `debug-files/check` lê o token só
     de `SENTRY_AUTH_TOKEN` (não do `sentry-cli login`) e o servidor de
-    `SENTRY_URL` ou do `.sentryclirc`.
+    `SENTRY_URL` ou do `.sentryclirc`. O script exporta `SENTRY_URL` a partir
+    do `.sentryclirc`: com o token no ambiente, o `sentry-cli` 3.8 ignora o
+    `url` do arquivo e manda o token ao sentry.io (401 no dry run 48141958065).
 
   - **Pré-requisitos:** `sentry-cli` 3 (`getsentry/tools/sentry-cli@3`,
     instalado por `scripts/release/install-sentry-cli.sh`) e um token de API
