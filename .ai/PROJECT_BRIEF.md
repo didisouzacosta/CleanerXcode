@@ -139,7 +139,9 @@ Regras de experiência do dono (2026-10-31), válidas para a versão 1.0:
     `SENTRY_DSN`, em environments separados. Uma limpeza com falha gera um
     único evento agregado; caminhos do usuário viram `~`, caminhos
     temporários são removidos e sessões não são rastreadas.
-  - Localização: inglês (fonte) e pt-BR em `Localizable.xcstrings`.
+  - Localização: inglês (fonte), pt-BR e chinês simplificado (`zh-Hans`, C49)
+    em `Localizable.xcstrings`. Os termos e o estilo do chinês ficam em
+    `docs/localization/zh-Hans-glossary.md`.
   - Baixar runtimes (C30), na página "Simuladores e runtimes": um cartão
     abaixo da lista de runtimes (ou do cartão de status no estado vazio) abre,
     por "Escolher…", a folha "Baixar runtimes" com iOS, watchOS, tvOS e
@@ -355,6 +357,7 @@ Evidências separadas por tipo. Validação local não comprova comportamento li
 | Medição em tempo real (C40 · tempo real) | `Sources/Core/FileSystem/{FileSystemChange,FileSystemChangeWatching,FSEventsChangeWatcher}.swift`, `Sources/Features/Cleaner/{LiveMeasurementPolicy,PendingCategoryChanges,WatchedCategoryRoots,LiveMeasuring,LiveMeasurementScheduler}.swift`, `CleanerViewModel.measureCategories(_:)` |
 | Atualização (C23) | `Sources/Core/Update/{SemanticVersion,VersionChecking}.swift`, `Sources/Features/Update/{UpdateViewModel,UpdatePreview}.swift` |
 | Erros e crashes | `Sources/Core/Integrations/{ErrorReporting,NullErrorReporter,SentryErrorReporter,ErrorReportingConfiguration,SentryEventSanitizer}.swift` |
+| Localização (C49) | `Resources/Localizable.xcstrings` (en, pt-BR, zh-Hans), `docs/localization/zh-Hans-glossary.md`; testes `Tests/Features/Localization/LocalizationCoverageTests.swift`, `Tests/Support/StringCatalog.swift`, `LocalizedPluralTests`, `RuntimeVersionLocalizationTests` |
 | Distribuição | `releases/CleanerXcode.dmg`, `RELEASE_NOTES.md`, `resources/version.json` |
 
 Caminhos relativos a `CleanerXcode/`, exceto `resources/`, `releases/` e

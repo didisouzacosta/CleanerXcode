@@ -8,6 +8,12 @@
             "state" : "translated",
             "value" : "Dedicatória"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "献辞"
+          }
         }
       }
     },
@@ -17,6 +23,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sair"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "退出"
           }
         }
       }
@@ -28,6 +40,12 @@
             "state" : "translated",
             "value" : "Este app simples foi feito para quem ama desenvolver para as tecnologias da Apple. Dedico ao meu filho Orlando e à minha esposa Gisele."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这款简单的 App 献给所有热爱为 Apple 技术开发的人。\n\n我想把这款 App 献给我的儿子 Orlando 和我的妻子 Gisele。"
+          }
         }
       }
     },
@@ -37,6 +55,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tentar de novo"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重试"
           }
         }
       }
@@ -48,12 +72,24 @@
             "state" : "translated",
             "value" : "Versão %@"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "版本 %@"
+          }
         }
       }
     },
     "DerivedData" : {
       "localizations" : {
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DerivedData"
+          }
+        },
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "DerivedData"
@@ -68,6 +104,12 @@
             "state" : "translated",
             "value" : "Builds e índices; o Xcode recria sozinho"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "构建产物和索引；Xcode 会自动重建"
+          }
         }
       }
     },
@@ -77,6 +119,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Caches do Xcode e gerenciadores"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xcode 和包管理器的缓存"
           }
         }
       }
@@ -88,12 +136,24 @@
             "state" : "translated",
             "value" : "Xcode, xcodebuild, CocoaPods e Carthage"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xcode、xcodebuild、CocoaPods 和 Carthage"
+          }
         }
       }
     },
     "Device Support" : {
       "localizations" : {
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Device Support"
+          }
+        },
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Device Support"
@@ -108,6 +168,12 @@
             "state" : "translated",
             "value" : "iOS, watchOS, tvOS, visionOS e macOS · copiado de novo ao conectar"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS、watchOS、tvOS、visionOS 和 macOS · 连接设备时会重新拷贝"
+          }
         }
       }
     },
@@ -117,6 +183,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cache do SwiftPM"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SwiftPM 缓存"
           }
         }
       }
@@ -128,12 +200,24 @@
             "state" : "translated",
             "value" : "Pacotes baixados de novo no próximo build"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下次构建时会重新下载软件包"
+          }
         }
       }
     },
     "Products" : {
       "localizations" : {
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Products"
+          }
+        },
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Products"
@@ -148,6 +232,12 @@
             "state" : "translated",
             "value" : "Produtos de build exportados pelo Xcode"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xcode 导出的构建产物"
+          }
         }
       }
     },
@@ -157,6 +247,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Temporários órfãos de simuladores"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "孤立的模拟器临时文件"
           }
         }
       }
@@ -168,6 +264,12 @@
             "state" : "translated",
             "value" : "Pastas sem simulador correspondente"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没有对应模拟器的文件夹"
+          }
         }
       }
     },
@@ -177,6 +279,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Caches e logs do CoreSimulator"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CoreSimulator 缓存和日志"
           }
         }
       }
@@ -188,6 +296,12 @@
             "state" : "translated",
             "value" : "Reinicia o serviço de simuladores, sem reiniciar o Mac"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重启模拟器服务，无需重启 Mac"
+          }
         }
       }
     },
@@ -197,6 +311,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Simuladores de Previews e testes"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "预览和测试用的模拟器"
           }
         }
       }
@@ -208,6 +328,12 @@
             "state" : "translated",
             "value" : "Previews do SwiftUI, XCTest e Playgrounds"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SwiftUI 预览、XCTest 和 Playground"
+          }
         }
       }
     },
@@ -217,6 +343,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Simuladores indisponíveis"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不可用的模拟器"
           }
         }
       }
@@ -228,6 +360,12 @@
             "state" : "translated",
             "value" : "De runtimes que não existem mais"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "来自已不存在的运行时"
+          }
         }
       }
     },
@@ -237,6 +375,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apagar conteúdo de todos os simuladores"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "抹掉所有模拟器的内容"
           }
         }
       }
@@ -248,6 +392,12 @@
             "state" : "translated",
             "value" : "Mantém os simuladores; remove apps e dados"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保留模拟器；移除 App 和数据"
+          }
         }
       }
     },
@@ -257,6 +407,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pasta temporária"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "临时文件夹"
           }
         }
       }
@@ -268,12 +424,24 @@
             "state" : "translated",
             "value" : "Arquivos antigos de IA e terminais · $TMPDIR e /tmp"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI 工具和终端留下的旧文件 · $TMPDIR 和 /tmp"
+          }
         }
       }
     },
     "Archives" : {
       "localizations" : {
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archives"
+          }
+        },
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Archives"
@@ -288,6 +456,12 @@
             "state" : "translated",
             "value" : "Vai para a Lixeira · dSYMs para simbolicar e reenviar"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移到废纸篓 · 内含用于符号化和重新提交的 dSYM"
+          }
         }
       }
     },
@@ -297,6 +471,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dados do usuário do Xcode"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xcode 用户数据"
           }
         }
       }
@@ -308,12 +488,24 @@
             "state" : "translated",
             "value" : "Temas, atalhos, snippets e breakpoints · vai para a Lixeira"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "主题、快捷键、代码片段和断点 · 移到废纸篓"
+          }
         }
       }
     },
     "Provisioning Profiles" : {
       "localizations" : {
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Provisioning Profiles"
+          }
+        },
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Provisioning Profiles"
@@ -328,6 +520,12 @@
             "state" : "translated",
             "value" : "O Xcode baixa de novo ao assinar · vai para a Lixeira"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xcode 签名时会重新下载 · 移到废纸篓"
+          }
         }
       }
     },
@@ -337,6 +535,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Redefinir preferências do Xcode"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重置 Xcode 偏好设置"
           }
         }
       }
@@ -348,6 +552,12 @@
             "state" : "translated",
             "value" : "Local do DerivedData, comportamentos e janelas"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DerivedData 位置、行为和窗口"
+          }
         }
       }
     },
@@ -357,6 +567,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Medindo…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在计算…"
           }
         }
       }
@@ -368,6 +584,12 @@
             "state" : "translated",
             "value" : "Atenção"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "注意"
+          }
         }
       }
     },
@@ -377,6 +599,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Perigoso"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "危险"
           }
         }
       }
@@ -388,6 +616,12 @@
             "state" : "translated",
             "value" : "Limpando…"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在清理…"
+          }
         }
       }
     },
@@ -398,12 +632,24 @@
             "state" : "translated",
             "value" : "Falhou"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "失败"
+          }
         }
       }
     },
     "%@" : {
       "localizations" : {
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@"
+          }
+        },
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@"
@@ -418,6 +664,12 @@
             "state" : "translated",
             "value" : "—"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "—"
+          }
         }
       }
     },
@@ -427,6 +679,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Feche o Xcode para limpar"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "退出 Xcode 后即可清理"
           }
         }
       }
@@ -438,6 +696,12 @@
             "state" : "translated",
             "value" : "Não foi possível ler a lista de simuladores"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法读取模拟器列表"
+          }
         }
       }
     },
@@ -447,6 +711,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Xcode aberto: itens em uso serão pulados"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xcode 正在运行：将跳过正在使用的项目"
           }
         }
       }
@@ -458,6 +728,12 @@
             "state" : "translated",
             "value" : "Os simuladores abertos serão encerrados"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在运行的模拟器将被关闭"
+          }
         }
       }
     },
@@ -467,6 +743,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ selecionados"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已选择 %@"
           }
         }
       }
@@ -478,6 +760,12 @@
             "state" : "translated",
             "value" : "nada selecionado"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未选择任何项目"
+          }
         }
       }
     },
@@ -487,6 +775,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "liberados"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已释放"
           }
         }
       }
@@ -498,6 +792,12 @@
             "state" : "translated",
             "value" : "Acesso Total ao Disco necessário"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "需要完全磁盘访问权限"
+          }
         }
       }
     },
@@ -507,6 +807,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O macOS bloqueou o acesso a algumas pastas. Abra Ajustes do Sistema › Privacidade e Segurança › Acesso Total ao Disco, ative o CleanerXcode e tente de novo."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS 阻止了对部分文件夹的访问。请打开系统设置 › 隐私与安全性 › 完全磁盘访问权限，启用 CleanerXcode，然后重试。"
           }
         }
       }
@@ -518,6 +824,12 @@
             "state" : "translated",
             "value" : "Xcode está aberto"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xcode 正在运行"
+          }
         }
       }
     },
@@ -527,6 +839,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Feche o Xcode para limpar Dados do usuário e Preferências. DerivedData pode ter itens em uso."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "退出 Xcode 后才能清理其用户数据和偏好设置。DerivedData 中可能有正在使用的项目。"
           }
         }
       }
@@ -538,6 +856,12 @@
             "state" : "translated",
             "value" : "Simuladores abertos"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "模拟器正在运行"
+          }
         }
       }
     },
@@ -547,6 +871,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Eles serão encerrados antes de limpar os itens de Simuladores."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "清理“模拟器”中的项目前，会先关闭它们。"
           }
         }
       }
@@ -558,6 +888,12 @@
             "state" : "translated",
             "value" : "Ferramentas do Xcode indisponíveis"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xcode 工具不可用"
+          }
         }
       }
     },
@@ -567,6 +903,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Instale o Xcode ou selecione-o em Xcode › Ajustes › Locais. As demais categorias continuam funcionando."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请安装 Xcode，或在 Xcode › 设置 › 位置中选择它。其他类别不受影响。"
           }
         }
       }
@@ -578,6 +920,12 @@
             "state" : "translated",
             "value" : "Alguns itens vão para a Lixeira"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "部分项目会移到废纸篓"
+          }
         }
       }
     },
@@ -588,12 +936,24 @@
             "state" : "translated",
             "value" : "Eles só liberam espaço quando você esvaziar a Lixeira."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "清倒废纸篓后才会释放空间。"
+          }
         }
       }
     },
     "Xcode" : {
       "localizations" : {
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xcode"
+          }
+        },
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Xcode"
@@ -608,6 +968,12 @@
             "state" : "translated",
             "value" : "Simuladores"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "模拟器"
+          }
         }
       }
     },
@@ -617,6 +983,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Temporários"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "临时文件"
           }
         }
       }
@@ -628,6 +1000,12 @@
             "state" : "translated",
             "value" : "Dados do usuário e reset"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用户数据与重置"
+          }
         }
       }
     },
@@ -637,6 +1015,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Atualizar"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "刷新"
           }
         }
       }
@@ -648,6 +1032,12 @@
             "state" : "translated",
             "value" : "Medir todas as categorias de novo"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新计算所有类别"
+          }
         }
       }
     },
@@ -657,6 +1047,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ajustes"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设置"
           }
         }
       }
@@ -668,12 +1064,24 @@
             "state" : "translated",
             "value" : "Ajustes…"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设置…"
+          }
         }
       }
     },
     "CleanerXcode" : {
       "localizations" : {
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CleanerXcode"
+          }
+        },
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "CleanerXcode"
@@ -688,6 +1096,12 @@
             "state" : "translated",
             "value" : "Limpar %@"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "清理 %@"
+          }
         }
       }
     },
@@ -697,6 +1111,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Limpar"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "清理"
           }
         }
       }
@@ -708,6 +1128,12 @@
             "state" : "translated",
             "value" : "Cancelar"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取消"
+          }
         }
       }
     },
@@ -717,6 +1143,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Você selecionou itens de atenção. Confira o que acontece com cada um antes de continuar."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你选择了需要注意的项目。继续前，请查看每一项会如何处理。"
           }
         }
       }
@@ -728,6 +1160,12 @@
             "state" : "translated",
             "value" : "Confirmar limpeza"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "确认清理"
+          }
         }
       }
     },
@@ -737,6 +1175,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Itens na Lixeira só liberam espaço quando você esvaziar a Lixeira."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "废纸篓中的项目要在清倒废纸篓后才会释放空间。"
           }
         }
       }
@@ -748,6 +1192,12 @@
             "state" : "translated",
             "value" : "Os simuladores abertos serão encerrados."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在运行的模拟器将被关闭。"
+          }
         }
       }
     },
@@ -757,6 +1207,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lixeira"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "废纸篓"
           }
         }
       }
@@ -768,6 +1224,12 @@
             "state" : "translated",
             "value" : "Redefinir"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重置"
+          }
         }
       }
     },
@@ -777,6 +1239,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Definitivo"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "永久删除"
           }
         }
       }
@@ -788,6 +1256,12 @@
             "state" : "translated",
             "value" : "Sem permissão"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无权限"
+          }
         }
       }
     },
@@ -797,6 +1271,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não encontrado"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未找到"
           }
         }
       }
@@ -808,6 +1288,12 @@
             "state" : "translated",
             "value" : "As ferramentas do Xcode estão indisponíveis"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xcode 工具不可用"
+          }
         }
       }
     },
@@ -817,6 +1303,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tempo esgotado"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "超时"
           }
         }
       }
@@ -828,6 +1320,12 @@
             "state" : "translated",
             "value" : "Cancelado"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已取消"
+          }
         }
       }
     },
@@ -837,6 +1335,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bloqueado por um app aberto"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "被正在运行的 App 阻止"
           }
         }
       }
@@ -848,6 +1352,12 @@
             "state" : "translated",
             "value" : "Local não permitido"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不允许的位置"
+          }
         }
       }
     },
@@ -857,6 +1367,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Local não suportado"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不支持的位置"
           }
         }
       }
@@ -868,6 +1384,12 @@
             "state" : "translated",
             "value" : "Erro desconhecido"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未知错误"
+          }
         }
       }
     },
@@ -877,6 +1399,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Itens que falharam"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "失败的项目"
           }
         }
       }
@@ -888,6 +1416,12 @@
             "state" : "translated",
             "value" : "Cancelando…"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在取消…"
+          }
         }
       }
     },
@@ -897,6 +1431,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Calculando o espaço…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在计算空间…"
           }
         }
       }
@@ -908,6 +1448,12 @@
             "state" : "translated",
             "value" : "%lld de %lld categorias medidas"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已计算 %1$lld/%2$lld 个类别"
+          }
         }
       }
     },
@@ -917,6 +1463,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Medindo de novo…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在重新计算…"
           }
         }
       }
@@ -928,6 +1480,12 @@
             "state" : "translated",
             "value" : "estimado"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "预估"
+          }
         }
       }
     },
@@ -937,6 +1495,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pode ser liberado"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可释放"
           }
         }
       }
@@ -948,6 +1512,12 @@
             "state" : "translated",
             "value" : "estimado · de %@ encontrados"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "预估 · 共找到 %@"
+          }
         }
       }
     },
@@ -957,6 +1527,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nada selecionado"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未选择任何项目"
           }
         }
       }
@@ -968,6 +1544,12 @@
             "state" : "translated",
             "value" : "Tudo limpo"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已清理干净"
+          }
         }
       }
     },
@@ -977,6 +1559,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nada para limpar nas categorias selecionadas"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "所选类别中没有可清理的内容"
           }
         }
       }
@@ -988,6 +1576,12 @@
             "state" : "translated",
             "value" : "Nada a limpar"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没有可清理的内容"
+          }
         }
       }
     },
@@ -997,6 +1591,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Terminando o item atual com segurança"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在安全地完成当前项目"
           }
         }
       }
@@ -1008,6 +1608,12 @@
             "state" : "translated",
             "value" : "Permissão negada"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "权限被拒绝"
+          }
         }
       }
     },
@@ -1017,6 +1623,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abrir Ajustes do Sistema"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开系统设置"
           }
         }
       }
@@ -1028,6 +1640,12 @@
             "state" : "translated",
             "value" : "Limpando · %lld de %lld categorias"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在清理 · %1$lld/%2$lld 个类别"
+          }
         }
       }
     },
@@ -1037,6 +1655,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Limpeza concluída"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "清理完成"
           }
         }
       }
@@ -1048,6 +1672,12 @@
             "state" : "translated",
             "value" : "%@ foram para a Lixeira"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 已移到废纸篓"
+          }
         }
       }
     },
@@ -1057,6 +1687,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "OK"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "好"
           }
         }
       }
@@ -1068,6 +1704,12 @@
             "state" : "translated",
             "value" : "Concluída com falhas"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已完成，但有失败项"
+          }
         }
       }
     },
@@ -1077,6 +1719,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não foi possível limpar"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法清理"
           }
         }
       }
@@ -1088,6 +1736,12 @@
             "state" : "translated",
             "value" : "Tentar de novo (%lld)"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重试（%lld）"
+          }
         }
       }
     },
@@ -1097,6 +1751,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Limpeza cancelada"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "清理已取消"
           }
         }
       }
@@ -1108,6 +1768,12 @@
             "state" : "translated",
             "value" : "Removendo %@…"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在移除 %@…"
+          }
         }
       }
     },
@@ -1118,6 +1784,12 @@
             "state" : "translated",
             "value" : "Preparando…"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在准备…"
+          }
         }
       }
     },
@@ -1127,6 +1799,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Atualizar para %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更新到 %@"
           }
         }
       }
@@ -1167,6 +1845,12 @@
                 }
               }
             }
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 个项目无法移除"
           }
         }
       }
@@ -1216,6 +1900,24 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld categorias limpas"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "variations" : {
+            "plural" : {
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "没有清理任何类别"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "已清理 %lld 个类别"
                 }
               }
             }
@@ -1272,6 +1974,24 @@
               }
             }
           }
+        },
+        "zh-Hans" : {
+          "variations" : {
+            "plural" : {
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "取消前没有完成任何类别"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "取消前已完成 %lld 个类别"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -1282,12 +2002,24 @@
             "state" : "translated",
             "value" : "Alguns apps estão abertos. Confira o que acontece com cada item antes de continuar."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "部分 App 正在运行。继续前，请查看每一项会如何处理。"
+          }
         }
       }
     },
     "%@ · %@ · %@" : {
       "localizations" : {
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · %@ · %@"
+          }
+        },
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ · %@ · %@"
@@ -1302,6 +2034,12 @@
             "state" : "translated",
             "value" : "Apagando…"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在删除…"
+          }
         }
       }
     },
@@ -1311,6 +2049,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "último uso %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上次使用：%@"
           }
         }
       }
@@ -1322,6 +2066,12 @@
             "state" : "translated",
             "value" : "nunca usado"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从未使用"
+          }
         }
       }
     },
@@ -1331,6 +2081,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Remover este runtime"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移除此运行时"
           }
         }
       }
@@ -1342,6 +2098,12 @@
             "state" : "translated",
             "value" : "Incluído no Xcode"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "随 Xcode 附带"
+          }
         }
       }
     },
@@ -1351,6 +2113,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Remover"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移除"
           }
         }
       }
@@ -1362,6 +2130,12 @@
             "state" : "translated",
             "value" : "incluído no Xcode"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "随 Xcode 附带"
+          }
         }
       }
     },
@@ -1371,6 +2145,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Duplicado"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重复"
           }
         }
       }
@@ -1382,6 +2162,12 @@
             "state" : "translated",
             "value" : "ligado"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已启动"
+          }
         }
       }
     },
@@ -1391,6 +2177,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "desligado"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已关闭"
           }
         }
       }
@@ -1402,6 +2194,12 @@
             "state" : "translated",
             "value" : "Apagar %@?"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要删除 %@ 吗？"
+          }
         }
       }
     },
@@ -1411,6 +2209,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Os simuladores ligados são encerrados antes. Os apps e dados deles são apagados de vez."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已启动的模拟器会先被关闭。其中的 App 和数据将被永久删除。"
           }
         }
       }
@@ -1422,6 +2226,12 @@
             "state" : "translated",
             "value" : "Apagar runtime"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "删除运行时"
+          }
         }
       }
     },
@@ -1431,6 +2241,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apagar"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "删除"
           }
         }
       }
@@ -1442,6 +2258,12 @@
             "state" : "translated",
             "value" : "e mais %lld"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以及另外 %lld 个"
+          }
         }
       }
     },
@@ -1451,6 +2273,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Carregando simuladores…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在载入模拟器…"
           }
         }
       }
@@ -1462,6 +2290,12 @@
             "state" : "translated",
             "value" : "Nenhum simulador ou runtime"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没有模拟器或运行时"
+          }
         }
       }
     },
@@ -1471,6 +2305,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não foi possível listar os simuladores: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法列出模拟器：%@"
           }
         }
       }
@@ -1482,6 +2322,12 @@
             "state" : "translated",
             "value" : "Runtimes"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "运行时"
+          }
         }
       }
     },
@@ -1492,12 +2338,24 @@
             "state" : "translated",
             "value" : "Não foi possível apagar: %@"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法删除：%@"
+          }
         }
       }
     },
     "%lld · %@ (%@)" : {
       "localizations" : {
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld · %@ (%@)"
+          }
+        },
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld · %@ (%@)"
@@ -1512,6 +2370,12 @@
             "state" : "translated",
             "value" : "%@ em %@"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@共 %1$@"
+          }
         }
       }
     },
@@ -1521,6 +2385,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Selecionar duplicados (%lld)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择重复项（%lld）"
           }
         }
       }
@@ -1574,6 +2444,24 @@
               }
             }
           }
+        },
+        "zh-Hans" : {
+          "variations" : {
+            "plural" : {
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "没有模拟器依赖它"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld 个模拟器依赖它"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -1614,6 +2502,12 @@
               }
             }
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要删除 %lld 个模拟器吗？"
+          }
         }
       }
     },
@@ -1653,6 +2547,12 @@
                 }
               }
             }
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用它的 %lld 个模拟器也会被删除，并且需要重新下载该运行时才能使用。"
           }
         }
       }
@@ -1702,6 +2602,24 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld duplicados"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "variations" : {
+            "plural" : {
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "没有重复项"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld 个重复项"
                 }
               }
             }
@@ -1758,6 +2676,24 @@
               }
             }
           }
+        },
+        "zh-Hans" : {
+          "variations" : {
+            "plural" : {
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "没有模拟器"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld 个模拟器"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -1810,6 +2746,24 @@
               }
             }
           }
+        },
+        "zh-Hans" : {
+          "variations" : {
+            "plural" : {
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "没有运行时"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld 个运行时"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -1850,6 +2804,12 @@
               }
             }
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移除 %lld 个模拟器"
+          }
         }
       }
     },
@@ -1859,6 +2819,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Remover simuladores"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移除模拟器"
           }
         }
       }
@@ -1870,6 +2836,12 @@
             "state" : "translated",
             "value" : "em uso agora"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在使用"
+          }
         }
       }
     },
@@ -1879,6 +2851,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Encerrar agora"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "立即关闭"
           }
         }
       }
@@ -1890,6 +2868,12 @@
             "state" : "translated",
             "value" : "O runtime terá de ser baixado de novo para ser usado."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "需要重新下载该运行时才能使用。"
+          }
         }
       }
     },
@@ -1899,6 +2883,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Remover %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移除 %@"
           }
         }
       }
@@ -1910,6 +2900,12 @@
             "state" : "translated",
             "value" : "Apoiar o projeto"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "支持项目"
+          }
         }
       }
     },
@@ -1919,6 +2915,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Links"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "链接"
           }
         }
       }
@@ -1930,6 +2932,12 @@
             "state" : "translated",
             "value" : "Código-fonte, issues e sugestões"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "源代码、问题反馈和建议"
+          }
         }
       }
     },
@@ -1939,6 +2947,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cada doação ajuda a manter o CleanerXcode."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每一笔捐赠都在帮助 CleanerXcode 持续发展。"
           }
         }
       }
@@ -1950,6 +2964,12 @@
             "state" : "translated",
             "value" : "Apoiar"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "支持"
+          }
         }
       }
     },
@@ -1959,6 +2979,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Inicialização"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "启动"
           }
         }
       }
@@ -1970,6 +2996,12 @@
             "state" : "translated",
             "value" : "Barra de menus"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "菜单栏"
+          }
         }
       }
     },
@@ -1979,6 +3011,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não foi possível alterar: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法更改：%@"
           }
         }
       }
@@ -1990,6 +3028,12 @@
             "state" : "translated",
             "value" : "Abrir ao iniciar sessão"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "登录时打开"
+          }
         }
       }
     },
@@ -1999,6 +3043,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abrir Itens de Início"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开登录项"
           }
         }
       }
@@ -2010,6 +3060,12 @@
             "state" : "translated",
             "value" : "Permita o CleanerXcode em Ajustes do Sistema › Geral › Itens de Início."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请在系统设置 › 通用 › 登录项中允许 CleanerXcode。"
+          }
         }
       }
     },
@@ -2019,6 +3075,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostrar o tamanho liberável"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "显示可释放的空间"
           }
         }
       }
@@ -2030,6 +3092,12 @@
             "state" : "translated",
             "value" : "Mostrar na barra de menus"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在菜单栏中显示"
+          }
         }
       }
     },
@@ -2039,6 +3107,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fechar a janela mantém o CleanerXcode na barra"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关闭窗口后，CleanerXcode 仍会留在菜单栏中"
           }
         }
       }
@@ -2050,6 +3124,12 @@
             "state" : "translated",
             "value" : "Idade mínima dos itens"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "项目的最短存放时间"
+          }
         }
       }
     },
@@ -2059,6 +3139,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Itens modificados há menos tempo são preservados. Feche apps de IA e terminais antes de limpar."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近修改过的项目会被保留。清理前，请退出 AI App 和终端。"
           }
         }
       }
@@ -2070,6 +3156,12 @@
             "state" : "translated",
             "value" : "Privacidade"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "隐私"
+          }
         }
       }
     },
@@ -2079,6 +3171,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Revisar e limpar…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "检查并清理…"
           }
         }
       }
@@ -2090,6 +3188,12 @@
             "state" : "translated",
             "value" : "Abrir CleanerXcode"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开 CleanerXcode"
+          }
         }
       }
     },
@@ -2099,6 +3203,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sair do CleanerXcode"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "退出 CleanerXcode"
           }
         }
       }
@@ -2110,6 +3220,12 @@
             "state" : "translated",
             "value" : "Geral"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通用"
+          }
         }
       }
     },
@@ -2119,6 +3235,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sobre"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关于"
           }
         }
       }
@@ -2160,6 +3282,12 @@
               }
             }
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 天"
+          }
         }
       }
     },
@@ -2200,6 +3328,12 @@
               }
             }
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请先退出 AI App 和终端 · 不足 %lld 天的项目会被保留"
+          }
         }
       }
     },
@@ -2209,6 +3343,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "indisponível"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不可用"
           }
         }
       }
@@ -2220,6 +3360,12 @@
             "state" : "translated",
             "value" : "Aguarde enquanto simuladores ou um runtime são apagados."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请等待模拟器或运行时删除完成。"
+          }
         }
       }
     },
@@ -2229,6 +3375,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "apagando…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在删除…"
           }
         }
       }
@@ -2240,6 +3392,12 @@
             "state" : "translated",
             "value" : "inutilizável"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法使用"
+          }
         }
       }
     },
@@ -2249,6 +3407,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "iniciando"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在启动"
           }
         }
       }
@@ -2260,6 +3424,12 @@
             "state" : "translated",
             "value" : "desligando"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在关闭"
+          }
         }
       }
     },
@@ -2269,6 +3439,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "criando"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在创建"
           }
         }
       }
@@ -2310,6 +3486,12 @@
               }
             }
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 个类别失败"
+          }
         }
       }
     },
@@ -2350,6 +3532,12 @@
               }
             }
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 项失败"
+          }
         }
       }
     },
@@ -2382,6 +3570,12 @@
               }
             }
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已选择 %1$lld/%2$lld 个"
+          }
         }
       }
     },
@@ -2391,6 +3585,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Limpando · %1$lld de %2$lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在清理 · %1$lld/%2$lld"
           }
         }
       }
@@ -2402,6 +3602,12 @@
             "state" : "translated",
             "value" : "Em uso por outro processo (EBUSY)"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "被其他进程占用（EBUSY）"
+          }
         }
       }
     },
@@ -2411,6 +3617,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nenhum item foi removido"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没有移除任何项目"
           }
         }
       }
@@ -2422,6 +3634,12 @@
             "state" : "translated",
             "value" : "Sem dados pessoais, nomes de arquivos ou caminhos. Falhas do app são relatadas sem dados pessoais."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不含个人数据、文件名或路径。App 错误报告也不含个人数据。"
+          }
         }
       }
     },
@@ -2431,6 +3649,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ver detalhes"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查看详细信息"
           }
         }
       }
@@ -2442,6 +3666,12 @@
             "state" : "translated",
             "value" : "Enviar estatísticas anônimas de uso"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "发送匿名使用统计数据"
+          }
         }
       }
     },
@@ -2451,6 +3681,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Simuladores e runtimes"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "模拟器和运行时"
           }
         }
       }
@@ -2462,6 +3698,12 @@
             "state" : "translated",
             "value" : "O comando falhou (código %lld)"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "命令执行失败（代码 %lld）"
+          }
         }
       }
     },
@@ -2471,6 +3713,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Indisponível sem o Xcode"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没有 Xcode 时不可用"
           }
         }
       }
@@ -2482,6 +3730,12 @@
             "state" : "translated",
             "value" : "Você selecionou itens perigosos. Confira o que acontece com cada um antes de continuar."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你选择了危险项目。继续前，请查看每一项会如何处理。"
+          }
         }
       }
     },
@@ -2491,6 +3745,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Você selecionou itens de atenção e perigosos. Confira o que acontece com cada um antes de continuar."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你选择了需要注意的项目和危险项目。继续前，请查看每一项会如何处理。"
           }
         }
       }
@@ -2502,6 +3762,12 @@
             "state" : "translated",
             "value" : "limpo"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已清理"
+          }
         }
       }
     },
@@ -2511,6 +3777,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "perigosos"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "危险"
           }
         }
       }
@@ -2552,6 +3824,12 @@
               }
             }
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "· %lld 个类别"
+          }
         }
       }
     },
@@ -2561,6 +3839,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O macOS bloqueou %@. Abra Ajustes do Sistema › Privacidade e Segurança › Acesso Total ao Disco, ative o CleanerXcode e tente de novo."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS 阻止了对 %@ 的访问。请打开系统设置 › 隐私与安全性 › 完全磁盘访问权限，启用 CleanerXcode，然后重试。"
           }
         }
       }
@@ -2572,6 +3856,12 @@
             "state" : "translated",
             "value" : "medindo…"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在计算…"
+          }
         }
       }
     },
@@ -2581,6 +3871,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Há itens perigosos selecionados. A confirmação abre na janela principal."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已选择危险项目。将在主窗口中确认。"
           }
         }
       }
@@ -2592,6 +3888,12 @@
             "state" : "translated",
             "value" : "Há itens de atenção selecionados. A confirmação abre na janela principal."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已选择需要注意的项目。将在主窗口中确认。"
+          }
         }
       }
     },
@@ -2602,6 +3904,12 @@
             "state" : "translated",
             "value" : "Há apps abertos. A confirmação abre na janela principal."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "部分 App 正在运行。将在主窗口中确认。"
+          }
         }
       }
     },
@@ -2611,6 +3919,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apoie o projeto"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "支持此项目"
           }
         }
       }
@@ -2651,6 +3965,12 @@
                 }
               }
             }
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS 阻止了对 %lld 个项目的访问"
           }
         }
       }
@@ -2704,6 +4024,24 @@
               }
             }
           }
+        },
+        "zh-Hans" : {
+          "variations" : {
+            "plural" : {
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "没有类别包含所选项目"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld 个类别包含所选项目"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -2713,6 +4051,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Limpeza"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "清理"
           }
         }
       }
@@ -2724,6 +4068,12 @@
             "state" : "translated",
             "value" : "Ocultar detalhes"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "隐藏详细信息"
+          }
         }
       }
     },
@@ -2733,6 +4083,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gerenciar"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "管理"
           }
         }
       }
@@ -2744,6 +4100,12 @@
             "state" : "translated",
             "value" : "Abre esta seção"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开此分组"
+          }
         }
       }
     },
@@ -2753,6 +4115,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Visão geral"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "概览"
           }
         }
       }
@@ -2764,6 +4132,12 @@
             "state" : "translated",
             "value" : "Seções"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分组"
+          }
         }
       }
     },
@@ -2773,6 +4147,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Selecione ao menos uma categoria"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请至少选择一个类别"
           }
         }
       }
@@ -2784,6 +4164,12 @@
             "state" : "translated",
             "value" : "Espaço por seção"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "各分组占用空间"
+          }
         }
       }
     },
@@ -2793,6 +4179,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dados do usuário"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用户数据"
           }
         }
       }
@@ -2804,6 +4196,12 @@
             "state" : "translated",
             "value" : "limpando…"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在清理…"
+          }
         }
       }
     },
@@ -2813,6 +4211,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Baixando o runtime do %@…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在下载 %@ 运行时…"
           }
         }
       }
@@ -2824,6 +4228,12 @@
             "state" : "translated",
             "value" : "Pode demorar. Mantenha o CleanerXcode aberto até terminar."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这可能需要一段时间。完成前，请保持 CleanerXcode 打开。"
+          }
         }
       }
     },
@@ -2833,6 +4243,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Baixando"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在下载"
           }
         }
       }
@@ -2844,6 +4260,12 @@
             "state" : "translated",
             "value" : "Runtime do %@ instalado"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已安装 %@ 运行时"
+          }
         }
       }
     },
@@ -2853,6 +4275,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ele já aparece na lista de runtimes."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "它现在会显示在运行时列表中。"
           }
         }
       }
@@ -2864,6 +4292,12 @@
             "state" : "translated",
             "value" : "Não foi possível baixar o runtime do %@"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法下载 %@ 运行时"
+          }
         }
       }
     },
@@ -2873,6 +4307,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Download cancelado"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下载已取消"
           }
         }
       }
@@ -2884,6 +4324,12 @@
             "state" : "translated",
             "value" : "Disponível quando a limpeza terminar"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "清理结束后可用"
+          }
         }
       }
     },
@@ -2893,6 +4339,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aguarde o download do runtime terminar"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请等待运行时下载完成"
           }
         }
       }
@@ -2904,6 +4356,12 @@
             "state" : "translated",
             "value" : "Baixar runtimes"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下载运行时"
+          }
         }
       }
     },
@@ -2913,6 +4371,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Escolha as plataformas · vários GB cada"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择平台 · 每个数 GB"
           }
         }
       }
@@ -2924,6 +4388,12 @@
             "state" : "translated",
             "value" : "Escolher…"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择…"
+          }
         }
       }
     },
@@ -2933,6 +4403,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Instalados: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已安装：%@"
           }
         }
       }
@@ -2944,6 +4420,12 @@
             "state" : "translated",
             "value" : "Nenhum runtime instalado"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未安装运行时"
+          }
         }
       }
     },
@@ -2953,6 +4435,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O download continua se você sair desta página. Mantenha o CleanerXcode aberto até terminar; dá para cancelar a qualquer momento."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "离开此页面后，下载会继续。完成前，请保持 CleanerXcode 打开；你可以随时取消。"
           }
         }
       }
@@ -2964,6 +4452,12 @@
             "state" : "translated",
             "value" : "Nenhum selecionado"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未选择"
+          }
         }
       }
     },
@@ -2973,6 +4467,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Baixando o runtime do %@… (%lld de %lld)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在下载 %1$@ 运行时…（%2$lld/%3$lld）"
           }
         }
       }
@@ -2984,6 +4484,12 @@
             "state" : "translated",
             "value" : "Na fila: %@"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "排队中：%@"
+          }
         }
       }
     },
@@ -2993,6 +4499,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@. Mantenha o CleanerXcode aberto até terminar."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@。完成前，请保持 CleanerXcode 打开。"
           }
         }
       }
@@ -3004,6 +4516,12 @@
             "state" : "translated",
             "value" : "%@ instalado"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已安装 %@"
+          }
         }
       }
     },
@@ -3013,6 +4531,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ não foi baixado"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 未下载"
           }
         }
       }
@@ -3024,6 +4548,12 @@
             "state" : "translated",
             "value" : "%@ já aparecem na lista de runtimes."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 现在会显示在运行时列表中。"
+          }
         }
       }
     },
@@ -3033,6 +4563,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nenhum runtime foi instalado."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没有安装任何运行时。"
           }
         }
       }
@@ -3074,6 +4610,12 @@
               }
             }
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已选择 %lld 个"
+          }
         }
       }
     },
@@ -3114,6 +4656,12 @@
               }
             }
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下载 %lld 个运行时"
+          }
         }
       }
     },
@@ -3153,6 +4701,12 @@
                 }
               }
             }
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已安装 %lld 个运行时"
           }
         }
       }
@@ -3214,6 +4768,12 @@
               }
             }
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$lld 个运行时中有 %1$lld 个未下载"
+          }
         }
       }
     },
@@ -3223,6 +4783,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Baixando o runtime do %@… %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在下载 %1$@ 运行时… %2$@"
           }
         }
       }
@@ -3234,6 +4800,12 @@
             "state" : "translated",
             "value" : "Baixando o runtime do %@… %@ (%lld de %lld)"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在下载 %1$@ 运行时… %2$@（%3$lld/%4$lld）"
+          }
         }
       }
     },
@@ -3243,6 +4815,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Instalando o runtime do %@…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在安装 %@ 运行时…"
           }
         }
       }
@@ -3254,6 +4832,12 @@
             "state" : "translated",
             "value" : "Instalando o runtime do %@… (%lld de %lld)"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在安装 %1$@ 运行时…（%2$lld/%3$lld）"
+          }
         }
       }
     },
@@ -3263,6 +4847,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Atualizando a lista de runtimes…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在更新运行时列表…"
           }
         }
       }
@@ -3274,6 +4864,12 @@
             "state" : "translated",
             "value" : "Menos de 1 min restante"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "剩余不到 1 分钟"
+          }
         }
       }
     },
@@ -3283,6 +4879,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cerca de %@ restantes"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "大约剩余 %@"
           }
         }
       }
@@ -3294,6 +4896,12 @@
             "state" : "translated",
             "value" : "Progresso do download"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下载进度"
+          }
         }
       }
     },
@@ -3304,12 +4912,24 @@
             "state" : "translated",
             "value" : "Instalando"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在安装"
+          }
         }
       }
     },
     "%@ (Xcode)" : {
       "localizations" : {
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ (Xcode)"
+          }
+        },
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ (Xcode)"
@@ -3324,6 +4944,12 @@
             "state" : "translated",
             "value" : "Versão do Xcode"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xcode 版本"
+          }
         }
       }
     },
@@ -3333,6 +4959,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Versão do %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 版本"
           }
         }
       }
@@ -3344,6 +4976,12 @@
             "state" : "translated",
             "value" : "Carregando versões anteriores…"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在载入早期版本…"
+          }
         }
       }
     },
@@ -3353,6 +4991,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "As versões anteriores não estão disponíveis agora. Você ainda pode baixar a versão do Xcode."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目前无法获取早期版本。你仍然可以下载与 Xcode 匹配的版本。"
           }
         }
       }
@@ -3364,6 +5008,12 @@
             "state" : "translated",
             "value" : "Versões anteriores servem para testar em sistemas mais antigos. Se o Xcode não aceitar uma versão, o download falha sem baixar nada."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "早期版本可用于在较旧的系统上测试。如果 Xcode 不接受某个版本，下载会失败，不会下载任何内容。"
+          }
         }
       }
     },
@@ -3373,6 +5023,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Indisponível para o Xcode selecionado"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不适用于所选的 Xcode"
           }
         }
       }
@@ -3384,6 +5040,12 @@
             "state" : "translated",
             "value" : "Escolha as plataformas e, se quiser, uma versão anterior. O CleanerXcode baixa uma de cada vez. Cada uma tem vários GB."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择平台，也可以选择早期版本。CleanerXcode 一次下载一个，每个都有数 GB。"
+          }
         }
       }
     },
@@ -3393,6 +5055,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gostou? Uma doação ajuda a manter o CleanerXcode"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "喜欢吗？捐赠可以帮助 CleanerXcode 持续发展"
           }
         }
       }
@@ -3404,6 +5072,12 @@
             "state" : "translated",
             "value" : "Fechar"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关闭"
+          }
         }
       }
     },
@@ -3413,6 +5087,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apoie o CleanerXcode"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "支持 CleanerXcode"
           }
         }
       }
@@ -3424,6 +5104,12 @@
             "state" : "translated",
             "value" : "O CleanerXcode é gratuito e open source. Sua doação ajuda muito a manter o projeto."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CleanerXcode 免费且开源。你的捐赠对项目的持续发展大有帮助。"
+          }
         }
       }
     },
@@ -3433,6 +5119,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A partir de US$ 3 · Mantém o projeto vivo"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "US$3 起 · 帮助项目持续发展"
           }
         }
       }
@@ -3444,6 +5136,12 @@
             "state" : "translated",
             "value" : "Fazer uma doação"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "捐赠"
+          }
         }
       }
     },
@@ -3453,6 +5151,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Agora não"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以后再说"
           }
         }
       }
@@ -3464,6 +5168,12 @@
             "state" : "translated",
             "value" : "Pagamento seguro pelo Stripe, no navegador. O app não recebe nenhum dado do pagamento."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通过 Stripe 在浏览器中安全付款。本 App 不会获取你的付款信息。"
+          }
         }
       }
     },
@@ -3473,6 +5183,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Procurar Atualizações…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "检查更新…"
           }
         }
       }
@@ -3484,6 +5200,12 @@
             "state" : "translated",
             "value" : "Atualizações"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更新"
+          }
         }
       }
     },
@@ -3493,6 +5215,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Procurar atualizações automaticamente"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自动检查更新"
           }
         }
       }
@@ -3504,6 +5232,12 @@
             "state" : "translated",
             "value" : "Procurar uma versão nova agora"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "立即检查新版本"
+          }
         }
       }
     },
@@ -3514,6 +5248,12 @@
             "state" : "translated",
             "value" : "Procurar Agora"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "立即检查"
+          }
         }
       }
     },
@@ -3523,6 +5263,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "As versões novas são instaladas depois que você confirma. Nada é baixado sem perguntar."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新版本会在你确认后安装。未经询问，不会下载任何内容。"
           }
         }
       }
