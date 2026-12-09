@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Makes sure a working sentry-cli 3 is on PATH for the dSYM upload (scripts/upload-dsyms.sh) and
-# the dry run's Sentry check. docs/RELEASE.md (Publish › Sentry) explains where it runs.
+# the dry run's Sentinel check. docs/RELEASE.md (Publish › Sentinel) explains where it runs.
 #
 # Since 2026-12-06 the tap getsentry/tools renames `sentry-cli` to `sentry`, the v4 CLI (a
 # different tool) whose `sentry-cli` link only prints "sentry-cli is now sentry" and exits 1.

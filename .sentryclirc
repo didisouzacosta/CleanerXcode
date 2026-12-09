@@ -1,5 +1,8 @@
-; Defaults for sentry-cli (scripts/upload-dsyms.sh). No token here: sign in once with
-; `sentry-cli login`, or export SENTRY_AUTH_TOKEN, and never commit the token.
+; Defaults for sentry-cli (scripts/upload-dsyms.sh). The dSYMs go to Sentinel (C43), which speaks
+; sentry-cli's debug-files protocol and accepts any organization slug (`sentinel` by convention).
+; No token here: export SENTRY_AUTH_TOKEN with a Sentinel API token (wst_…, write scope; in CI it
+; is the SENTINEL_AUTH_TOKEN secret), and never commit it.
 [defaults]
-org = godolabs
+url = https://sentinel.adrianosouzacosta.com.br
+org = sentinel
 project = cleanerxcode-macos

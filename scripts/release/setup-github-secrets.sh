@@ -162,7 +162,7 @@ secret_from_prompt R2_SECRET_ACCESS_KEY "Secret Access Key (64 hex characters)" 
 
 title "Analytics and crash reports (optional, Enter skips)"
 secrets_file="$ROOT/CleanerXcode/Secrets.xcconfig"
-for name in HIMETRICA_API_KEY SENTRY_DSN; do
+for name in HIMETRICA_API_KEY SENTINEL_DSN; do
   value="$(sed -n "s/^$name = //p" "$secrets_file" 2>/dev/null | sed 's#/$()/#//#g' || true)"
   if [ -n "$value" ] && should_write "$name"; then
     printf '%s' "$value" | gh secret set "$name"
@@ -172,7 +172,7 @@ for name in HIMETRICA_API_KEY SENTRY_DSN; do
   fi
   unset value
 done
-secret_from_prompt SENTRY_AUTH_TOKEN "Sentry organization token of godolabs"
+secret_from_prompt SENTINEL_AUTH_TOKEN "Sentinel API token (wst_..., write scope) for the dSYMs of cleanerxcode-macos"
 
 title "Push token (optional)"
 echo "Not needed without a ruleset on main (see docs/RELEASE.md); Enter skips."

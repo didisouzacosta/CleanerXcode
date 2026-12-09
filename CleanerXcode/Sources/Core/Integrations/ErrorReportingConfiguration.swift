@@ -13,12 +13,10 @@ nonisolated struct ErrorReportingConfiguration: Equatable, Sendable {
     let environment: String
     let releaseName: String
     let dist: String
-    let sampleRate: Double
-    let tracesSampleRate: Double
 
     // MARK: - Initializers
 
-    /// Every error is sent and performance tracing stays off in both environments.
+    /// Debug and Release builds report to separate environments of the same Sentinel project.
     init(dsn: String, bundleIdentifier: String?, version: String?, build: String?, isDebug: Bool) {
         let build = build ?? "unknown"
 
@@ -26,8 +24,6 @@ nonisolated struct ErrorReportingConfiguration: Equatable, Sendable {
         self.environment = isDebug ? "debug" : "production"
         self.releaseName = "\(bundleIdentifier ?? "com.didisouzacosta.CleanerXcode")@\(version ?? "unknown")+\(build)"
         self.dist = build
-        self.sampleRate = 1.0
-        self.tracesSampleRate = 0.0
     }
 
 }

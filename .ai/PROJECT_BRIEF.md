@@ -135,10 +135,11 @@ Regras de experiência do dono (2026-10-31), válidas para a versão 1.0:
     a preferência "Enviar estatísticas de uso" ligada (padrão). Os eventos
     estáveis estão no PROJECT_GUIDE; nenhum leva caminhos, nomes, UDIDs ou
     tamanhos exatos. O toggle da preferência entra na tela de Ajustes (C22).
-  - Relatório de crashes e erros pelo Sentry (C08), em Debug e Release com
-    `SENTRY_DSN`, em environments separados. Uma limpeza com falha gera um
-    único evento agregado; caminhos do usuário viram `~`, caminhos
-    temporários são removidos e sessões não são rastreadas.
+  - Relatório de crashes e erros pelo Sentinel próprio (C43, antes Sentry
+    desde o C08), em Debug e Release com `SENTINEL_DSN`, em environments
+    separados. Uma limpeza com falha gera um único evento agregado; caminhos
+    do usuário viram `~`, caminhos temporários são removidos e o SDK
+    (SentinelKit) não coleta usuário, nome do Mac nem sessões.
   - Localização: inglês (fonte), pt-BR e chinês simplificado (`zh-Hans`, C49)
     em `Localizable.xcstrings`. Os termos e o estilo do chinês ficam em
     `docs/localization/zh-Hans-glossary.md`.
@@ -296,7 +297,7 @@ Evidências separadas por tipo. Validação local não comprova comportamento li
     o estimado;
   - comportamento com diretórios grandes (timeout de 10 s) e com falhas
     parciais;
-  - envio de eventos ao Himetrica e de erros ao Sentry (C28);
+  - envio de eventos ao Himetrica (C28) e de falhas de limpeza ao Sentinel;
   - download real de runtime (C30, AC28-live): concluir e aparecer na lista,
     uma fila de 2, Cancelar no meio encerrar o `xcodebuild`, sair do app no meio, e os casos sem
     Xcode, sem rede e com a licença não aceita. Fica com o dono, junto do C27;
@@ -325,7 +326,7 @@ Evidências separadas por tipo. Validação local não comprova comportamento li
   - verificação de atualização contra o `version.json` publicado;
   - abrir no login com a build assinada e notarizada (Developer ID).
 - Condições de hardware, conta ou serviço: Mac com macOS 26+ e Xcode
-  instalado; chave do Himetrica e DSN do Sentry (fornecidos pelo dono) para
+  instalado; chave do Himetrica e DSN do Sentinel (fornecidos pelo dono) para
   validar analytics e erros; Developer ID e notarização para distribuir o DMG.
 
 ## Mapa de fontes
@@ -356,7 +357,7 @@ Evidências separadas por tipo. Validação local não comprova comportamento li
 | Layout do C40: grade, Ajustes na barra lateral, versão e medição em segundo plano | `Sources/Features/Cleaner/Window/{SectionGridLayout,CleanerPageView,CleanerToolbar,CleanerCommands,SidebarFooterView}.swift`, `Sources/Features/Settings/{GeneralSettingsView,AboutSettingsView,SettingsSectionView,SettingsRowView}.swift`, `Sources/Features/Update/VersionUpdateRow.swift`, `Sources/App/AppRouter.swift`, `Sources/Features/Cleaner/{BackgroundMeasurementPolicy,BackgroundMeasurementScheduler,BackgroundMeasuring}.swift`, `Sources/Core/Platform/PowerConditions.swift` |
 | Medição em tempo real (C40 · tempo real) | `Sources/Core/FileSystem/{FileSystemChange,FileSystemChangeWatching,FSEventsChangeWatcher}.swift`, `Sources/Features/Cleaner/{LiveMeasurementPolicy,PendingCategoryChanges,WatchedCategoryRoots,LiveMeasuring,LiveMeasurementScheduler}.swift`, `CleanerViewModel.measureCategories(_:)` |
 | Atualização (C23) | `Sources/Core/Update/{SemanticVersion,VersionChecking}.swift`, `Sources/Features/Update/{UpdateViewModel,UpdatePreview}.swift` |
-| Erros e crashes | `Sources/Core/Integrations/{ErrorReporting,NullErrorReporter,SentryErrorReporter,ErrorReportingConfiguration,SentryEventSanitizer}.swift` |
+| Erros e crashes | `Sources/Core/Integrations/{ErrorReporting,NullErrorReporter,SentinelErrorReporter,ErrorReportingConfiguration,DiagnosticsSanitizer}.swift`, `Sources/App/SentinelCrashTest.swift` (só Debug) |
 | Localização (C49) | `Resources/Localizable.xcstrings` (en, pt-BR, zh-Hans), `docs/localization/zh-Hans-glossary.md`; testes `Tests/Features/Localization/LocalizationCoverageTests.swift`, `Tests/Support/StringCatalog.swift`, `LocalizedPluralTests`, `RuntimeVersionLocalizationTests` |
 | Distribuição | `releases/CleanerXcode.dmg`, `RELEASE_NOTES.md`, `resources/version.json` |
 
@@ -377,7 +378,8 @@ Caminhos relativos a `CleanerXcode/`, exceto `resources/`, `releases/` e
 - Decisão: distribuição fora da Mac App Store, por DMG no GitHub, sem App
   Sandbox, com Hardened Runtime e checagem própria de versão.
 - Decisão: sem SDKs do Google; analytics de produto pelo Himetrica (desligado
-  em DEBUG) e erros pelo Sentry (ligado em DEBUG e Release), ambos sem dados
+  em DEBUG) e erros pelo Sentinel próprio (ligado em DEBUG e Release; antes
+  do C43, Sentry), ambos sem dados
   pessoais. O README declara
   que o app não pede nome, email nem conta e lista o que cada serviço envia.
 - Risco: a remoção destrutiva e irreversível (`rm -rf`, `defaults delete`)

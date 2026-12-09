@@ -4,8 +4,8 @@
 <dict>
 	<key>HIMETRICA_API_KEY</key>
 	<string>$(HIMETRICA_API_KEY)</string>
-	<key>SENTRY_DSN</key>
-	<string>$(SENTRY_DSN)</string>
+	<key>SENTINEL_DSN</key>
+	<string>$(SENTINEL_DSN)</string>
 	<key>SUAllowsAutomaticUpdates</key>
 	<false/>
 	<key>SUEnableAutomaticChecks</key>

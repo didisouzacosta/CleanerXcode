@@ -17,7 +17,7 @@ nonisolated struct AppConfiguration: Equatable, Sendable {
     /// Sparkle's public EdDSA key: updates signed with another key are refused.
     let sparklePublicKey: String?
     let himetricaAPIKey: String?
-    let sentryDSN: String?
+    let sentinelDSN: String?
     let bundleIdentifier: String?
     let version: String?
     let build: String?
@@ -34,7 +34,7 @@ nonisolated struct AppConfiguration: Equatable, Sendable {
         sparkleFeedURL: URL? = nil,
         sparklePublicKey: String? = nil,
         himetricaAPIKey: String? = nil,
-        sentryDSN: String? = nil,
+        sentinelDSN: String? = nil,
         bundleIdentifier: String? = nil,
         version: String? = nil,
         build: String? = nil
@@ -43,7 +43,7 @@ nonisolated struct AppConfiguration: Equatable, Sendable {
         self.sparkleFeedURL = sparkleFeedURL
         self.sparklePublicKey = sparklePublicKey
         self.himetricaAPIKey = himetricaAPIKey
-        self.sentryDSN = sentryDSN
+        self.sentinelDSN = sentinelDSN
         self.bundleIdentifier = bundleIdentifier
         self.version = version
         self.build = build
@@ -59,7 +59,7 @@ nonisolated struct AppConfiguration: Equatable, Sendable {
             sparkleFeedURL: Self.configuredValue(for: "SUFeedURL", in: infoDictionary).flatMap(Self.httpsURL),
             sparklePublicKey: Self.configuredValue(for: "SUPublicEDKey", in: infoDictionary),
             himetricaAPIKey: Self.configuredValue(for: "HIMETRICA_API_KEY", in: infoDictionary),
-            sentryDSN: Self.configuredValue(for: "SENTRY_DSN", in: infoDictionary).flatMap(Self.validDSN),
+            sentinelDSN: Self.configuredValue(for: "SENTINEL_DSN", in: infoDictionary).flatMap(Self.validDSN),
             bundleIdentifier: Self.configuredValue(for: "CFBundleIdentifier", in: infoDictionary),
             version: Self.configuredValue(for: "CFBundleShortVersionString", in: infoDictionary),
             build: Self.configuredValue(for: "CFBundleVersion", in: infoDictionary)
@@ -88,13 +88,18 @@ nonisolated struct AppConfiguration: Equatable, Sendable {
         return components.url
     }
 
-    /// A DSN broken by the `//` comment rule of `.xcconfig` (for example `https:`) means "not configured".
+    /// `https://<key>@<host>[/prefix]/<project id>`, the rules SentinelKit applies: without the key or the project id
+    /// it stays off, so the app keeps `NullErrorReporter`. A DSN broken by the `//` comment rule of `.xcconfig`
+    /// (for example `https:`) also means "not configured".
     private static func validDSN(_ value: String) -> String? {
         guard
             let components = URLComponents(string: value),
             components.scheme == "https" || components.scheme == "http",
             let host = components.host,
-            !host.isEmpty
+            !host.isEmpty,
+            let key = components.user,
+            !key.isEmpty,
+            components.path.split(separator: "/").last != nil
         else { return nil }
 
         return value

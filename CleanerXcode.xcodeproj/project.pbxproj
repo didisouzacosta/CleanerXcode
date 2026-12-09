@@ -8,7 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		C07A0001C07A0001C07A0001 /* Himetrica in Frameworks */ = {isa = PBXBuildFile; productRef = C07A0002C07A0002C07A0002 /* Himetrica */; };
-		C08A0001C08A0001C08A0001 /* Sentry in Frameworks */ = {isa = PBXBuildFile; productRef = C08A0002C08A0002C08A0002 /* Sentry */; };
+		C43A0001C43A0001C43A0001 /* SentinelKit in Frameworks */ = {isa = PBXBuildFile; productRef = C43A0002C43A0002C43A0002 /* SentinelKit */; };
 		C42A0001C42A0001C42A0001 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = C42A0002C42A0002C42A0002 /* Sparkle */; };
 /* End PBXBuildFile section */
 
@@ -70,7 +70,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				C07A0001C07A0001C07A0001 /* Himetrica in Frameworks */,
-				C08A0001C08A0001C08A0001 /* Sentry in Frameworks */,
+				C43A0001C43A0001C43A0001 /* SentinelKit in Frameworks */,
 				C42A0001C42A0001C42A0001 /* Sparkle in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -128,7 +128,7 @@
 			name = CleanerXcode;
 			packageProductDependencies = (
 				C07A0002C07A0002C07A0002 /* Himetrica */,
-				C08A0002C08A0002C08A0002 /* Sentry */,
+				C43A0002C43A0002C43A0002 /* SentinelKit */,
 				C42A0002C42A0002C42A0002 /* Sparkle */,
 			);
 			productName = CleanerXcode;
@@ -190,7 +190,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				C07A0003C07A0003C07A0003 /* XCRemoteSwiftPackageReference "himetrica-swift" */,
-				C08A0003C08A0003C08A0003 /* XCRemoteSwiftPackageReference "sentry-cocoa" */,
+				C43A0003C43A0003C43A0003 /* XCRemoteSwiftPackageReference "sentinel-ios" */,
 				C42A0003C42A0003C42A0003 /* XCRemoteSwiftPackageReference "Sparkle" */,
 			);
 			preferredProjectObjectVersion = 77;
@@ -534,12 +534,12 @@
 				version = 1.0.0;
 			};
 		};
-		C08A0003C08A0003C08A0003 /* XCRemoteSwiftPackageReference "sentry-cocoa" */ = {
+		C43A0003C43A0003C43A0003 /* XCRemoteSwiftPackageReference "sentinel-ios" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/getsentry/sentry-cocoa";
+			repositoryURL = "https://github.com/didisouzacosta/sentinel-ios";
 			requirement = {
 				kind = exactVersion;
-				version = 9.32.0;
+				version = 0.2.0;
 			};
 		};
 		C42A0003C42A0003C42A0003 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
@@ -558,10 +558,10 @@
 			package = C07A0003C07A0003C07A0003 /* XCRemoteSwiftPackageReference "himetrica-swift" */;
 			productName = Himetrica;
 		};
-		C08A0002C08A0002C08A0002 /* Sentry */ = {
+		C43A0002C43A0002C43A0002 /* SentinelKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = C08A0003C08A0003C08A0003 /* XCRemoteSwiftPackageReference "sentry-cocoa" */;
-			productName = Sentry;
+			package = C43A0003C43A0003C43A0003 /* XCRemoteSwiftPackageReference "sentinel-ios" */;
+			productName = SentinelKit;
 		};
 		C42A0002C42A0002C42A0002 /* Sparkle */ = {
 			isa = XCSwiftPackageProductDependency;

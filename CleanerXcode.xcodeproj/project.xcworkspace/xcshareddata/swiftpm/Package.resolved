@@ -1,5 +1,5 @@
 {
-  "originHash" : "33d9d98051d7768a329d694827791a0c1f4ed4a396b8952ce8e07e6ff0764a34",
+  "originHash" : "d579e6c0e928d1b8a5022adcd295dab8d04483c6c73743f959766b31179ff48a",
   "pins" : [
     {
       "identity" : "himetrica-swift",
@@ -11,12 +11,12 @@
       }
     },
     {
-      "identity" : "sentry-cocoa",
+      "identity" : "sentinel-ios",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/getsentry/sentry-cocoa",
+      "location" : "https://github.com/didisouzacosta/sentinel-ios",
       "state" : {
-        "revision" : "4e1e4ba9ce329f91ad6bfb63bab6da576a3f348c",
-        "version" : "9.32.0"
+        "revision" : "9b5268b7b27d5bb9c46cadb320f54a04382f4233",
+        "version" : "0.2.0"
       }
     },
     {

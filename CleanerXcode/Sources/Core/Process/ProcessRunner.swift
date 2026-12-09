@@ -33,7 +33,7 @@ nonisolated struct ProcessRunner: ProcessRunning {
         guard completion.reason == .exit, completion.status == 0 else {
             // Output that is not UTF-8 is dropped from the summary rather than guessed.
             let standardError = String(bytes: completion.standardError, encoding: .utf8) ?? ""
-            let summary = SentryEventSanitizer.sanitize(text: standardError)
+            let summary = DiagnosticsSanitizer.sanitize(text: standardError)
                 .trimmingCharacters(in: .whitespacesAndNewlines)
 
             throw CleanupError.commandFailed(exitCode: completion.status, summary: String(summary.prefix(summaryLimit)))

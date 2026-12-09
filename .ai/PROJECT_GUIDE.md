@@ -54,17 +54,17 @@ dono, acessado pelo MCP `kaneo` (ferramentas `mcp__kaneo__*`).
   target, para nunca irem para o bundle.
 - Configuração e segredos (card C06):
   - `Config.xcconfig` define `VERSION_FILE_URL`, `HIMETRICA_API_KEY =` e
-    `SENTRY_DSN =`, vazios por padrão, e termina com
+    `SENTINEL_DSN =` (até o C43, `SENTRY_DSN`), vazios por padrão, e termina com
     `#include? "Secrets.xcconfig"`;
   - `Secrets.xcconfig` é ignorado pelo git e preenchido a partir do
     `Secrets.example.xcconfig` versionado. Em xcconfig, `//` é comentário, então
     URLs usam `https:/$()/…`;
   - o `Info.plist` repassa as três chaves, e o `AppConfiguration` trata valor
-    vazio ou não expandido (`$(…)`) como "não configurado". Um `SENTRY_DSN`
+    vazio ou não expandido (`$(…)`) como "não configurado". Um `SENTINEL_DSN`
     sem esquema `http(s)` ou sem host (por exemplo `https:`, quando o `//`
     vira comentário) também conta como não configurado (C08);
   - sem o `Secrets.xcconfig`, o app compila com analytics e erros desligados;
-  - a chave do Himetrica e o DSN do Sentry acabam dentro do binário, porque
+  - a chave do Himetrica e o DSN do Sentinel acabam dentro do binário, porque
     são identificadores públicos de cliente. O objetivo é só tirá-los do
     repositório.
 - Schemes ou targets:
@@ -103,11 +103,10 @@ dono, acessado pelo MCP `kaneo` (ferramentas `mcp__kaneo__*`).
   - `himetrica-swift` com versão exata 1.0.0 (revisão `b62348e`, sem
     dependências), aprovado pelo dono no C07. O SDK não instala handlers de
     crash e, no macOS, não registra observers de ciclo de vida;
-  - `sentry-cocoa` com versão exata 9.32.0 (revisão `4e1e4ba`), produto
-    `Sentry`, aprovado no plano (F33). É um XCFramework estático: o código
-    entra no binário do app, e o Xcode embute em `Contents/Frameworks` um
-    `Sentry.framework` de 64 KB, sem símbolos, só para levar o
-    `PrivacyInfo.xcprivacy` (C08);
+  - `sentinel-ios` com versão exata 0.2.0 (revisão `9b5268b`), produto
+    `SentinelKit`, sem dependências: o SDK do Sentinel próprio do dono, com
+    suporte a macOS desde a 0.2.0. Substituiu o `sentry-cocoa` 9.32.0 no C43
+    (plano `.ai/plans/2026-11-27-analytics-umami-sentinel.md`, decisão D3);
   - `swift-timeout` e `LaunchAtLogin` foram removidos no C24 (D4): o timeout
     de processo é do `ProcessRunner` e o "abrir no login" usa
     `SMAppService.mainApp`.
@@ -206,8 +205,8 @@ e `UpdateViewModel`), montados pelo `AppContainer` e passados explicitamente
     `HimetricaAnalytics` só em Release e com `HIMETRICA_API_KEY` configurada,
     senão `NullAnalytics`. A fábrica (`makeHimetrica`) é injetável para os
     testes nunca configurarem o SDK real;
-  - o reporter de erros é `SentryErrorReporter` em Debug e em Release
-    (environments `debug` e `production`) sempre que houver `SENTRY_DSN`,
+  - o reporter de erros é `SentinelErrorReporter` em Debug e em Release
+    (environments `debug` e `production`) sempre que houver `SENTINEL_DSN`,
     senão `NullErrorReporter`. O container chama `start()` uma vez; a fábrica
     (`makeErrorReporter`) é injetável e os testes nunca iniciam o SDK real.
     O release é `bundleID@versão+build` e o `dist` é o build;
@@ -308,9 +307,14 @@ e `UpdateViewModel`), montados pelo `AppContainer` e passados explicitamente
     doação" na folha "Apoie o CleanerXcode" (nunca o "Apoiar o projeto" do
     sucesso, que só abre a folha). Também `ErrorReporting` (com
     `ReportableFailure` e `ReportingStage`), `NullErrorReporter`,
-    `SentryErrorReporter`, `ErrorReportingConfiguration` e
-    `SentryEventSanitizer`. Só esses dois últimos arquivos do Sentry importam
-    o SDK; as Views não importam Sentry nem Himetrica;
+    `SentinelErrorReporter` (com o protocolo `SentinelSDKClient` e o
+    `LiveSentinelSDKClient`, que repassa à API estática do SentinelKit),
+    `ErrorReportingConfiguration` e `DiagnosticsSanitizer`. Só o
+    `SentinelErrorReporter` e o `DiagnosticsSanitizer` importam o SentinelKit;
+    as Views não importam SentinelKit nem Himetrica. Em Debug,
+    `App/SentinelCrashTest.swift` lê o argumento de abertura
+    `-SentinelCrashTest exception|fatal` e derruba o app 3 s depois de abrir,
+    para conferir o crash no Sentinel; não existe em Release;
   - `Cleanup/` (C09, ainda não conectado à interface): o domínio da limpeza
     nativa. `CleanupCategoryID` (as chaves de preferência como rawValue, com
     as sete legadas preservadas), `RiskLevel`, `RemovalMode`,
@@ -456,7 +460,7 @@ e `UpdateViewModel`), montados pelo `AppContainer` e passados explicitamente
     reconfere Xcode e Simulator; relatório até
     dispensar; `retryFailed()` só nas categorias que falharam) e
     `CleanupOutcomeReporter` (analytics e um único erro agregado; a tag
-    `failed_categories` vai para `extra` do Sentry). A janela do C20 o usa;
+    `failed_categories` vai para os extras do Sentinel). A janela do C20 o usa;
   - `Persistence/`: desde o C18, `PreferencesStoring`,
     `UserDefaultsPreferencesStore` (formato legado `Data` com JSON de
     `Bool`; os `Int`, como `successful-cleanup-count` do C31, ficam crus) e
@@ -647,24 +651,27 @@ existente por conta própria.
     de todos. A mitigação depende do dono (ver plano, seção 9);
   - nenhum Release com `HIMETRICA_API_KEY` é distribuído antes do C22, que traz
     o toggle de opt-out;
-  - com `SENTRY_DSN`, o Sentry envia crashes (inclusive `NSException` não
-    capturada) e um único evento `cleanup_partial_failure` (warning) por
-    limpeza com falha, com tags de resultado, categorias e tipos de erro e
-    contagens. O `CleanupOutcomeReporter` deixa os breadcrumbs `cleanup_started`
-    e `cleanup_finished`. Opções: `sendDefaultPii = false`,
-    `enableAutoSessionTracking = false` (as sessões levam o installation ID
-    do Sentry e não passam pelo `beforeSend`), `tracesSampleRate = 0`;
-  - o `SentryEventSanitizer` (funções `nonisolated static`, usadas direto em
-    `beforeSend` e `beforeBreadcrumb`) remove `user`, `serverName` e
-    `context.app.device_app_hash` (SHA1 do MAC de `en0`, do modelo e do bundle
-    ID), troca `/Users/<nome>` (sem diferenciar maiúsculas) por `~` e caminhos
-    em `/var/folders` por `<tmp>`, e trunca textos em 1024 caracteres. Vale
-    para mensagem, exceções (valor, `mechanism.desc` e `mechanism.data`),
-    frames, threads, `debugMeta`, `context` (inclusive o `user info` de
-    NSError/NSException), tags, extras e breadcrumbs. O `beforeSend` é a única
-    barreira: no macOS o SDK não registra outro event processor;
-  - ações do dono no painel do Sentry antes do primeiro Release com DSN:
-    ligar Data Scrubbing e "Prevent Storing of IP Addresses";
+  - com `SENTINEL_DSN`, o SentinelKit envia crashes (`NSException` não
+    capturada, gravada na hora, e crash nativo pelo MetricKit, na abertura
+    seguinte) e um único evento `cleanup_partial_failure` (warning) por
+    limpeza com falha, com tags de resultado e tipos de erro e, em extras
+    (textos), as categorias e as contagens. O `CleanupOutcomeReporter` deixa
+    os breadcrumbs `cleanup_started` e `cleanup_finished` (categoria
+    `cleanup`). Opções: `consent = .notRequired` (D4: crashes vão sempre que
+    há DSN; o toggle de estatísticas cobre só os eventos), `environment`,
+    `release` e `dist`;
+  - o `DiagnosticsSanitizer` (funções `nonisolated static`; `sanitize(_:)` é o
+    `beforeSend`, que o SentinelKit chama fora da main thread e, na
+    `NSException`, de forma síncrona na thread que caiu) troca `/Users/<nome>`
+    (sem diferenciar maiúsculas) por `~` e caminhos em `/var/folders` por
+    `<tmp>`, e trunca textos em 1024 caracteres. Vale para mensagem, tags,
+    extras, fingerprint, breadcrumbs e exceções (valor e, nos frames,
+    `function`, `filename` e `package`). O SentinelKit não coleta usuário,
+    nome do Mac, hash de hardware nem sessões, e não expõe os contextos nem o
+    `debug_meta` ao `beforeSend`; o `code_file` das imagens do app já sai
+    relativo à pasta do app;
+  - o projeto do Sentinel é `cleanerxcode-macos` (id 7), criado em
+    2026-12-08 pelo MCP do Sentinel; detalhes no plano do C43;
   - `openURL` abre os links externos;
   - o `SMAppService.mainApp` registra o item de login.
 
@@ -792,8 +799,9 @@ validação em dispositivo físico e de serviços externos.
   limpeza real. Isso apaga dados do usuário, então só faça em ambiente
   descartável ou com autorização explícita.
 - Serviços live: `version.json` no branch `main` do GitHub. O Himetrica está
-  integrado desde o C07 e o Sentry desde o C08, mas o envio real de ambos fica
-  sem validação até haver a chave e o DSN (C28).
+  integrado desde o C07 e o Sentinel desde o C43 (antes, o Sentry desde o
+  C08), mas o envio real de ambos fica sem validação até haver a chave e o
+  DSN (C28).
 - Lint: `scripts/lint-swift.sh --fix` e depois `scripts/lint-swift.sh`. Desde
   o C04 o gate cobre `CleanerXcode/Sources` e `Tests` e passa com 0
   violações.
@@ -816,10 +824,10 @@ validação em dispositivo físico e de serviços externos.
     contra a amostra curta de 2026-11-01 (reconstruída em
     `Tests/Support/Fixtures`, sem 24 dos 53 trechos do meio);
   - limpeza real e comparação do espaço liberado com o estimado;
-  - envio de eventos ao Himetrica e de erros ao Sentry (C28);
-  - envio real dos dSYMs pelo workflow com `sentry-cli@3`
-    (`scripts/release/install-sentry-cli.sh`), na primeira release depois da
-    correção da 1.1.0;
+  - envio de eventos ao Himetrica (C28) e de falhas de limpeza ao Sentinel;
+  - envio real dos dSYMs ao Sentinel pelo workflow com `sentry-cli@3`
+    (`scripts/release/install-sentry-cli.sh`) e o `debug-files/check` do
+    `scripts/upload-dsyms.sh`, na primeira release depois do C43;
   - abrir no login com o app instalado em `/Applications`.
 
 ## Entrega
@@ -838,27 +846,39 @@ validação em dispositivo físico e de serviços externos.
   - este guia quando mudar baseline, arquitetura ou comandos;
   - `README.md` para requisitos ou recursos públicos;
   - `RELEASE_NOTES.md` e `resources/version.json` em cada release.
-- Release com Sentry (D9):
-  - **Projeto:** `cleanerxcode-macos`, na organização `godolabs` (região US),
-    criado em 2026-11-03.
-  - **DSN:** fica em `SENTRY_DSN`, no `CleanerXcode/Secrets.xcconfig` (ignorado
-    pelo git). O app separa os ambientes `debug` e `production`.
+- Release com Sentinel (D9, C43):
+  - **Projeto:** `cleanerxcode-macos` (id 7) no Sentinel próprio
+    (`https://sentinel.adrianosouzacosta.com.br`), criado em 2026-12-08. Até o
+    C43 era o projeto de mesmo nome no Sentry (organização `godolabs`).
+  - **DSN:** fica em `SENTINEL_DSN`, no `CleanerXcode/Secrets.xcconfig`
+    (ignorado pelo git) e, no CI, no segredo `SENTINEL_DSN`. O app separa os
+    ambientes `debug` e `production`.
   - **dSYMs:** depois de cada archive, envie os dSYMs para os stack traces da
     versão distribuída ficarem legíveis. O envio roda fora do build do app.
-    `.sentryclirc` (versionado, sem token) define a organização e o projeto.
+    `.sentryclirc` (versionado, sem token) define o servidor (`url`), a
+    organização (`sentinel`) e o projeto. Depois do envio, o script pergunta
+    ao Sentinel (`debug-files/check`) por cada UUID dos dSYMs e falha se faltar
+    algum. O Sentinel ainda não simboliza: os nomes de função chegam quando a
+    fase 4 do Sentinel Lab entrar, e os crashes antigos podem ser
+    reprocessados.
 
     ```bash
     scripts/upload-dsyms.sh [--no-upload] <caminho do .xcarchive ou da pasta de dSYMs>
     ```
 
     Com `--no-upload`, o `sentry-cli` encontra e processa os dSYMs sem enviar
-    nada (o dry run usa isso).
+    nada (o dry run usa isso). O envio espera o servidor processar por no
+    máximo 10 minutos (`--wait-for 600`). O `debug-files/check` lê o token só
+    de `SENTRY_AUTH_TOKEN` (não do `sentry-cli login`) e o servidor de
+    `SENTRY_URL` ou do `.sentryclirc`. O script exporta `SENTRY_URL` a partir
+    do `.sentryclirc`: com o token no ambiente, o `sentry-cli` 3.8 ignora o
+    `url` do arquivo e manda o token ao sentry.io (401 no dry run 48141958065).
 
   - **Pré-requisitos:** `sentry-cli` 3 (`getsentry/tools/sentry-cli@3`,
-    instalado por `scripts/release/install-sentry-cli.sh`) e um token com escopo
-    `org:ci` ou `project:releases`, vindo de `sentry-cli login` (gravado em
-    `~/.sentryclirc`) ou de `SENTRY_AUTH_TOKEN`. O token nunca entra no
-    repositório. Desde 2026-12-06, `getsentry/tools/sentry-cli` é um rename
+    instalado por `scripts/release/install-sentry-cli.sh`) e um token de API
+    do Sentinel (`wst_…`, escopo `write`) em `SENTRY_AUTH_TOKEN` (no CI, o
+    segredo `SENTINEL_AUTH_TOKEN`). O token nunca entra no repositório.
+    Desde 2026-12-06, `getsentry/tools/sentry-cli` é um rename
     para `sentry` (v4, outra CLI), cujo link `sentry-cli` só avisa
     "sentry-cli is now sentry" e sai com 1; `scripts/upload-dsyms.sh` recusa
     esse link. Quem tem o 3.x da fórmula antiga não deve rodar `brew upgrade`
