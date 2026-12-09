@@ -308,13 +308,15 @@ enum AppContainer {
         }
     }
 
-    /// Sentinel runs in Debug and Release, in separate environments, whenever a DSN is configured.
+    /// Sentinel runs only in Debug, whenever a DSN is configured. 1.1.2 hotfix: 1.1.1 froze on
+    /// "Clean" with SentinelKit 0.2.0 started (suspected cause), so Release keeps `NullErrorReporter`
+    /// even with a DSN until the SDK is fixed in `sentinel-ios`.
     private static func errorReporter(
         environment: AppEnvironment,
         configuration: AppConfiguration,
         factory: @MainActor (ErrorReportingConfiguration) -> any ErrorReporting
     ) -> any ErrorReporting {
-        guard let dsn = configuration.sentinelDSN else { return NullErrorReporter() }
+        guard environment.isDebug, let dsn = configuration.sentinelDSN else { return NullErrorReporter() }
 
         return factory(
             ErrorReportingConfiguration(

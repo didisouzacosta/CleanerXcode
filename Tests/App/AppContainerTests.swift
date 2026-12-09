@@ -169,8 +169,8 @@ struct AppContainerTests {
     }
 
     @Test
-    func withoutADSNSentinelStaysOff() {
-        let environment = AppEnvironment(isRunningTests: false, isDebug: false)
+    func debugBuildWithoutADSNKeepsSentinelOff() {
+        let environment = AppEnvironment(isRunningTests: false, isDebug: true)
         let factory = ErrorReporterFactorySpy()
 
         let services = AppContainer.makeServices(
@@ -205,8 +205,10 @@ struct AppContainerTests {
         #expect(factory.reporter.startCount == 1)
     }
 
+    /// 1.1.2 hotfix: 1.1.1 froze on "Clean" with SentinelKit 0.2.0 started (suspected cause), so
+    /// Release keeps `NullErrorReporter` even with a DSN until the SDK is fixed.
     @Test
-    func releaseBuildWithADSNStartsSentinelInTheProductionEnvironment() {
+    func releaseBuildKeepsSentinelOffEvenWithADSN() {
         let environment = AppEnvironment(isRunningTests: false, isDebug: false)
         let factory = ErrorReporterFactorySpy()
 
@@ -216,9 +218,8 @@ struct AppContainerTests {
             makeErrorReporter: factory.make
         )
 
-        #expect((services.errorReporter as? ErrorReporterStub) === factory.reporter)
-        #expect(factory.configurations.map(\.environment) == ["production"])
-        #expect(factory.reporter.startCount == 1)
+        #expect(services.errorReporter is NullErrorReporter)
+        #expect(factory.configurations.isEmpty)
     }
 
     @Test
