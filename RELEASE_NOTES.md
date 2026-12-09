@@ -1,3 +1,35 @@
+# v1.1.2 - Build 279
+
+• Fix the freeze when tapping Clean (1.1.2)
+
+Version 1.1.1 could freeze the window right after you tapped **Clean**. This version fixes it.
+
+To do that, crash and error reports are **paused** in the version you download: it sends none. They come back once the crash reporting SDK is fixed. Anonymous usage statistics are unchanged and can still be turned off in Settings › General › Privacy.
+
+## What changes
+• **App:** Release builds use `NullErrorReporter` even when `SENTINEL_DSN` is set, so SentinelKit 0.2.0 is never started. Debug builds with a DSN still start Sentinel.
+• **Tests:** `releaseBuildKeepsSentinelOffEvenWithADSN` (written first, failed before the change) and `debugBuildWithoutADSNKeepsSentinelOff` (the no-DSN case now runs in Debug, where it still matters).
+• **Docs:** `PRIVACY.md`, `RELEASE.md`, the guide and the brief say Release reports are paused since 1.1.2, and that Release comes back only with a fixed `sentinel-ios` checked on the Developer ID build.
+• **`SENTINEL_DSN` secret:** kept on purpose. Release ignores it, so turning reports back on is a code change only. The dSYM upload does not depend on it (it reads the URL from `.sentryclirc`).
+
+## Validation
+• **Reproduced and fixed locally.** Two Release builds, both signed (Apple Development, hardened runtime `flags=0x10000(runtime)`) with the real bundle id and DSN; tapping Clean in the window:
+  - `v1.1.1` unchanged: froze (no input handled after the tap);
+  - this branch: cleaned normally and kept responding.
+• **Tests:** full suite 1153/0; focused `AppContainerTests` and `ErrorReportingConfigurationTests` passed again after the review fixes. One earlier full run hit the known flaky `FSEventsChangeWatcherTests` timeout (real FSEvents), which passed in isolation.
+• **Lint:** 0 violations. **Release build:** no warnings in the changed code.
+• **Review:** Manager review (AGENTS.md, level 2) asked for the signed-build check, the doc updates and the no-DSN test; all done, and the re-review approved.
+• **Not validated:** the notarized Developer ID artifact, which only exists after merge.
+
+## After merging
+• [ ] Download the 1.1.2 DMG, open the window, tap Clean and let it finish. If it freezes, run `rollback.yml` to 1.1.0 (267).
+• [ ] Follow-up: the Settings text and the README still suggest crash reports are sent (needs pt-BR and zh-Hans strings).
+
+Merging without a label publishes a **patch** release (1.1.2).
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+
 # v1.1.1 - Build 276
 
 • Report crashes to the self-hosted Sentinel instead of Sentry (C43)
