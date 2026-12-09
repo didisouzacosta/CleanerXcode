@@ -1,3 +1,36 @@
+# v1.1.3 - Build 281
+
+• Report crashes again, with the fixed SDK (1.1.3)
+
+Crash and error reports are back. Version 1.1.2 had paused them because the crash reporting SDK froze the window on "Clean" in 1.1.1. The SDK is fixed (SentinelKit 0.2.1), so this version sends them again, as described in [PRIVACY.md](docs/PRIVACY.md). Anonymous usage statistics are unchanged.
+
+One behavior to know: if the app hits an internal error while handling a click or a menu command, it now closes instead of carrying on in an unknown state. That crash is reported the next time you open the app.
+
+## What changes
+• **App:** Release builds start Sentinel again (environment `production`) whenever `SENTINEL_DSN` is set; the 1.1.2 `isDebug` guard is gone.
+• **SDK:** `sentinel-ios` exact version 0.2.1 (`1fd51d3`, didisouzacosta/sentinel-ios#3). It removes the hook on `-[NSApplication reportException:]` that froze 1.1.1 and replaces no AppKit method. `NSApplicationCrashOnExceptions` stays a registered default, so an exception AppKit catches in its event loop ends the app; that crash now arrives only through MetricKit, without breadcrumbs or tags.
+• **Tests:** `releaseBuildWithADSNStartsSentinelInTheProductionEnvironment` (failed on the 1.1.2 code, passes now) and `releaseBuildWithoutADSNKeepsSentinelOff`.
+• **Docs:** `PRIVACY.md` (1.1.2 was the only paused version; event-loop exceptions and native crashes come from MetricKit, without breadcrumbs), `RELEASE.md`, the guide (with the post-release check and contingency) and the brief.
+
+## Validation
+• **Cause:** isolated by bisection in signed Release builds of v1.1.1 (hardened runtime, real bundle id and DSN): only the `reportException:` hook froze "Clean", even though it was never called.
+• **This branch:** locally signed Release build (Apple Development, hardened runtime `flags=0x10000(runtime)`, real bundle id and DSN, Sentinel running): tapping "Clean" worked. `strings` finds no `reportException` in the binary.
+• **Tests:** full suite 1154 passed, 0 failed. **Lint:** 0 violations. **Release build:** no warnings in `CleanerXcode/Sources`.
+• **Review:** Manager review (AGENTS.md, level 2) asked to record the validation faithfully, add the post-release check and gate the merge on 1.1.2; done, and the re-review approved.
+• **Not validated:** the notarized Developer ID artifact (this Mac has no Developer ID, and the dry run keeps no artifact), and MetricKit delivering crashes for the Developer ID app.
+
+## Before merging (gate)
+• [ ] The tag `v1.1.2` exists (release run 48363581962 finished). The version comes from the latest tag: merged earlier, this would ship as 1.1.2 with crash reports on, and `PRIVACY.md` would be wrong. If 1.1.2 is abandoned, rewrite the 1.1.2 sentences in `PRIVACY.md`, the guide, the brief and the test comment first, and review again.
+
+## After merging
+• [ ] Install 1.1.3 (Sparkle or DMG) and tap "Clean". If it freezes: run `rollback.yml` (it does not uninstall 1.1.3; Sparkle never downgrades) and ship a patch with Sentinel off in Release right away.
+• [ ] Confirm the first Release events reach Sentinel's `production` environment.
+
+Merging without a label publishes a **patch** release (1.1.3, once 1.1.2 is out).
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+
 # v1.1.2 - Build 279
 
 • Fix the freeze when tapping Clean (1.1.2)
