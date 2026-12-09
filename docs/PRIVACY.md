@@ -15,6 +15,7 @@ CleanerXcode never asks for your name, email or an account, and never requires s
 
 ## Crash and error reports (Sentinel, self-hosted)
 
+- **Paused in released builds since 1.1.2:** version 1.1.1 froze on "Clean" with the SentinelKit SDK running, so the version you download sends no crash or error reports. Only Debug builds configured with a DSN send them, as described below, until the SDK is fixed.
 - Builds configured with a Sentinel DSN send crash reports to the project's own [Sentinel](https://github.com/didisouzacosta/sentinel-lab) server, which runs on Cloudflare (`sentinel.adrianosouzacosta.com.br`). No third-party crash service receives them.
 - A crash is sent the next time you open the app: an uncaught exception is written down when it happens, and a native crash comes from the crash report macOS hands to the app (MetricKit).
 - When a cleanup fails, they also send one summary report with the failed categories and error types, and counts.

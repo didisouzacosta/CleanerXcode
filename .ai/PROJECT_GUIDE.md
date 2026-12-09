@@ -205,9 +205,14 @@ e `UpdateViewModel`), montados pelo `AppContainer` e passados explicitamente
     `HimetricaAnalytics` só em Release e com `HIMETRICA_API_KEY` configurada,
     senão `NullAnalytics`. A fábrica (`makeHimetrica`) é injetável para os
     testes nunca configurarem o SDK real;
-  - o reporter de erros é `SentinelErrorReporter` em Debug e em Release
-    (environments `debug` e `production`) sempre que houver `SENTINEL_DSN`,
-    senão `NullErrorReporter`. O container chama `start()` uma vez; a fábrica
+  - o reporter de erros é `SentinelErrorReporter` só em Debug (environment
+    `debug`) quando houver `SENTINEL_DSN`, senão `NullErrorReporter`. Desde o
+    hotfix 1.1.2 o Release usa `NullErrorReporter` mesmo com DSN: o 1.1.1
+    travou ao tocar em "Clean" com o SentinelKit 0.2.0 iniciado. Reproduzido
+    em Release local assinado com hardened runtime: o v1.1.1 travou e o
+    hotfix não. Não reative o Release sem uma versão corrigida do
+    `sentinel-ios` validada no artefato Developer ID; o environment
+    `production` volta junto. O container chama `start()` uma vez; a fábrica
     (`makeErrorReporter`) é injetável e os testes nunca iniciam o SDK real.
     O release é `bundleID@versão+build` e o `dist` é o build;
   - fora de teste e de preview, o `makeCleanerViewModel` roda primeiro o
@@ -651,7 +656,8 @@ existente por conta própria.
     de todos. A mitigação depende do dono (ver plano, seção 9);
   - nenhum Release com `HIMETRICA_API_KEY` é distribuído antes do C22, que traz
     o toggle de opt-out;
-  - com `SENTINEL_DSN`, o SentinelKit envia crashes (`NSException` não
+  - com `SENTINEL_DSN` (hoje só em Debug, ver hotfix 1.1.2 acima), o
+    SentinelKit envia crashes (`NSException` não
     capturada, gravada na hora, e crash nativo pelo MetricKit, na abertura
     seguinte) e um único evento `cleanup_partial_failure` (warning) por
     limpeza com falha, com tags de resultado e tipos de erro e, em extras
@@ -852,7 +858,8 @@ validação em dispositivo físico e de serviços externos.
     C43 era o projeto de mesmo nome no Sentry (organização `godolabs`).
   - **DSN:** fica em `SENTINEL_DSN`, no `CleanerXcode/Secrets.xcconfig`
     (ignorado pelo git) e, no CI, no segredo `SENTINEL_DSN`. O app separa os
-    ambientes `debug` e `production`.
+    ambientes `debug` e `production`; desde o hotfix 1.1.2 o Release ignora o
+    DSN e só o `debug` recebe eventos, até a correção do SentinelKit.
   - **dSYMs:** depois de cada archive, envie os dSYMs para os stack traces da
     versão distribuída ficarem legíveis. O envio roda fora do build do app.
     `.sentryclirc` (versionado, sem token) define o servidor (`url`), a

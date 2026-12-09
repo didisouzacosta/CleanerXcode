@@ -16,7 +16,8 @@ nonisolated struct ErrorReportingConfiguration: Equatable, Sendable {
 
     // MARK: - Initializers
 
-    /// Debug and Release builds report to separate environments of the same Sentinel project.
+    /// Debug and Release builds report to separate environments of the same Sentinel project. Since the
+    /// 1.1.2 hotfix only Debug starts Sentinel, so `production` comes back when Release does.
     init(dsn: String, bundleIdentifier: String?, version: String?, build: String?, isDebug: Bool) {
         let build = build ?? "unknown"
 

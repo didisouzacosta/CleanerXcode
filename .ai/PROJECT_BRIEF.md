@@ -136,8 +136,10 @@ Regras de experiência do dono (2026-10-31), válidas para a versão 1.0:
     estáveis estão no PROJECT_GUIDE; nenhum leva caminhos, nomes, UDIDs ou
     tamanhos exatos. O toggle da preferência entra na tela de Ajustes (C22).
   - Relatório de crashes e erros pelo Sentinel próprio (C43, antes Sentry
-    desde o C08), em Debug e Release com `SENTINEL_DSN`, em environments
-    separados. Uma limpeza com falha gera um único evento agregado; caminhos
+    desde o C08), com `SENTINEL_DSN`, em environments separados. Desde o
+    hotfix 1.1.2 só o Debug envia: o Release fica com o reporter nulo até o
+    SentinelKit ser corrigido (o 1.1.1 travou ao tocar em "Clean" com ele
+    iniciado). Uma limpeza com falha gera um único evento agregado; caminhos
     do usuário viram `~`, caminhos temporários são removidos e o SDK
     (SentinelKit) não coleta usuário, nome do Mac nem sessões.
   - Localização: inglês (fonte), pt-BR e chinês simplificado (`zh-Hans`, C49)
@@ -378,9 +380,9 @@ Caminhos relativos a `CleanerXcode/`, exceto `resources/`, `releases/` e
 - Decisão: distribuição fora da Mac App Store, por DMG no GitHub, sem App
   Sandbox, com Hardened Runtime e checagem própria de versão.
 - Decisão: sem SDKs do Google; analytics de produto pelo Himetrica (desligado
-  em DEBUG) e erros pelo Sentinel próprio (ligado em DEBUG e Release; antes
-  do C43, Sentry), ambos sem dados
-  pessoais. O README declara
+  em DEBUG) e erros pelo Sentinel próprio (ligado em DEBUG; no Release pausado
+  desde o hotfix 1.1.2 até a correção do SentinelKit; antes do C43, Sentry),
+  ambos sem dados pessoais. O README declara
   que o app não pede nome, email nem conta e lista o que cada serviço envia.
 - Risco: a remoção destrutiva e irreversível (`rm -rf`, `defaults delete`)
   de pastas que podem conter Archives necessários para symbolication ou
