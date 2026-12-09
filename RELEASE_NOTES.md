@@ -1,3 +1,40 @@
+# v1.1.1 - Build 276
+
+• Report crashes to the self-hosted Sentinel instead of Sentry (C43)
+
+Phase 3 and the Sentinel part of phase 4 of `.ai/plans/2026-11-27-analytics-umami-sentinel.md` (Kaneo C43). Umami (phases 1A/1B) is not part of this PR; Himetrica stays.
+
+## What changes
+• **SDK:** `sentry-cocoa` 9.32.0 is replaced by `sentinel-ios` 0.2.0 (`SentinelKit`, no dependencies). `Sentry.framework` leaves the bundle.
+• **Reporter:** `SentinelErrorReporter` sends the same `cleanup_partial_failure` event (same tags and extras, counts as text) and the same `cleanup` breadcrumbs. Crashes go whenever a DSN is set (D4).
+• **Sanitizer:** `DiagnosticsSanitizer` is the `beforeSend`. It turns home paths into `~`, replaces temporary paths and truncates long text, in the message, tags, extras, fingerprint, breadcrumbs, exception values and frames. SentinelKit collects no user, host name, hardware hash or sessions.
+• **DSN:** `SENTINEL_DSN` replaces `SENTRY_DSN`. It must carry the key and the project id, the same rules SentinelKit applies; otherwise the app keeps `NullErrorReporter`.
+• **Crash test (Debug only):** launching with `-SentinelCrashTest exception|fatal` crashes the app 3 s after launch, to check crashes end to end. It is absent from Release; `nm` finds no symbol.
+• **Release:**
+  - dSYMs go to the Sentinel project `cleanerxcode-macos` (`.sentryclirc`) with `--wait-for 600`;
+  - then `debug-files/check` confirms every UUID, with the token sent to curl through stdin;
+  - CI secrets are now `SENTINEL_DSN` and `SENTINEL_AUTH_TOKEN`;
+  - the dry run checks the token with `sentry-cli info` and warns when the DSN is missing.
+• **Docs:** `PRIVACY.md`, `RELEASE.md`, the guide, the brief and the plan.
+
+## Validation
+• **Tests:** full suite 896/896; lint 0 violations; Release build with no warnings.
+• **Exception crash (Debug build with the DSN):** `-SentinelCrashTest exception` arrived in Sentinel on the next launch, with function names, and with no `/Users/` path or user name.
+• **Native crash (same build):** `-SentinelCrashTest fatal` arrived through MetricKit, with addresses only, because Sentinel does not symbolicate yet.
+• **Not validated:** this was a Debug build, not a notarized Developer ID one, so MetricKit delivery on the distributed build has not been checked.
+• **Review:** Manager review (AGENTS.md, level 2) found one blocking issue, a DSN without the key or the project id; it is fixed and the re-review closed it. Seven optional suggestions were applied.
+
+## Before merging (gate)
+• [x] `SENTINEL_DSN` secret created.
+• [x] Release dry run on this branch is green ("Check the Sentinel token"): run 48144229835, after pointing sentry-cli at Sentinel through `SENTRY_URL` (the first run, 48141958065, sent the token to sentry.io and got 401).
+• [ ] After the first release: `debug-files/check` reports every dSYM UUID as found. Then the owner deletes the old `SENTRY_DSN` and `SENTRY_AUTH_TOKEN` secrets.
+
+Merging without a label publishes a **patch** release.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+
+
 # v1.1.0 - Build 267
 
 • Merge pull request #23 from didisouzacosta/feature/zh-hans
