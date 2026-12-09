@@ -103,9 +103,11 @@ dono, acessado pelo MCP `kaneo` (ferramentas `mcp__kaneo__*`).
   - `himetrica-swift` com versão exata 1.0.0 (revisão `b62348e`, sem
     dependências), aprovado pelo dono no C07. O SDK não instala handlers de
     crash e, no macOS, não registra observers de ciclo de vida;
-  - `sentinel-ios` com versão exata 0.2.0 (revisão `9b5268b`), produto
+  - `sentinel-ios` com versão exata 0.2.1 (revisão `1fd51d3`), produto
     `SentinelKit`, sem dependências: o SDK do Sentinel próprio do dono, com
-    suporte a macOS desde a 0.2.0. Substituiu o `sentry-cocoa` 9.32.0 no C43
+    suporte a macOS desde a 0.2.0. A 0.2.1 removeu o gancho em
+    `-[NSApplication reportException:]` que travava o 1.1.1 ao tocar em
+    "Clean". Substituiu o `sentry-cocoa` 9.32.0 no C43
     (plano `.ai/plans/2026-11-27-analytics-umami-sentinel.md`, decisão D3);
   - `swift-timeout` e `LaunchAtLogin` foram removidos no C24 (D4): o timeout
     de processo é do `ProcessRunner` e o "abrir no login" usa
@@ -205,14 +207,21 @@ e `UpdateViewModel`), montados pelo `AppContainer` e passados explicitamente
     `HimetricaAnalytics` só em Release e com `HIMETRICA_API_KEY` configurada,
     senão `NullAnalytics`. A fábrica (`makeHimetrica`) é injetável para os
     testes nunca configurarem o SDK real;
-  - o reporter de erros é `SentinelErrorReporter` só em Debug (environment
-    `debug`) quando houver `SENTINEL_DSN`, senão `NullErrorReporter`. Desde o
-    hotfix 1.1.2 o Release usa `NullErrorReporter` mesmo com DSN: o 1.1.1
-    travou ao tocar em "Clean" com o SentinelKit 0.2.0 iniciado. Reproduzido
-    em Release local assinado com hardened runtime: o v1.1.1 travou e o
-    hotfix não. Não reative o Release sem uma versão corrigida do
-    `sentinel-ios` validada no artefato Developer ID; o environment
-    `production` volta junto. O container chama `start()` uma vez; a fábrica
+  - o reporter de erros é `SentinelErrorReporter` em Debug e em Release
+    (environments `debug` e `production`) sempre que houver `SENTINEL_DSN`,
+    senão `NullErrorReporter`. O 1.1.2 deixou o Release sem Sentinel porque
+    o gancho do SentinelKit 0.2.0 em `reportException:` travava o 1.1.1 ao
+    tocar em "Clean" (isolado por bisseção em Release local assinado com
+    hardened runtime); o 1.1.3 religa o Release com a 0.2.1, que não troca
+    nenhum método do AppKit. Não volte a uma versão do SDK que troque
+    métodos do AppKit. Validação do 1.1.3 (09/12/2026): Release local
+    assinado com Apple Development, hardened runtime e DSN real, Sentinel
+    ativo, e o "Clean" limpou normalmente. Este Mac não tem Developer ID e o
+    dry run não guarda artefato, então o artefato notarizado só é conferido
+    depois da publicação: instalar o 1.1.3 pelo Sparkle ou pelo DMG e tocar
+    em "Clean". Se travar, rode o Rollback (ele não desinstala o 1.1.3, o
+    Sparkle não faz downgrade) e publique logo um patch com o Sentinel
+    desligado no Release. O container chama `start()` uma vez; a fábrica
     (`makeErrorReporter`) é injetável e os testes nunca iniciam o SDK real.
     O release é `bundleID@versão+build` e o `dist` é o build;
   - fora de teste e de preview, o `makeCleanerViewModel` roda primeiro o
@@ -656,11 +665,12 @@ existente por conta própria.
     de todos. A mitigação depende do dono (ver plano, seção 9);
   - nenhum Release com `HIMETRICA_API_KEY` é distribuído antes do C22, que traz
     o toggle de opt-out;
-  - com `SENTINEL_DSN` (hoje só em Debug, ver hotfix 1.1.2 acima), o
-    SentinelKit envia crashes (`NSException` não
-    capturada, gravada na hora, e crash nativo pelo MetricKit, na abertura
-    seguinte) e um único evento `cleanup_partial_failure` (warning) por
-    limpeza com falha, com tags de resultado e tipos de erro e, em extras
+  - com `SENTINEL_DSN`, o SentinelKit envia crashes (`NSException` não
+    capturada fora do loop de eventos, gravada na hora; a que o AppKit pega
+    no loop de eventos encerra o app por `NSApplicationCrashOnExceptions` e,
+    como o crash nativo, chega pelo MetricKit, na abertura seguinte) e um
+    único evento `cleanup_partial_failure` (warning) por limpeza com falha,
+    com tags de resultado e tipos de erro e, em extras
     (textos), as categorias e as contagens. O `CleanupOutcomeReporter` deixa
     os breadcrumbs `cleanup_started` e `cleanup_finished` (categoria
     `cleanup`). Opções: `consent = .notRequired` (D4: crashes vão sempre que
@@ -858,8 +868,7 @@ validação em dispositivo físico e de serviços externos.
     C43 era o projeto de mesmo nome no Sentry (organização `godolabs`).
   - **DSN:** fica em `SENTINEL_DSN`, no `CleanerXcode/Secrets.xcconfig`
     (ignorado pelo git) e, no CI, no segredo `SENTINEL_DSN`. O app separa os
-    ambientes `debug` e `production`; desde o hotfix 1.1.2 o Release ignora o
-    DSN e só o `debug` recebe eventos, até a correção do SentinelKit.
+    ambientes `debug` e `production`.
   - **dSYMs:** depois de cada archive, envie os dSYMs para os stack traces da
     versão distribuída ficarem legíveis. O envio roda fora do build do app.
     `.sentryclirc` (versionado, sem token) define o servidor (`url`), a

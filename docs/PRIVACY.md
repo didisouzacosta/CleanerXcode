@@ -15,11 +15,11 @@ CleanerXcode never asks for your name, email or an account, and never requires s
 
 ## Crash and error reports (Sentinel, self-hosted)
 
-- **Paused in released builds since 1.1.2:** version 1.1.1 froze on "Clean" with the SentinelKit SDK running, so the version you download sends no crash or error reports. Only Debug builds configured with a DSN send them, as described below, until the SDK is fixed.
+- Version 1.1.2 sent no crash or error reports, because the SentinelKit SDK in 1.1.1 froze the window on "Clean". Since 1.1.3 the SDK is fixed and reports are sent again, as described below.
 - Builds configured with a Sentinel DSN send crash reports to the project's own [Sentinel](https://github.com/didisouzacosta/sentinel-lab) server, which runs on Cloudflare (`sentinel.adrianosouzacosta.com.br`). No third-party crash service receives them.
-- A crash is sent the next time you open the app: an uncaught exception is written down when it happens, and a native crash comes from the crash report macOS hands to the app (MetricKit).
+- A crash is sent the next time you open the app: an uncaught exception is written down when it happens, unless it is thrown while the app handles a click, a menu command or another event; that one, like a native crash, comes from the crash report macOS hands to the app (MetricKit).
 - When a cleanup fails, they also send one summary report with the failed categories and error types, and counts.
-- Every report, crashes included, carries:
+- Every report the app writes itself carries the items below; a crash that comes from MetricKit carries only the stack and the technical context:
   - the app's recent steps, as breadcrumbs: preferences restored, cleanup started and finished, and a failed update check or login item migration;
   - the technical context the SentinelKit SDK attaches: the app's bundle ID, name, version and build, the Mac model identifier (for example `Mac14,2`), architecture and memory size, and the macOS version and build;
   - for a crash, the stack and the load addresses of the binaries in it (the app's and the system's), so stack traces can be read.
