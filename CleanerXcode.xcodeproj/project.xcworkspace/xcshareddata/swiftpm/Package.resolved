@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/didisouzacosta/sentinel-ios",
       "state" : {
-        "revision" : "9b5268b7b27d5bb9c46cadb320f54a04382f4233",
-        "version" : "0.2.0"
+        "revision" : "1fd51d36e25e4c6667645fc023e9dadbaaaa4c9b",
+        "version" : "0.2.1"
       }
     },
     {

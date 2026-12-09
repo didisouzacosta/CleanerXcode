@@ -539,7 +539,7 @@
 			repositoryURL = "https://github.com/didisouzacosta/sentinel-ios";
 			requirement = {
 				kind = exactVersion;
-				version = 0.2.0;
+				version = 0.2.1;
 			};
 		};
 		C42A0003C42A0003C42A0003 /* XCRemoteSwiftPackageReference "Sparkle" */ = {

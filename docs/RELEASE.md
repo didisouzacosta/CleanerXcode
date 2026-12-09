@@ -148,7 +148,7 @@ In Cloudflare:
 | Name | Type | Value |
 | --- | --- | --- |
 | `HIMETRICA_API_KEY` | Secret | The Himetrica key. Optional: empty turns analytics off. |
-| `SENTINEL_DSN` | Secret | The DSN of the Sentinel project `cleanerxcode-macos`. Optional: empty turns crash reports off. Since the 1.1.2 hotfix the Release build ignores it (crash reports are paused until SentinelKit is fixed); keep the secret set on purpose, so turning them back on is a code change only. The DSN can only send events, so it is not a credential; it is a secret only so the build reads it like the other keys. |
+| `SENTINEL_DSN` | Secret | The DSN of the Sentinel project `cleanerxcode-macos`. Optional: empty turns crash reports off. The DSN can only send events, so it is not a credential; it is a secret only so the build reads it like the other keys. |
 | `SENTINEL_AUTH_TOKEN` | Secret | A Sentinel **API token** with the `write` scope (dashboard › Settings › API tokens), for the dSYMs. A [dry run](#dry-run) checks it with a read-only call. Optional: without it the upload is skipped with a warning. |
 
 ### Repository settings
